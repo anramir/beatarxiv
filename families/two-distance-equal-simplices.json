@@ -1,0 +1,16 @@
+{
+  "family": "two-distance-equal-simplices",
+  "title": "Two equal unit simplices in a two-distance set",
+  "definition": "Find the smallest Euclidean dimension containing 2n distinct points partitioned into two regular unit simplices of n vertices each, using exactly two pairwise distances, 1 and a common distance greater than 1.",
+  "params": [
+    {
+      "name": "n",
+      "description": "vertices in each of the two unit simplices",
+      "minimum": 2
+    }
+  ],
+  "msc": [
+    "52C10",
+    "05B05"
+  ]
+}

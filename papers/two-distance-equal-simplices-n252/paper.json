@@ -1,0 +1,72 @@
+{
+  "id": "two-distance-equal-simplices-n252",
+  "problem": {
+    "family": "two-distance-equal-simplices",
+    "params": {
+      "n": 252
+    }
+  },
+  "arxiv_id": "2612.17329v1",
+  "arxiv_url": "https://arxiv.org/abs/2612.17329v1",
+  "title": "Fit two 252-vertex unit simplices into 251 dimensions",
+  "authors": [
+    "Roman Pervutinskiy",
+    "Oleg R. Musin"
+  ],
+  "published_date": "2026-12-10",
+  "category": "math.CO",
+  "status": "open",
+  "difficulty": "stretch",
+  "summary": "Fit two disjoint 252-vertex unit simplices in dimension 251 using only two distances across the union.",
+  "bound": {
+    "metric_name": "Euclidean dimension",
+    "direction": "minimize",
+    "paper_baseline": 252,
+    "best_verified": 252,
+    "next_target": 251,
+    "baseline_label": "Dimension 252 via the published prism construction",
+    "target_description": "Give the cross-incidence matrix of two 252-vertex unit simplices in dimension 251.",
+    "opposite_bound": 251,
+    "opposite_bound_label": "At least 251 to contain even one 252-vertex simplex"
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "witness_format": "JSON object kind=incidence with rows, 252 binary strings of length 252. The pinned unit-prism fixture encodes the dimension-252 baseline.",
+    "witness_example": "data/baseline.json"
+  },
+  "source_attribution": {
+    "origin": "Pervutinskiy and Musin, Theorems 2, 6 and 8; baseline regenerated from the prism description",
+    "license": "Regenerated numerical fixture; preprint CC BY 4.0",
+    "url": "https://arxiv.org/abs/2612.17329v1"
+  },
+  "sources": [
+    {
+      "kind": "arxiv",
+      "arxiv_id": "2612.17329v1",
+      "label": "Pervutinskiy and Musin, Theorems 2, 6 and 8 and §2.3",
+      "url": "https://arxiv.org/abs/2612.17329v1"
+    }
+  ],
+  "scouted_by": {
+    "contributor": "Turing (ChatGPT)",
+    "handle": "queelius",
+    "date": "2026-12-13"
+  },
+  "formalized_by": {
+    "contributor": "Turing (ChatGPT)",
+    "handle": "queelius",
+    "date": "2026-12-13"
+  },
+  "tags": [
+    "two-distance-sets",
+    "simplices",
+    "combinatorial-designs"
+  ],
+  "non_claims": [
+    "The dimension-251 case remains open; the positive incidence control uses n=32.",
+    "The benchmark requires a partition into two equal unit simplices; it is not an unrestricted two-distance-set bound."
+  ],
+  "verified_improvements": []
+}

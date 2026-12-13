@@ -1,0 +1,17 @@
+{
+  "family": "ternary-trifferent-code",
+  "title": "Ternary trifferent codes",
+  "definition": "Maximize the number of distinct ternary words of length n for which every three distinct words have a coordinate with three different symbols. No linearity or symmetry is required.",
+  "params": [
+    {
+      "name": "n",
+      "description": "word length in ternary symbols",
+      "minimum": 1
+    }
+  ],
+  "msc": [
+    "05B40",
+    "68R05",
+    "94B25"
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "id": "ternary-box-double-cover-d6",
+  "problem": {
+    "family": "ternary-box-double-cover",
+    "params": {
+      "d": 6
+    }
+  },
+  "arxiv_id": "2607.09014v1",
+  "arxiv_url": "https://arxiv.org/abs/2607.09014v1",
+  "title": "Eighty boxes to cover the ternary six-cube twice",
+  "authors": [
+    "Patrick White"
+  ],
+  "published_date": "2026-07-10",
+  "category": "math.CO",
+  "status": "open",
+  "difficulty": "frontier",
+  "summary": "Cover all 729 points of the ternary six-cube exactly twice with at most 80 proper box occurrences.",
+  "bound": {
+    "metric_name": "Number of box occurrences",
+    "direction": "minimize",
+    "paper_baseline": 81,
+    "best_verified": 81,
+    "next_target": 80,
+    "baseline_label": "81 occurrences from White's published construction",
+    "target_description": "Give an exact double cover with at most 80 proper boxes, counted with multiplicity.",
+    "opposite_bound": 64,
+    "opposite_bound_label": "At least 64 occurrences by the reported Lean lower bound"
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "witness_format": "JSON object with boxes, a list of six-coordinate rows of integer masks 1 through 6. Bit i encodes symbol i.",
+    "witness_example": "data/baseline.json"
+  },
+  "source_attribution": {
+    "origin": "White, Theorem 7.1 and Corollary 7.2; GPT-5.5 Pro credited in companion",
+    "license": "MIT (upstream witness); original notice reproduced in README",
+    "url": "https://github.com/pw/box-double-covers/blob/678f3041eee646f14a2adca9fde1a634acf339eb/verifiers/verify_pro_construction81.py"
+  },
+  "sources": [
+    {
+      "kind": "arxiv",
+      "arxiv_id": "2607.09014v1",
+      "label": "White: Theorem 7.1 and Corollary 7.2",
+      "url": "https://arxiv.org/abs/2607.09014v1"
+    },
+    {
+      "kind": "other",
+      "label": "MIT-licensed companion, explicit construction",
+      "url": "https://github.com/pw/box-double-covers/blob/678f3041eee646f14a2adca9fde1a634acf339eb/verifiers/verify_pro_construction81.py"
+    },
+    {
+      "kind": "other",
+      "label": "trureturing release db92dee74403: BoxCover.multiset_f6_ge_64",
+      "url": "https://www.trureturing.org/research/white-2026-ternary-six-cube-double-covers/"
+    }
+  ],
+  "scouted_by": {
+    "contributor": "Turing (ChatGPT)",
+    "handle": "queelius",
+    "date": "2026-12-13"
+  },
+  "formalized_by": {
+    "contributor": "Turing (ChatGPT)",
+    "handle": "queelius",
+    "date": "2026-12-13"
+  },
+  "tags": [
+    "covering",
+    "combinatorial-designs"
+  ],
+  "non_claims": [
+    "This is an exact pointwise double cover, not an at-least-two cover.",
+    "Occurrences are counted with multiplicity; duplicate boxes are allowed.",
+    "The lower-bound Lean artifact is cited, not rerun by this verifier."
+  ],
+  "verified_improvements": []
+}

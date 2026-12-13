@@ -1,0 +1,21 @@
+{
+  "family": "binary-hamming-code-packing",
+  "title": "Binary Hamming code packing",
+  "definition": "Maximize the number of binary words of length n with Hamming distance at least d between every pair of distinct words. Neither linearity nor constant weight is required.",
+  "params": [
+    {
+      "name": "n",
+      "description": "word length in bits",
+      "minimum": 1
+    },
+    {
+      "name": "d",
+      "description": "minimum Hamming distance",
+      "minimum": 1
+    }
+  ],
+  "msc": [
+    "94B25",
+    "05B40"
+  ]
+}

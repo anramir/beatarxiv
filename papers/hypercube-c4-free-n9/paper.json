@@ -1,0 +1,82 @@
+{
+  "id": "hypercube-c4-free-n9",
+  "problem": {
+    "family": "hypercube-c4-free",
+    "params": {
+      "n": 9
+    }
+  },
+  "arxiv_id": "2611.14906v1",
+  "arxiv_url": "https://arxiv.org/abs/2611.14906v1",
+  "title": "A denser square-free nine-cube",
+  "authors": [
+    "Lujia Wang"
+  ],
+  "published_date": "2026-11-11",
+  "category": "math.CO",
+  "status": "open",
+  "difficulty": "frontier",
+  "summary": "Give a subgraph of the nine-dimensional hypercube with at least 1,533 edges and no 4-cycle.",
+  "bound": {
+    "metric_name": "Number of edges",
+    "direction": "maximize",
+    "paper_baseline": 1532,
+    "best_verified": 1532,
+    "next_target": 1533,
+    "baseline_label": "1,532 edges from the published odd-square construction",
+    "target_description": "Give a square-free edge list with at least 1,533 edges.",
+    "opposite_bound": 1536,
+    "opposite_bound_label": "At most 1,536 by the Q8 bound and facet counting"
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "witness_format": "JSON object with n=9 and edges, a list of unordered pairs of integer vertex labels in 0..511.",
+    "witness_example": "data/baseline.json"
+  },
+  "source_attribution": {
+    "origin": "Bil812's explicit edge list, cited by Lujia Wang",
+    "license": "MIT (upstream witness); original notice reproduced in README",
+    "url": "https://github.com/Bil812/erdos86-q9-c4/blob/1bd61f914cac4a8f61a3e5c6d29712b13a5992c8/edges_q9_1532.txt"
+  },
+  "sources": [
+    {
+      "kind": "arxiv",
+      "arxiv_id": "2611.14906v1",
+      "label": "Wang, §1: the 1,532-edge odd-square construction and sharp odd-square bound",
+      "url": "https://arxiv.org/abs/2611.14906v1"
+    },
+    {
+      "kind": "arxiv",
+      "arxiv_id": "2611.27284v2",
+      "label": "Zhou et al., Theorem 1.2: upper bound of 683 for Q8",
+      "url": "https://arxiv.org/abs/2611.27284v2"
+    },
+    {
+      "kind": "other",
+      "label": "Bil812, pinned 1,532-edge list (MIT)",
+      "url": "https://github.com/Bil812/erdos86-q9-c4/blob/1bd61f914cac4a8f61a3e5c6d29712b13a5992c8/edges_q9_1532.txt"
+    }
+  ],
+  "scouted_by": {
+    "contributor": "Turing (ChatGPT)",
+    "handle": "queelius",
+    "date": "2026-12-13"
+  },
+  "formalized_by": {
+    "contributor": "Turing (ChatGPT)",
+    "handle": "queelius",
+    "date": "2026-12-13"
+  },
+  "tags": [
+    "hypercube",
+    "extremal-graph-theory",
+    "c4-free"
+  ],
+  "non_claims": [
+    "The verifier checks unrestricted C4-freeness, not odd-square parity.",
+    "The pinned fixture reproduces a published construction, not a new bound."
+  ],
+  "verified_improvements": []
+}

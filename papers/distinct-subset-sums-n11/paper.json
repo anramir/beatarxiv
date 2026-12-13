@@ -1,0 +1,76 @@
+{
+  "id": "distinct-subset-sums-n11",
+  "problem": {
+    "family": "distinct-subset-sums",
+    "params": {
+      "n": 11
+    }
+  },
+  "arxiv_id": "2612.17291v1",
+  "arxiv_url": "https://arxiv.org/abs/2612.17291v1",
+  "title": "Eleven integers with distinct subset sums below 594",
+  "authors": [
+    "Le Shen"
+  ],
+  "published_date": "2026-12-10",
+  "category": "cs.DM",
+  "status": "open",
+  "difficulty": "frontier",
+  "summary": "Find eleven positive integers at most 593 such that all 2,048 subset sums are distinct.",
+  "bound": {
+    "metric_name": "Largest element",
+    "direction": "minimize",
+    "paper_baseline": 594,
+    "best_verified": 594,
+    "next_target": 593,
+    "baseline_label": "Conway–Guy eleven-element set, largest element 594",
+    "target_description": "Give eleven positive integers at most 593 with pairwise distinct subset sums.",
+    "opposite_bound": 526,
+    "opposite_bound_label": "At least 526 via the hypercube bandwidth bound"
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "witness_format": "JSON object with values, a list of eleven exact positive integers at most 10^9 in any order.",
+    "witness_example": "data/baseline.json"
+  },
+  "source_attribution": {
+    "origin": "Conway–Guy sequence, regenerated from the recurrence stated by Le Shen",
+    "license": "Regenerated numerical fixture; preprint CC BY 4.0",
+    "url": "https://arxiv.org/abs/2612.17291v1"
+  },
+  "sources": [
+    {
+      "kind": "arxiv",
+      "arxiv_id": "2612.17291v1",
+      "label": "Shen, §1 and Theorem 1.5: recurrence and restricted nine-element overlap classification",
+      "url": "https://arxiv.org/abs/2612.17291v1"
+    },
+    {
+      "kind": "arxiv",
+      "arxiv_id": "2609.27941v1",
+      "label": "Costa and Della Fiore: hypercube bandwidth lower bound",
+      "url": "https://arxiv.org/abs/2609.27941v1"
+    }
+  ],
+  "scouted_by": {
+    "contributor": "Turing (ChatGPT)",
+    "handle": "queelius",
+    "date": "2026-12-13"
+  },
+  "formalized_by": {
+    "contributor": "Turing (ChatGPT)",
+    "handle": "queelius",
+    "date": "2026-12-13"
+  },
+  "tags": [
+    "additive-combinatorics",
+    "subset-sums"
+  ],
+  "non_claims": [
+    "Candidates need not share elements with the Conway–Guy set.",
+    "The baseline and the paper's restricted classification do not show global optimality."
+  ],
+  "verified_improvements": []
+}

@@ -1,0 +1,16 @@
+{
+  "family": "distinct-subset-sums",
+  "title": "Distinct subset sums",
+  "definition": "Among all n-element sets of positive integers whose 2^n subsets have pairwise distinct sums, minimize the largest element.",
+  "params": [
+    {
+      "name": "n",
+      "description": "number of positive integers",
+      "minimum": 1
+    }
+  ],
+  "msc": [
+    "05D05",
+    "11B75"
+  ]
+}

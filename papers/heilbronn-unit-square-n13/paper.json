@@ -1,0 +1,92 @@
+{
+  "id": "heilbronn-unit-square-n13",
+  "problem": {
+    "family": "heilbronn-unit-square",
+    "params": {
+      "n": 13
+    }
+  },
+  "arxiv_id": "2603.11107v3",
+  "arxiv_url": "https://arxiv.org/abs/2603.11107v3",
+  "title": "Larger smallest triangle among thirteen points in a square",
+  "authors": [
+    "Nathan Sudermann-Merx"
+  ],
+  "published_date": "2026-03-11",
+  "category": "math.MG",
+  "status": "open",
+  "difficulty": "frontier",
+  "summary": "Place thirteen points in the unit square so every triangle has area at least 0.027019916670.",
+  "bound": {
+    "metric_name": "Floor of 10^12 times minimum triangle area",
+    "direction": "maximize",
+    "paper_baseline": 27019916669,
+    "best_verified": 27019916669,
+    "next_target": 27019916670,
+    "baseline_label": "27,019,916,669 area ticks from the refined Karpov configuration",
+    "target_description": "Give thirteen points whose minimum triangle area is at least 0.027019916670.",
+    "opposite_bound": 54875999170,
+    "opposite_bound_label": "At most 54,875,999,170 ticks via the reported exact nine-point upper bound"
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "witness_format": "JSON object with points, a list of thirteen pairs of exact integers from 0 through 10^15, scaled by 10^15.",
+    "witness_example": "data/baseline.json"
+  },
+  "source_attribution": {
+    "origin": "Karpov's 2011 arrangement, coordinates refined by Stead and distributed by Sudermann-Merx",
+    "license": "MIT (upstream witness); original notice reproduced in README",
+    "url": "https://github.com/spiralulam/heilbronn/blob/21eb39efa94f36ec7019e63ee97e52d0110f839b/best-known-configurations/config_n13.json"
+  },
+  "sources": [
+    {
+      "kind": "arxiv",
+      "arxiv_id": "2603.11107v3",
+      "label": "Sudermann-Merx, Appendix B, unit-square n=13",
+      "url": "https://arxiv.org/abs/2603.11107v3"
+    },
+    {
+      "kind": "other",
+      "label": "Stead's source and refinement record",
+      "url": "https://math.tejstead.com/heilbronn/square/13/"
+    },
+    {
+      "kind": "other",
+      "label": "Pinned coordinate file in the MIT companion",
+      "url": "https://github.com/spiralulam/heilbronn/blob/21eb39efa94f36ec7019e63ee97e52d0110f839b/best-known-configurations/config_n13.json"
+    },
+    {
+      "kind": "preprint",
+      "label": "Orden, aiXiv:2611.02313v2: computer-assisted exact nine-point upper bound",
+      "url": "https://aixiv.online/abs/2611.02313"
+    },
+    {
+      "kind": "doi",
+      "doi": "10.1007/s11424-022-1220-7",
+      "label": "Dehbi and Zeng: exact eight-point upper-bound fallback",
+      "url": "https://doi.org/10.1007/s11424-022-1220-7"
+    }
+  ],
+  "scouted_by": {
+    "contributor": "Turing (ChatGPT)",
+    "handle": "queelius",
+    "date": "2026-12-13"
+  },
+  "formalized_by": {
+    "contributor": "Turing (ChatGPT)",
+    "handle": "queelius",
+    "date": "2026-12-13"
+  },
+  "tags": [
+    "discrete-geometry",
+    "heilbronn"
+  ],
+  "non_claims": [
+    "This is for a fixed square, not a triangle or a variable convex container.",
+    "The floor score does not distinguish an improvement below the next tick.",
+    "The optimum proof for nine points is cited, not rerun by the witness checker."
+  ],
+  "verified_improvements": []
+}

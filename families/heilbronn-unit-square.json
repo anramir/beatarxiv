@@ -1,0 +1,16 @@
+{
+  "family": "heilbronn-unit-square",
+  "title": "Heilbronn triangle area in the unit square",
+  "definition": "Place n distinct points in the closed unit square and maximize the minimum area of a triangle formed by three distinct points.",
+  "params": [
+    {
+      "name": "n",
+      "description": "number of points",
+      "minimum": 3
+    }
+  ],
+  "msc": [
+    "52C10",
+    "52C35"
+  ]
+}

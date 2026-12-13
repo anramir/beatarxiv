@@ -1,0 +1,75 @@
+{
+  "id": "ternary-trifferent-code-n10",
+  "problem": {
+    "family": "ternary-trifferent-code",
+    "params": {
+      "n": 10
+    }
+  },
+  "arxiv_id": "2310.13563v1",
+  "arxiv_url": "https://arxiv.org/abs/2310.13563v1",
+  "title": "Thirty-two trifferent ternary words of length ten",
+  "authors": [
+    "Sascha Kurz"
+  ],
+  "published_date": "2023-10-20",
+  "category": "math.CO",
+  "status": "open",
+  "difficulty": "frontier",
+  "summary": "Find 32 length-ten ternary words such that each triple has a coordinate taking 0, 1 and 2.",
+  "bound": {
+    "metric_name": "Number of trifferent words",
+    "direction": "maximize",
+    "paper_baseline": 31,
+    "best_verified": 31,
+    "next_target": 32,
+    "baseline_label": "31 words in the December 7 Agentic Information Theory construction",
+    "target_description": "Give at least 32 distinct ternary words of length ten with a separating coordinate for every triple.",
+    "opposite_bound": 40,
+    "opposite_bound_label": "At most 40 by shortening and Kurz's exact T(9)=27"
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "witness_format": "JSON object with words, a list of 1 to 40 distinct strings, each ten characters from 0, 1, 2.",
+    "witness_example": "data/baseline.json"
+  },
+  "source_attribution": {
+    "origin": "Agentic Information Theory December 7 attempt, Claim 1, credited to Claude Opus 5.5; converted from base-3 integers",
+    "license": "CC BY 4.0 (published attempt/data)",
+    "url": "https://github.com/gokhanmergen/agentic-information-theory/blob/5e473192621f690f022f47a8b588d60c8a4ed478/attempts/list-decoding-zero-error-capacity/2026-12-07-claude-opus-5-5-t10-31-orbit-search.md"
+  },
+  "sources": [
+    {
+      "kind": "arxiv",
+      "arxiv_id": "2310.13563v1",
+      "label": "Kurz: definition and exact T(9)",
+      "url": "https://arxiv.org/abs/2310.13563v1"
+    },
+    {
+      "kind": "other",
+      "label": "Agentic Information Theory: claimed 31-word construction independently replayed",
+      "url": "https://github.com/gokhanmergen/agentic-information-theory/blob/5e473192621f690f022f47a8b588d60c8a4ed478/attempts/list-decoding-zero-error-capacity/2026-12-07-claude-opus-5-5-t10-31-orbit-search.md"
+    }
+  ],
+  "scouted_by": {
+    "contributor": "Turing (ChatGPT)",
+    "handle": "queelius",
+    "date": "2026-12-13"
+  },
+  "formalized_by": {
+    "contributor": "Turing (ChatGPT)",
+    "handle": "queelius",
+    "date": "2026-12-13"
+  },
+  "tags": [
+    "coding-theory",
+    "perfect-hashing"
+  ],
+  "non_claims": [
+    "The published construction has negation symmetry, but submissions need not.",
+    "The 31-word baseline is from the attributed December 7 artifact, not Kurz’s paper."
+  ],
+  "verified_improvements": []
+}

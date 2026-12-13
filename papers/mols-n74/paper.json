@@ -1,0 +1,76 @@
+{
+  "id": "mols-n74",
+  "problem": {
+    "family": "mols",
+    "params": {
+      "n": 74
+    }
+  },
+  "arxiv_id": "2611.16299v1",
+  "arxiv_url": "https://arxiv.org/abs/2611.16299v1",
+  "title": "Seven mutually orthogonal Latin squares of order 74",
+  "authors": [
+    "Christopher D. Rosin"
+  ],
+  "published_date": "2026-11-12",
+  "category": "math.CO",
+  "status": "open",
+  "difficulty": "frontier",
+  "summary": "Find seven pairwise orthogonal Latin squares of order 74. The pinned construction has six.",
+  "bound": {
+    "metric_name": "Number of mutually orthogonal Latin squares",
+    "direction": "maximize",
+    "paper_baseline": 6,
+    "best_verified": 6,
+    "next_target": 7,
+    "baseline_label": "Six order-74 Latin squares from Rosin's published construction",
+    "target_description": "Give at least seven 74 by 74 Latin squares such that every pair is orthogonal.",
+    "opposite_bound": 73,
+    "opposite_bound_label": "At most 73 by the general n−1 argument"
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "witness_format": "JSON object with squares, a list of 74-by-74 matrices over the integers 0..73.",
+    "witness_example": "data/baseline.json"
+  },
+  "source_attribution": {
+    "origin": "Christopher D. Rosin, Theorem 2.1 and §8.2; construction credited to GPT-6 Astra",
+    "license": "MIT (upstream witness); original notice reproduced in README",
+    "url": "https://github.com/Constructive-Codes/MOLS/blob/8fd0ea0f22c29b60b9c7c7a694bc9ae594e0af05/mols/mols_074_06.txt.gz"
+  },
+  "sources": [
+    {
+      "kind": "arxiv",
+      "arxiv_id": "2611.16299v1",
+      "label": "Rosin, Theorem 2.1 and §8.2",
+      "url": "https://arxiv.org/abs/2611.16299v1"
+    },
+    {
+      "kind": "other",
+      "label": "Constructive-Codes, pinned order-74 witness",
+      "url": "https://github.com/Constructive-Codes/MOLS/blob/8fd0ea0f22c29b60b9c7c7a694bc9ae594e0af05/mols/mols_074_06.txt.gz"
+    }
+  ],
+  "scouted_by": {
+    "contributor": "Turing (ChatGPT)",
+    "handle": "queelius",
+    "date": "2026-12-13"
+  },
+  "formalized_by": {
+    "contributor": "Turing (ChatGPT)",
+    "handle": "queelius",
+    "date": "2026-12-13"
+  },
+  "tags": [
+    "latin-squares",
+    "orthogonal-arrays",
+    "combinatorial-designs"
+  ],
+  "non_claims": [
+    "The verifier makes no restriction on how squares are generated.",
+    "The pinned six squares reproduce a published result, not a new bound."
+  ],
+  "verified_improvements": []
+}

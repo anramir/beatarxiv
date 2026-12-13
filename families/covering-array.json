@@ -1,0 +1,26 @@
+{
+  "family": "covering-array",
+  "title": "Covering array number",
+  "definition": "Minimize the number of rows in a k-column array over v symbols such that each choice of t columns contains every ordered t-tuple of symbols in at least one row.",
+  "params": [
+    {
+      "name": "t",
+      "description": "strength, number of selected columns",
+      "minimum": 1
+    },
+    {
+      "name": "k",
+      "description": "number of columns",
+      "minimum": 1
+    },
+    {
+      "name": "v",
+      "description": "alphabet size",
+      "minimum": 2
+    }
+  ],
+  "msc": [
+    "05B30",
+    "05B40"
+  ]
+}

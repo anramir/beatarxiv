@@ -1,0 +1,21 @@
+{
+  "family": "balanced-latin-rectangle",
+  "title": "Imbalance of a Latin rectangle",
+  "definition": "Minimize three times the sum of absolute deviations of the L1 distances between symbol-position vectors from their common mean k(n+1)/3. A k by n Latin rectangle consists of permutations of n symbols with no repeated symbol within a column.",
+  "params": [
+    {
+      "name": "k",
+      "description": "number of rows",
+      "minimum": 2
+    },
+    {
+      "name": "n",
+      "description": "number of columns and symbols",
+      "minimum": 2
+    }
+  ],
+  "msc": [
+    "05B15",
+    "90C27"
+  ]
+}

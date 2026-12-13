@@ -1,0 +1,84 @@
+{
+  "id": "balanced-latin-rectangle-k2-n19",
+  "problem": {
+    "family": "balanced-latin-rectangle",
+    "params": {
+      "k": 2,
+      "n": 19
+    }
+  },
+  "arxiv_id": "2611.06003v1",
+  "arxiv_url": "https://arxiv.org/abs/2611.06003v1",
+  "title": "A more spatially balanced 2 by 19 Latin rectangle",
+  "authors": [
+    "Zhengyu Li",
+    "Vijay Ganesh"
+  ],
+  "published_date": "2026-11-04",
+  "category": "cs.DM",
+  "status": "open",
+  "difficulty": "frontier",
+  "summary": "Reorder the second row of a two-row Latin rectangle to lower its scaled spatial imbalance to 2,166 or less.",
+  "bound": {
+    "metric_name": "Three times the imbalance",
+    "direction": "minimize",
+    "paper_baseline": 2168,
+    "best_verified": 2168,
+    "next_target": 2166,
+    "target_step": 2,
+    "baseline_label": "2,168 in the exact Li–Ganesh witness",
+    "target_description": "Give a 2 by 19 Latin rectangle with scaled imbalance at most 2,166.",
+    "opposite_bound": 1396,
+    "opposite_bound_label": "At least 1,396 from the published MIP lower bound"
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "witness_format": "JSON object with permutation, the second row of 19 exact integers. The first row is 1 through 19.",
+    "witness_example": "data/baseline.json"
+  },
+  "source_attribution": {
+    "origin": "Li and Ganesh, §8 and Appendix A; author artifact converted to a normalized second row",
+    "license": "CC BY 4.0 (upstream witness)",
+    "url": "https://github.com/BrianLi009/Balanced-Latin-Rectangles/blob/3409901e87e852a1fffdb22fd947f62ea210d92f/results/k2_large/k2_n19.txt"
+  },
+  "sources": [
+    {
+      "kind": "arxiv",
+      "arxiv_id": "2611.06003v1",
+      "label": "Li and Ganesh, §8 Table 3 and Appendix A",
+      "url": "https://arxiv.org/abs/2611.06003v1"
+    },
+    {
+      "kind": "doi",
+      "doi": "10.4230/LIPIcs.CP.2023.47",
+      "label": "Mirka et al., Table 1, earlier MIP lower bound",
+      "url": "https://doi.org/10.4230/LIPIcs.CP.2023.47"
+    },
+    {
+      "kind": "other",
+      "label": "Author companion, exact rectangle",
+      "url": "https://github.com/BrianLi009/Balanced-Latin-Rectangles/blob/3409901e87e852a1fffdb22fd947f62ea210d92f/results/k2_large/k2_n19.txt"
+    }
+  ],
+  "scouted_by": {
+    "contributor": "Turing (ChatGPT)",
+    "handle": "queelius",
+    "date": "2026-12-13"
+  },
+  "formalized_by": {
+    "contributor": "Turing (ChatGPT)",
+    "handle": "queelius",
+    "date": "2026-12-13"
+  },
+  "tags": [
+    "latin-rectangles",
+    "combinatorial-designs"
+  ],
+  "non_claims": [
+    "This objective is spatial imbalance, not orthogonality or completion of a Latin rectangle.",
+    "The verifier checks the finite witness and does not rerun the MIP lower-bound proof."
+  ],
+  "verified_improvements": []
+}

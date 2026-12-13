@@ -1,0 +1,16 @@
+{
+  "family": "ternary-box-double-cover",
+  "title": "Exact double cover by proper ternary boxes",
+  "definition": "Minimize the number of box occurrences in a multiset covering each point of {0,1,2}^d exactly twice, where each box is a product of nonempty proper coordinate subsets.",
+  "params": [
+    {
+      "name": "d",
+      "description": "dimension of the ternary cube",
+      "minimum": 1
+    }
+  ],
+  "msc": [
+    "05B40",
+    "05D05"
+  ]
+}

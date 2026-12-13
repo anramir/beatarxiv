@@ -1,0 +1,85 @@
+{
+  "id": "binary-hamming-code-packing-n25-d11",
+  "problem": {
+    "family": "binary-hamming-code-packing",
+    "params": {
+      "n": 25,
+      "d": 11
+    }
+  },
+  "arxiv_id": "2610.11609v1",
+  "arxiv_url": "https://arxiv.org/abs/2610.11609v1",
+  "title": "66 binary words of length 25 at minimum distance 11",
+  "authors": [
+    "Kazuki Ota",
+    "Takayuki Osa",
+    "Tatsuya Harada"
+  ],
+  "published_date": "2026-10-08",
+  "category": "cs.IT",
+  "status": "open",
+  "difficulty": "frontier",
+  "summary": "Find at least 66 binary words of length 25 such that any two differ in at least 11 positions.",
+  "bound": {
+    "metric_name": "Number of codewords",
+    "direction": "maximize",
+    "paper_baseline": 65,
+    "best_verified": 65,
+    "next_target": 66,
+    "baseline_label": "65 words in the published Ota–Osa–Harada construction",
+    "target_description": "Give at least 66 distinct 25-bit words whose pairwise Hamming distances are at least 11.",
+    "opposite_bound": 96,
+    "opposite_bound_label": "At most 96 by the SDP bound for the parity-equivalent (26,12) code"
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "witness_format": "JSON object with words, a list of 1 to 96 exact integers from 0 through 2^25−1 encoding fixed-length binary words.",
+    "witness_example": "data/baseline.json"
+  },
+  "source_attribution": {
+    "origin": "Ota, Osa and Harada, Proposition 3.1 and §4 ancillary codeword list, converted to JSON",
+    "license": "CC BY 4.0 (upstream witness)",
+    "url": "https://arxiv.org/src/2610.11609v1/anc/code_25_65_11.txt"
+  },
+  "sources": [
+    {
+      "kind": "arxiv",
+      "arxiv_id": "2610.11609v1",
+      "label": "Ota, Osa and Harada, Proposition 3.1 and §4",
+      "url": "https://arxiv.org/abs/2610.11609v1"
+    },
+    {
+      "kind": "arxiv",
+      "arxiv_id": "1005.4959",
+      "label": "Gijswijt, Mittelmann and Schrijver, Table 1",
+      "url": "https://arxiv.org/abs/1005.4959"
+    },
+    {
+      "kind": "doi",
+      "doi": "10.1109/TIT.2012.2184845",
+      "label": "Published upper-bound paper",
+      "url": "https://doi.org/10.1109/TIT.2012.2184845"
+    }
+  ],
+  "scouted_by": {
+    "contributor": "Turing (ChatGPT)",
+    "handle": "queelius",
+    "date": "2026-12-13"
+  },
+  "formalized_by": {
+    "contributor": "Turing (ChatGPT)",
+    "handle": "queelius",
+    "date": "2026-12-13"
+  },
+  "tags": [
+    "coding-theory",
+    "hamming-distance"
+  ],
+  "non_claims": [
+    "The test does not require linearity or constant weight.",
+    "Appending an even parity bit gives the same optimization problem at length 26 and distance 12."
+  ],
+  "verified_improvements": []
+}

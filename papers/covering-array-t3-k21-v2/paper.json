@@ -1,0 +1,78 @@
+{
+  "id": "covering-array-t3-k21-v2",
+  "problem": {
+    "family": "covering-array",
+    "params": {
+      "t": 3,
+      "k": 21,
+      "v": 2
+    }
+  },
+  "arxiv_id": "2510.17596v1",
+  "arxiv_url": "https://arxiv.org/abs/2510.17596v1",
+  "title": "An 18-row binary covering array with 21 columns",
+  "authors": [
+    "Irene Hiess",
+    "Ludwig Kampel"
+  ],
+  "published_date": "2025-10-20",
+  "category": "math.CO",
+  "status": "open",
+  "difficulty": "frontier",
+  "summary": "Find a binary matrix with 21 columns and 18 rows in which every three columns contain all eight bit patterns.",
+  "bound": {
+    "metric_name": "Number of rows",
+    "direction": "minimize",
+    "paper_baseline": 19,
+    "best_verified": 19,
+    "next_target": 18,
+    "baseline_label": "19 rows by projection of the published 22-column array",
+    "target_description": "Give at most 18 binary rows of width 21 covering all patterns in every three columns.",
+    "opposite_bound": 18,
+    "opposite_bound_label": "At least 18 by deleting columns and Hiess–Kampel Corollary 1"
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "witness_format": "JSON object with rows, an array of strings of exactly 21 binary digits. Each string is one row.",
+    "witness_example": "data/baseline.json"
+  },
+  "source_attribution": {
+    "origin": "Chateauneuf–Kreher construction in Christopher Smolen's ca-tools table; first 21 columns retained",
+    "license": "CC BY 4.0 (upstream array data)",
+    "url": "https://github.com/chrispbsmolen/ca-tools/blob/42dafb1c08630cb6eb08112c91bfa21247ab808c/table/arrays/CA_19_3_22_2.txt"
+  },
+  "sources": [
+    {
+      "kind": "arxiv",
+      "arxiv_id": "2510.17596v1",
+      "label": "Hiess and Kampel, Corollary 1: 18-row lower bound via deletion",
+      "url": "https://arxiv.org/abs/2510.17596v1"
+    },
+    {
+      "kind": "other",
+      "label": "Smolen's pinned 19 × 22 source array",
+      "url": "https://github.com/chrispbsmolen/ca-tools/blob/42dafb1c08630cb6eb08112c91bfa21247ab808c/table/arrays/CA_19_3_22_2.txt"
+    }
+  ],
+  "scouted_by": {
+    "contributor": "Turing (ChatGPT)",
+    "handle": "queelius",
+    "date": "2026-12-13"
+  },
+  "formalized_by": {
+    "contributor": "Turing (ChatGPT)",
+    "handle": "queelius",
+    "date": "2026-12-13"
+  },
+  "tags": [
+    "covering-arrays",
+    "combinatorial-designs"
+  ],
+  "non_claims": [
+    "The baseline certifies 19 rows only. The cited arXiv paper establishes the lower bound, not the benchmark's 19-row fixture.",
+    "Each pattern must occur at least once, not necessarily exactly once."
+  ],
+  "verified_improvements": []
+}
