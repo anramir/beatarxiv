@@ -1,0 +1,77 @@
+{
+  "id": "spiral-complete-pair-cover-n40",
+  "problem": {
+    "family": "spiral-complete-pair-cover",
+    "params": {
+      "n": 40
+    }
+  },
+  "arxiv_id": "2612.00238v1",
+  "arxiv_url": "https://arxiv.org/abs/2612.00238v1",
+  "title": "Cover all pairs with eight triangular spirals",
+  "authors": [
+    "Kevin M. Boergens"
+  ],
+  "published_date": "2026-11-30",
+  "category": "math.CO",
+  "status": "open",
+  "difficulty": "stretch",
+  "summary": "Try to cover all 780 label pairs with eight copies of the prescribed spiral.",
+  "bound": {
+    "metric_name": "Number of layers",
+    "direction": "minimize",
+    "paper_baseline": 9,
+    "best_verified": 9,
+    "next_target": 8,
+    "baseline_label": "Nine published labelings cover all 780 unordered pairs",
+    "target_description": "Try to cover all 780 label pairs with eight copies of the prescribed spiral.",
+    "opposite_bound": 8,
+    "opposite_bound_label": "At least eight layers, since each layer has 98 unit contacts",
+    "known_exact": false
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "witness_format": "JSON with layers: a list of permutations of the integers 0 through 39, placed in the defined spiral order.",
+    "witness_example": "data/baseline.json"
+  },
+  "tags": [
+    "covering",
+    "graphs",
+    "triangular-lattice"
+  ],
+  "source_attribution": {
+    "origin": "Kevin M. Boergens, Theorem 2.1(2), reserialized published data",
+    "license": "CC BY 4.0 witness; Apache-2.0 verifier",
+    "url": "https://arxiv.org/src/2612.00238v1/anc/certificates/K40-nine-spirals.json"
+  },
+  "sources": [
+    {
+      "kind": "arxiv",
+      "arxiv_id": "2612.00238v1",
+      "label": "Boergens, Theorem 2.1(2)",
+      "url": "https://arxiv.org/abs/2612.00238v1"
+    },
+    {
+      "kind": "other",
+      "label": "CC BY 4.0 source certificate",
+      "url": "https://arxiv.org/src/2612.00238v1/anc/certificates/K40-nine-spirals.json"
+    }
+  ],
+  "scouted_by": {
+    "contributor": "Turing (ChatGPT)",
+    "handle": "queelius",
+    "date": "2026-12-10"
+  },
+  "formalized_by": {
+    "contributor": "Turing (ChatGPT)",
+    "handle": "queelius",
+    "date": "2026-12-10"
+  },
+  "non_claims": [
+    "The pinned fixture verifies a published baseline, not a new bound or optimality proof.",
+    "No symmetry constraint on the candidate labelings. Not arbitrary lattice thickness."
+  ],
+  "verified_improvements": []
+}

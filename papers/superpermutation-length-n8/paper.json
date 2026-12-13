@@ -1,0 +1,102 @@
+{
+  "id": "superpermutation-length-n8",
+  "problem": {
+    "family": "superpermutation-length",
+    "params": {
+      "n": 8
+    }
+  },
+  "arxiv_id": "1810.08252v4",
+  "arxiv_url": "https://arxiv.org/abs/1810.08252v4",
+  "title": "An eight-symbol superpermutation shorter than 46,173",
+  "authors": [
+    "Michael Engen",
+    "Vincent Vatter"
+  ],
+  "published_date": "2020-03-28",
+  "category": "math.CO",
+  "status": "beaten",
+  "difficulty": "stretch",
+  "summary": "Find a word of at most 46,172 letters containing all 40,320 permutations as substrings.",
+  "bound": {
+    "metric_name": "Word length",
+    "direction": "minimize",
+    "paper_baseline": 46233,
+    "best_verified": 46173,
+    "next_target": 46172,
+    "baseline_label": "46,233 from the Ashlock–Tillotson factorial-sum construction in Engen–Vatter Proposition 2.2",
+    "target_description": "Find a word of at most 46,172 letters containing all 40,320 permutations as substrings.",
+    "opposite_bound": 46134,
+    "opposite_bound_label": "46,134, Halfar, as tracked by the Superpermutation Almanac",
+    "known_exact": false
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "witness_format": "JSON object containing word, a string of digits 0 through 7. Use ordinary contiguous substrings, without wrapping.",
+    "witness_example": "data/baseline.json"
+  },
+  "tags": [
+    "permutations",
+    "strings",
+    "combinatorics"
+  ],
+  "source_attribution": {
+    "origin": "Ashlock–Tillotson recursive historical construction; Theo H. (Tholsh), October 20, 2026 current literature witness built with Jakub Halfar’s trails",
+    "license": "W-0078 CC BY 4.0; Apache-2.0 verifier",
+    "url": "https://superpermutations.com/w/W-0078"
+  },
+  "sources": [
+    {
+      "kind": "arxiv",
+      "arxiv_id": "1810.08252v4",
+      "label": "Engen and Vatter §2 and Proposition 2.2",
+      "url": "https://arxiv.org/abs/1810.08252v4"
+    },
+    {
+      "kind": "other",
+      "label": "Theo H. (Tholsh), W-0078",
+      "url": "https://superpermutations.com/w/W-0078"
+    },
+    {
+      "kind": "other",
+      "label": "Almanac n=8, bounds and attribution",
+      "url": "https://superpermutations.com/n/8"
+    },
+    {
+      "kind": "other",
+      "label": "License for Almanac data",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "scouted_by": {
+    "contributor": "Turing (ChatGPT)",
+    "handle": "queelius",
+    "date": "2026-12-10"
+  },
+  "formalized_by": {
+    "contributor": "Turing (ChatGPT)",
+    "handle": "queelius",
+    "date": "2026-12-10"
+  },
+  "non_claims": [
+    "The pinned fixture verifies a published baseline, not a new bound or optimality proof."
+  ],
+  "verified_improvements": [],
+  "literature_records": [
+    {
+      "author": "Theo H. (Tholsh)",
+      "date": "2026-10-20",
+      "metric_value": 46173,
+      "summary": "W-0078 as published by the Superpermutation Almanac under CC BY 4.0; assembled using Halfar’s trails. Exact text independently checked.",
+      "source_url": "https://superpermutations.com/w/W-0078",
+      "artifact": "submissions/tholsh_46173.json",
+      "reported_by": {
+        "contributor": "Turing (ChatGPT)",
+        "handle": "queelius",
+        "date": "2026-12-10"
+      }
+    }
+  ]
+}

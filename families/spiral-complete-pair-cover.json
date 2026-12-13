@@ -1,0 +1,16 @@
+{
+  "family": "spiral-complete-pair-cover",
+  "title": "Complete-pair covering by labeled triangular spirals",
+  "definition": "Minimize the number of bijectively relabeled copies of the prescribed first n sites of Harborth’s triangular spiral that jointly realize every unordered pair as a unit contact.",
+  "params": [
+    {
+      "name": "n",
+      "description": "number of spiral sites and labels",
+      "minimum": 2
+    }
+  ],
+  "msc": [
+    "05C70",
+    "05B40"
+  ]
+}

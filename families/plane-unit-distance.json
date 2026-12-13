@@ -1,0 +1,16 @@
+{
+  "family": "plane-unit-distance",
+  "title": "Unit distances determined by planar points",
+  "definition": "Maximize the number of unordered pairs of distinct planar points separated by Euclidean distance exactly one.",
+  "params": [
+    {
+      "name": "n",
+      "description": "number of distinct points",
+      "minimum": 2
+    }
+  ],
+  "msc": [
+    "52C10",
+    "51M05"
+  ]
+}

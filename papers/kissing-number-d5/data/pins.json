@@ -1,0 +1,6 @@
+{
+  "description": "Classical D5 root directions independently generated from the formula in Cohn–Rajagopal §2.",
+  "files": {
+    "data/baseline.json": "7f100b1b3a12466c118787ccd07f51eebe9086d3868d8e5c4b52eda89d886378"
+  }
+}

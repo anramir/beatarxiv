@@ -1,0 +1,6 @@
+{
+  "description": "Dobbelaere’s 51-gate ten-layer network, flattened in layer order. MIT.",
+  "files": {
+    "data/baseline.json": "76d0e01afd242475e615e90dab15bef656de435a7b64e088438a5cb9df23cb40"
+  }
+}

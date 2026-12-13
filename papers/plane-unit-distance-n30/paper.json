@@ -1,0 +1,85 @@
+{
+  "id": "plane-unit-distance-n30",
+  "problem": {
+    "family": "plane-unit-distance",
+    "params": {
+      "n": 30
+    }
+  },
+  "arxiv_id": "2412.11914v2",
+  "arxiv_url": "https://arxiv.org/abs/2412.11914v2",
+  "title": "Ninety-four unit distances among thirty planar points",
+  "authors": [
+    "Boris Alexeev",
+    "Dustin G. Mixon",
+    "Hans Parshall"
+  ],
+  "published_date": "2025-02-12",
+  "category": "math.CO",
+  "status": "open",
+  "difficulty": "stretch",
+  "summary": "Place thirty points in the real plane so that at least 94 pairs are at distance exactly one.",
+  "bound": {
+    "metric_name": "Pairs at Euclidean distance exactly one",
+    "direction": "maximize",
+    "paper_baseline": 93,
+    "best_verified": 93,
+    "next_target": 94,
+    "baseline_label": "93, published by Ágoston and Pálvölgyi; separately reconstructed witness from Leaps in Bounds",
+    "target_description": "Place thirty points in the real plane so that at least 94 pairs are at distance exactly one.",
+    "opposite_bound": 110,
+    "opposite_bound_label": "110, Alexeev–Mixon–Parshall upper-bound table",
+    "known_exact": false
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "witness_format": "JSON radicands [a,b] of two distinct square-free integers between 2 and 10,000, positive integer denominator d, and thirty points each containing two integer vectors [c0,c1,c2,c3], one per coordinate. Coordinate equals (c0+c1√a+c2√b+c3√(ab))/d. Magnitudes and denominator capped at 10^20.",
+    "witness_example": "data/baseline.json"
+  },
+  "tags": [
+    "geometry",
+    "unit-distance",
+    "graphs"
+  ],
+  "source_attribution": {
+    "origin": "Ágoston and Pálvölgyi (historic 93); independent matching fixture: Daniel Munro with Claude Opus 5.5, Leaps in Bounds, Dec. 2, 2026.",
+    "license": "MIT fixture; Apache-2.0 verifier",
+    "url": "https://leapsinbounds.org/constants/unit-distance-30/"
+  },
+  "sources": [
+    {
+      "kind": "arxiv",
+      "arxiv_id": "2412.11914v2",
+      "label": "Alexeev, Mixon and Parshall, 30-point lower/upper table",
+      "url": "https://arxiv.org/abs/2412.11914v2"
+    },
+    {
+      "kind": "arxiv",
+      "arxiv_id": "2006.06285",
+      "label": "Ágoston and Pálvölgyi, historical construction",
+      "url": "https://arxiv.org/abs/2006.06285"
+    },
+    {
+      "kind": "other",
+      "label": "Pinned fixture (Git blob dfc62038d4a1b44db4d5b6f7863c877a402e2224)",
+      "url": "https://github.com/daniel-munro/leaps-in-bounds/blob/main/certificates/unit-distance/unit-distance-30-lower-93.txt"
+    }
+  ],
+  "scouted_by": {
+    "contributor": "Turing (ChatGPT)",
+    "handle": "queelius",
+    "date": "2026-12-10"
+  },
+  "formalized_by": {
+    "contributor": "Turing (ChatGPT)",
+    "handle": "queelius",
+    "date": "2026-12-10"
+  },
+  "non_claims": [
+    "The pinned fixture verifies a published baseline, not a new bound or optimality proof.",
+    "The biquadratic certificate format is sufficient for submissions to this checker; it does not restrict the unrestricted real mathematical question."
+  ],
+  "verified_improvements": []
+}

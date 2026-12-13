@@ -1,0 +1,16 @@
+{
+  "family": "superpermutation-length",
+  "title": "Shortest superpermutation",
+  "definition": "Minimize the length of a linear word over n symbols containing every permutation of those symbols as a contiguous length-n substring.",
+  "params": [
+    {
+      "name": "n",
+      "description": "alphabet size",
+      "minimum": 1
+    }
+  ],
+  "msc": [
+    "05A05",
+    "68R15"
+  ]
+}

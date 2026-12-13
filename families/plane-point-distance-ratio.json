@@ -1,0 +1,16 @@
+{
+  "family": "plane-point-distance-ratio",
+  "title": "Maximum-to-minimum pair distance ratio",
+  "definition": "Minimize the ratio of the largest to smallest pairwise Euclidean distance among n distinct planar points. Score is the ratio rounded up after multiplying by 10^12.",
+  "params": [
+    {
+      "name": "n",
+      "description": "number of distinct points",
+      "minimum": 2
+    }
+  ],
+  "msc": [
+    "52C10",
+    "51M16"
+  ]
+}

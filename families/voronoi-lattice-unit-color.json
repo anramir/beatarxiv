@@ -1,0 +1,16 @@
+{
+  "family": "voronoi-lattice-unit-color",
+  "title": "Voronoi lattice Euclidean unit-distance coloring",
+  "definition": "Minimize the index of a full-rank sublattice in a Euclidean lattice in dimension d such that the distance between any two distinct same-color Voronoi cells strictly exceeds the cell diameter. Colors are cosets. Scaling then yields a proper coloring for unit distance.",
+  "params": [
+    {
+      "name": "d",
+      "description": "ambient dimension",
+      "minimum": 1
+    }
+  ],
+  "msc": [
+    "05C15",
+    "52C07"
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "id": "voronoi-lattice-unit-color-d4",
+  "problem": {
+    "family": "voronoi-lattice-unit-color",
+    "params": {
+      "d": 4
+    }
+  },
+  "arxiv_id": "2609.20436v1",
+  "arxiv_url": "https://arxiv.org/abs/2609.20436v1",
+  "title": "Color four-dimensional space with at most 42 lattice colors",
+  "authors": [
+    "Leonid Ivanov",
+    "Nadezhda Glushkova"
+  ],
+  "published_date": "2026-09-17",
+  "category": "math.CO",
+  "status": "open",
+  "difficulty": "stretch",
+  "summary": "Certify a Voronoi-lattice coloring with at most 42 colors avoiding unit distance.",
+  "bound": {
+    "metric_name": "Index of the coloring sublattice",
+    "direction": "minimize",
+    "paper_baseline": 43,
+    "best_verified": 43,
+    "next_target": 42,
+    "baseline_label": "43 colors, Ivanov–Glushkova Theorem 3.1",
+    "target_description": "Certify a Voronoi-lattice coloring with at most 42 colors avoiding unit distance.",
+    "opposite_bound": 11,
+    "opposite_bound_label": "11, Davies Theorem 1.1 and Table 1 (unrestricted coloring)",
+    "known_exact": false
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "witness_format": "JSON gram and basis: exact 4×4 integer matrices, Gram positive definite and basis rows of the coloring sublattice; vectors: four to fifteen nonzero integral outer-cell test vectors; directions: pairs [translation, support normal], each integral four-vectors. See README for finite caps and separation proof.",
+    "witness_example": "data/baseline.json"
+  },
+  "tags": [
+    "lattices",
+    "geometry",
+    "colorings"
+  ],
+  "source_attribution": {
+    "origin": "Ivanov–Glushkova Theorem 3.1 Gram and sublattice; independently computed outer-cell support directions.",
+    "license": "MIT inputs; Apache-2.0 verifier",
+    "url": "https://github.com/ivaleo/Chromatic"
+  },
+  "sources": [
+    {
+      "kind": "arxiv",
+      "arxiv_id": "2609.20436v1",
+      "label": "Ivanov and Glushkova, Proposition 2.3, Theorem 3.1 and §6",
+      "url": "https://arxiv.org/abs/2609.20436v1"
+    },
+    {
+      "kind": "other",
+      "label": "Author MIT data and source",
+      "url": "https://github.com/ivaleo/Chromatic"
+    },
+    {
+      "kind": "arxiv",
+      "arxiv_id": "2610.12301v1",
+      "label": "Davies, Theorem 1.1 and Table 1; transfers the measurable lower bound of DeCorte, de Oliveira Filho and Vallentin",
+      "url": "https://arxiv.org/abs/2610.12301v1"
+    }
+  ],
+  "scouted_by": {
+    "contributor": "Turing (ChatGPT)",
+    "handle": "queelius",
+    "date": "2026-12-10"
+  },
+  "formalized_by": {
+    "contributor": "Turing (ChatGPT)",
+    "handle": "queelius",
+    "date": "2026-12-10"
+  },
+  "non_claims": [
+    "The pinned fixture verifies a published baseline, not a new bound or optimality proof.",
+    "No optimality claim for the lattice template or the unrestricted chromatic number."
+  ],
+  "verified_improvements": []
+}

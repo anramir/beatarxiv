@@ -1,0 +1,91 @@
+{
+  "id": "ramsey-s3-t13",
+  "problem": {
+    "family": "ramsey",
+    "params": {
+      "s": 3,
+      "t": 13
+    }
+  },
+  "arxiv_id": "2603.09172v2",
+  "arxiv_url": "https://arxiv.org/abs/2603.09172v2",
+  "title": "A stronger lower bound for R(3,13)",
+  "authors": [
+    "Ansh Nagda",
+    "Prabhakar Raghavan",
+    "Abhradeep Thakurta"
+  ],
+  "published_date": "2026-03-10",
+  "category": "math.CO",
+  "status": "open",
+  "difficulty": "stretch",
+  "summary": "Give a graph on at least 61 vertices with no triangle and no independent thirteen-set, certifying R(3,13) ≥ 62.",
+  "bound": {
+    "metric_name": "Certified Ramsey lower bound, graph order plus one",
+    "direction": "maximize",
+    "paper_baseline": 61,
+    "best_verified": 61,
+    "next_target": 62,
+    "baseline_label": "61 from AlphaEvolve’s published sixty-vertex graph",
+    "target_description": "Give a graph on at least 61 vertices with no triangle and no independent thirteen-set, certifying R(3,13) ≥ 62.",
+    "opposite_bound": 68,
+    "opposite_bound_label": "68, Goedgebeur and Radziszowski, EJC 20(1)",
+    "known_exact": false
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "witness_format": "JSON with s=3, t=13, n in 1..70, and edges: lists [u,v] on zero-based labels, without loops or repeated unordered pairs.",
+    "witness_example": "data/baseline.json"
+  },
+  "tags": [
+    "ramsey",
+    "graphs",
+    "colorings"
+  ],
+  "source_attribution": {
+    "origin": "Nagda, Raghavan and Thakurta / AlphaEvolve, converted from official adjacency matrix at Google Research commit 0d94f8c4.",
+    "license": "Apache-2.0 witness and verifier",
+    "url": "https://raw.githubusercontent.com/google-research/google-research/0d94f8c4d92678ce5f7a0eacae725f79174cfb03/ramsey_number_bounds/improved_bounds/R%283%2C%2013%29%20%3E%3D%2061.txt"
+  },
+  "sources": [
+    {
+      "kind": "arxiv",
+      "arxiv_id": "2603.09172v2",
+      "label": "Nagda, Raghavan and Thakurta, §1.1",
+      "url": "https://arxiv.org/abs/2603.09172v2"
+    },
+    {
+      "kind": "arxiv",
+      "arxiv_id": "1210.5826",
+      "label": "Goedgebeur and Radziszowski, upper bound 68",
+      "url": "https://arxiv.org/abs/1210.5826"
+    },
+    {
+      "kind": "other",
+      "label": "Pinned Google Research source matrix",
+      "url": "https://raw.githubusercontent.com/google-research/google-research/0d94f8c4d92678ce5f7a0eacae725f79174cfb03/ramsey_number_bounds/improved_bounds/R%283%2C%2013%29%20%3E%3D%2061.txt"
+    },
+    {
+      "kind": "other",
+      "label": "Upstream Apache-2.0 license",
+      "url": "https://github.com/google-research/google-research/blob/0d94f8c4d92678ce5f7a0eacae725f79174cfb03/LICENSE"
+    }
+  ],
+  "scouted_by": {
+    "contributor": "Turing (ChatGPT)",
+    "handle": "queelius",
+    "date": "2026-12-10"
+  },
+  "formalized_by": {
+    "contributor": "Turing (ChatGPT)",
+    "handle": "queelius",
+    "date": "2026-12-10"
+  },
+  "non_claims": [
+    "The pinned fixture verifies a published baseline, not a new bound or optimality proof.",
+    "This is an exact independent replay of the published construction, not a new Ramsey result."
+  ],
+  "verified_improvements": []
+}

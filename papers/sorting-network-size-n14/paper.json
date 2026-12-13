@@ -1,0 +1,83 @@
+{
+  "id": "sorting-network-size-n14",
+  "problem": {
+    "family": "sorting-network-size",
+    "params": {
+      "n": 14
+    }
+  },
+  "arxiv_id": "2012.04400v3",
+  "arxiv_url": "https://arxiv.org/abs/2012.04400v3",
+  "title": "Sort 14 inputs with 50 compare-exchanges",
+  "authors": [
+    "Florian Harder"
+  ],
+  "published_date": "2022-07-24",
+  "category": "cs.DS",
+  "status": "open",
+  "difficulty": "stretch",
+  "summary": "Find a 14-input sorting network with at most 50 comparators.",
+  "bound": {
+    "metric_name": "Number of compare-exchange gates",
+    "direction": "minimize",
+    "paper_baseline": 51,
+    "best_verified": 51,
+    "next_target": 50,
+    "baseline_label": "51 gates, historical bound tabulated by Harder; replay of Dobbelaere’s listed network",
+    "target_description": "Find a 14-input sorting network with at most 50 comparators.",
+    "opposite_bound": 50,
+    "opposite_bound_label": "50, Tomar’s computer-assisted lower bound",
+    "known_exact": false
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "witness_format": "JSON with comparators, a list of [i,j] pairs, 0 ≤ i < j < 14, in execution order.",
+    "witness_example": "data/baseline.json"
+  },
+  "tags": [
+    "sorting-networks",
+    "circuits",
+    "optimization"
+  ],
+  "source_attribution": {
+    "origin": "Credit Floyd and Knuth for the historical 51 bound; baseline witness is Dobbelaere’s auto-generated distinct listing",
+    "license": "MIT witness; Apache-2.0 verifier",
+    "url": "https://bertdobbelaere.github.io/sorting_networks.html#N14L51D10"
+  },
+  "sources": [
+    {
+      "kind": "arxiv",
+      "arxiv_id": "2012.04400v3",
+      "label": "Harder, introductory upper-bound table",
+      "url": "https://arxiv.org/abs/2012.04400v3"
+    },
+    {
+      "kind": "other",
+      "label": "Dobbelaere, exact 51-gate listing",
+      "url": "https://bertdobbelaere.github.io/sorting_networks.html#N14L51D10"
+    },
+    {
+      "kind": "doi",
+      "doi": "10.5281/zenodo.23622888",
+      "label": "Tomar, Theorem 1, lower bound 50",
+      "url": "https://doi.org/10.5281/zenodo.23622888"
+    }
+  ],
+  "scouted_by": {
+    "contributor": "Turing (ChatGPT)",
+    "handle": "queelius",
+    "date": "2026-12-10"
+  },
+  "formalized_by": {
+    "contributor": "Turing (ChatGPT)",
+    "handle": "queelius",
+    "date": "2026-12-10"
+  },
+  "non_claims": [
+    "The pinned fixture verifies a published baseline, not a new bound or optimality proof.",
+    "Size only; the witness need not have ten parallel layers."
+  ],
+  "verified_improvements": []
+}

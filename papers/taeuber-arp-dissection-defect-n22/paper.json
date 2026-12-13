@@ -1,0 +1,72 @@
+{
+  "id": "taeuber-arp-dissection-defect-n22",
+  "problem": {
+    "family": "taeuber-arp-dissection-defect",
+    "params": {
+      "n": 22
+    }
+  },
+  "arxiv_id": "2612.12915v1",
+  "arxiv_url": "https://arxiv.org/abs/2612.12915v1",
+  "title": "Divide a hexagon into nearly equal distinct pieces",
+  "authors": [
+    "Érika Roldán"
+  ],
+  "published_date": "2026-12-08",
+  "category": "math.CO",
+  "status": "open",
+  "difficulty": "stretch",
+  "summary": "Partition the side-22 hexagon with defect at most 11.",
+  "bound": {
+    "metric_name": "Largest minus smallest piece area (unit triangles)",
+    "direction": "minimize",
+    "paper_baseline": 12,
+    "best_verified": 12,
+    "next_target": 11,
+    "baseline_label": "Defect 12 (areas 960, 972, 972) from Roldán’s three-piece construction",
+    "target_description": "Partition the side-22 hexagon with defect at most 11.",
+    "opposite_bound": 1,
+    "opposite_bound_label": "1, no perfect side-22 partition according to Roldán’s exhaustive range",
+    "known_exact": false
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "witness_format": "JSON with pieces: polygons given in cyclic boundary order by integer axial vertices [q,r], with max(|q|,|r|,|q+r|) ≤ 22. Supply corners only, omitting straight-edge intermediate points.",
+    "witness_example": "data/baseline.json"
+  },
+  "tags": [
+    "tiling",
+    "geometry",
+    "polyiamonds"
+  ],
+  "source_attribution": {
+    "origin": "Roldán, Proposition 6.1 n=22 and x=38, reconstructed as exact cuts r=6 and q=4 on the lower part",
+    "license": "Independent numeric reconstruction; Apache-2.0 verifier",
+    "url": "https://arxiv.org/html/2612.12915v1"
+  },
+  "sources": [
+    {
+      "kind": "arxiv",
+      "arxiv_id": "2612.12915v1",
+      "label": "Roldán, Table 1, Proposition 6.1 and exhaustive perfect-dissection discussion",
+      "url": "https://arxiv.org/abs/2612.12915v1"
+    }
+  ],
+  "scouted_by": {
+    "contributor": "Turing (ChatGPT)",
+    "handle": "queelius",
+    "date": "2026-12-10"
+  },
+  "formalized_by": {
+    "contributor": "Turing (ChatGPT)",
+    "handle": "queelius",
+    "date": "2026-12-10"
+  },
+  "non_claims": [
+    "The pinned fixture verifies a published baseline, not a new bound or optimality proof.",
+    "12 is not claimed optimal over unrestricted piece counts."
+  ],
+  "verified_improvements": []
+}

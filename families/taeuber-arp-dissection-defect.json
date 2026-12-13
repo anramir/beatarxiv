@@ -1,0 +1,16 @@
+{
+  "family": "taeuber-arp-dissection-defect",
+  "title": "Sophie Taeuber-Arp dissection defect",
+  "definition": "Minimize the difference between largest and smallest piece areas, in unit triangles, when a triangular-lattice regular hexagon of side n is partitioned into at least two pairwise noncongruent convex polyiamonds. The piece count is not fixed.",
+  "params": [
+    {
+      "name": "n",
+      "description": "side length of the hexagon",
+      "minimum": 1
+    }
+  ],
+  "msc": [
+    "52C20",
+    "05B45"
+  ]
+}

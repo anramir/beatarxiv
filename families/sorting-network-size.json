@@ -1,0 +1,16 @@
+{
+  "family": "sorting-network-size",
+  "title": "Minimum size of a sorting network",
+  "definition": "Minimize the number of compare-exchange gates in an input-oblivious network sorting n values. Each gate sends the smaller value to the smaller wire index. There is no separate bound on parallel depth.",
+  "params": [
+    {
+      "name": "n",
+      "description": "number of input wires",
+      "minimum": 2
+    }
+  ],
+  "msc": [
+    "68P10",
+    "68Q06"
+  ]
+}

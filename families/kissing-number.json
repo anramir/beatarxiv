@@ -1,0 +1,15 @@
+{
+  "family": "kissing-number",
+  "title": "Kissing number in Euclidean space",
+  "definition": "Maximize the number of real Euclidean unit vectors such that every distinct pair has inner product at most one half. These vectors are equivalent to tangency directions of congruent nonoverlapping balls around a central ball.",
+  "params": [
+    {
+      "name": "d",
+      "description": "ambient dimension",
+      "minimum": 2
+    }
+  ],
+  "msc": [
+    "52C17"
+  ]
+}

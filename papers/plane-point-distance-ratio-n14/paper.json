@@ -1,0 +1,91 @@
+{
+  "id": "plane-point-distance-ratio-n14",
+  "problem": {
+    "family": "plane-point-distance-ratio",
+    "params": {
+      "n": 14
+    }
+  },
+  "arxiv_id": "2511.02864v3",
+  "arxiv_url": "https://arxiv.org/abs/2511.02864v3",
+  "title": "Fourteen points with more even distances",
+  "authors": [
+    "Bogdan Georgiev",
+    "Javier Gómez-Serrano",
+    "Terence Tao",
+    "Adam Zsolt Wagner"
+  ],
+  "published_date": "2025-12-22",
+  "category": "math.CO",
+  "status": "open",
+  "difficulty": "stretch",
+  "summary": "Give fourteen distinct planar points with a score of at most 3,315,828,389,056 ticks.",
+  "bound": {
+    "metric_name": "Ceiling of 10^12 times distance ratio",
+    "direction": "minimize",
+    "paper_baseline": 3315828389057,
+    "best_verified": 3315828389057,
+    "next_target": 3315828389056,
+    "baseline_label": "3,315,828,389,057 ticks from the exact rational reconstruction of Cantrell’s 2009 construction",
+    "target_description": "Give fourteen distinct planar points with a score of at most 3,315,828,389,056 ticks.",
+    "opposite_bound": 3151195929925,
+    "opposite_bound_label": "3,151,195,929,925 ticks via the proven D13 bound and monotonicity",
+    "known_exact": false
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "witness_format": "JSON with points: fourteen distinct integer coordinate pairs, magnitudes at most 10^40. Uniform scaling leaves the ratio unchanged.",
+    "witness_example": "data/baseline.json"
+  },
+  "tags": [
+    "packing",
+    "geometry",
+    "distances"
+  ],
+  "source_attribution": {
+    "origin": "David Cantrell’s 2009 contact pattern; Erich Friedman archive and Audet–Fournier–Hansen–Messine Table 1, Fig. 3; integer coordinates independently reconstructed",
+    "license": "Independently reconstructed coordinates; Apache-2.0 verifier",
+    "url": "https://erich-friedman.github.io/packing/maxmin/"
+  },
+  "sources": [
+    {
+      "kind": "arxiv",
+      "arxiv_id": "2511.02864v3",
+      "label": "Georgiev et al., Problem 6.50, §30",
+      "url": "https://arxiv.org/abs/2511.02864v3"
+    },
+    {
+      "kind": "doi",
+      "doi": "10.1007/s11590-010-0185-y",
+      "label": "Audet et al., Table 1 and Figure 3",
+      "url": "https://doi.org/10.1007/s11590-010-0185-y"
+    },
+    {
+      "kind": "other",
+      "label": "Cantrell n=14 construction, Friedman archive",
+      "url": "https://erich-friedman.github.io/packing/maxmin/"
+    },
+    {
+      "kind": "preprint",
+      "label": "Jeong v3 Theorem 1(c) and open problems, p. 24",
+      "url": "https://hexagonmath.org/pdf/2612.01031v3"
+    }
+  ],
+  "scouted_by": {
+    "contributor": "Turing (ChatGPT)",
+    "handle": "queelius",
+    "date": "2026-12-10"
+  },
+  "formalized_by": {
+    "contributor": "Turing (ChatGPT)",
+    "handle": "queelius",
+    "date": "2026-12-10"
+  },
+  "non_claims": [
+    "The pinned fixture verifies a published baseline, not a new bound or optimality proof.",
+    "A sub-tick change need not change the integer score."
+  ],
+  "verified_improvements": []
+}

@@ -1,0 +1,6 @@
+{
+  "description": "Independent reconstruction of Roldán’s Proposition 6.1 at side 22 and x=38.",
+  "files": {
+    "data/baseline.json": "d2048f718f4a0eb33238d54092fd7fa41c053d57374cc593f226316373c42266"
+  }
+}

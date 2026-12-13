@@ -1,0 +1,85 @@
+{
+  "id": "kissing-number-d5",
+  "problem": {
+    "family": "kissing-number",
+    "params": {
+      "d": 5
+    }
+  },
+  "arxiv_id": "2412.00937v3",
+  "arxiv_url": "https://arxiv.org/abs/2412.00937v3",
+  "title": "The five-dimensional kissing problem",
+  "authors": [
+    "Henry Cohn",
+    "Isaac Rajagopal"
+  ],
+  "published_date": "2026-03-04",
+  "category": "math.MG",
+  "status": "open",
+  "difficulty": "stretch",
+  "summary": "Give 41 directions in real five-dimensional space with pairwise angles at least 60 degrees.",
+  "bound": {
+    "metric_name": "Number of kissing directions",
+    "direction": "maximize",
+    "paper_baseline": 40,
+    "best_verified": 40,
+    "next_target": 41,
+    "baseline_label": "40 from the classical D5 root system",
+    "target_description": "Give 41 directions in real five-dimensional space with pairwise angles at least 60 degrees.",
+    "opposite_bound": 43,
+    "opposite_bound_label": "43, Tomar’s exact semidefinite certificate, Theorem 1",
+    "known_exact": false
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "witness_format": "JSON with vectors: 1 to 43 arrays of five bounded nonzero integer direction coordinates. The verifier tests the angle after implicit normalization.",
+    "witness_example": "data/baseline.json"
+  },
+  "tags": [
+    "spherical-codes",
+    "packing",
+    "geometry"
+  ],
+  "source_attribution": {
+    "origin": "Classical D5 (Korkine and Zolotareff); Cohn and Rajagopal §2 describes the signed-unit-pair formula",
+    "license": "Independent classical construction; Apache-2.0 verifier",
+    "url": "https://arxiv.org/html/2412.00937v3#S2"
+  },
+  "sources": [
+    {
+      "kind": "arxiv",
+      "arxiv_id": "2412.00937v3",
+      "label": "Cohn and Rajagopal, §2: D5 roots",
+      "url": "https://arxiv.org/abs/2412.00937v3"
+    },
+    {
+      "kind": "doi",
+      "doi": "10.1007/s00454-026-00841-x",
+      "label": "Version of record",
+      "url": "https://doi.org/10.1007/s00454-026-00841-x"
+    },
+    {
+      "kind": "doi",
+      "doi": "10.5281/zenodo.23638108",
+      "label": "Tomar, Theorem 1, upper bound 43",
+      "url": "https://doi.org/10.5281/zenodo.23638108"
+    }
+  ],
+  "scouted_by": {
+    "contributor": "Turing (ChatGPT)",
+    "handle": "queelius",
+    "date": "2026-12-10"
+  },
+  "formalized_by": {
+    "contributor": "Turing (ChatGPT)",
+    "handle": "queelius",
+    "date": "2026-12-10"
+  },
+  "non_claims": [
+    "The pinned fixture verifies a published baseline, not a new bound or optimality proof.",
+    "Size 40 is conjecturally optimal; the verifier does not prove this."
+  ],
+  "verified_improvements": []
+}

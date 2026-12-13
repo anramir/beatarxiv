@@ -1,0 +1,6 @@
+{
+  "description": "Google AlphaEvolve 60-vertex matrix, normalized to exact undirected edge list; source Apache-2.0.",
+  "files": {
+    "data/baseline.json": "fbcba71cf9a98bfce0b2253c8458e7bd6d67cb633989f6bbf620a8fe809f845c"
+  }
+}

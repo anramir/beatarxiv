@@ -1,0 +1,6 @@
+{
+  "description": "Daniel Munro / Claude Opus 5.5 matching-93 construction; source TeX coordinates translated to four integer coefficients per coordinate.",
+  "files": {
+    "data/baseline.json": "dffb4f3440f6802d9f3c2d5b0958ee26fba1fba9c8fe8abdab412a89ed371b7e"
+  }
+}
