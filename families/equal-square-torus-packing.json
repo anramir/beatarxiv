@@ -1,0 +1,15 @@
+{
+  "family": "equal-square-torus-packing",
+  "title": "Congruent square packing on the flat square torus",
+  "definition": "Maximize the area covered by n congruent squares on the unit square flat torus R²/Z². Squares may independently rotate and cross seams, but their interiors and lattice translates may not overlap.",
+  "params": [
+    {
+      "name": "n",
+      "description": "number of congruent squares",
+      "minimum": 1
+    }
+  ],
+  "msc": [
+    "52C15"
+  ]
+}

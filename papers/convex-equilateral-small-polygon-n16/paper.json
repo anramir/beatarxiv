@@ -1,0 +1,84 @@
+{
+  "id": "convex-equilateral-small-polygon-n16",
+  "problem": {
+    "family": "convex-equilateral-small-polygon",
+    "params": {
+      "n": 16
+    }
+  },
+  "arxiv_id": "2105.10618v4",
+  "arxiv_url": "https://arxiv.org/abs/2105.10618v4",
+  "title": "Maximum perimeter of an equilateral diameter-one 16-gon",
+  "authors": [
+    "Christian Bingane",
+    "Charles Audet"
+  ],
+  "published_date": "2021-05-22",
+  "category": "math.OC",
+  "status": "open",
+  "difficulty": "stretch",
+  "summary": "Find a strict convex equilateral 16-gon of diameter at most one with scaled perimeter at least 3,135,287,889.",
+  "bound": {
+    "metric_name": "Perimeter in billionths, rounded down",
+    "direction": "maximize",
+    "paper_baseline": 3135287888,
+    "best_verified": 3135287888,
+    "next_target": 3135287889,
+    "baseline_label": "3,135,287,888, exact scaled floor of the A16 construction",
+    "target_description": "Find a strict convex equilateral 16-gon of diameter at most one with scaled perimeter at least 3,135,287,889.",
+    "opposite_bound": 3136548490,
+    "opposite_bound_label": "3,136,548,490, floor of 10^9 times 32 sin(π/32)",
+    "known_exact": false
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "witness_format": "JSON with root polynomial, rational bracket, common coordinate denominator polynomial, sixteen pairs of coordinate numerator polynomials in cyclic order, and claimed score. Coefficients are listed in increasing degree order.",
+    "witness_example": "data/baseline.json"
+  },
+  "tags": [
+    "geometry",
+    "optimization",
+    "exact-arithmetic"
+  ],
+  "source_attribution": {
+    "origin": "Bingane and Audet, Theorem 1 and Fig. 6; Ayala Hoffmann and Ayala Coppola give coordinates, certified value and local maximality.",
+    "license": "Independently regenerated numeric construction",
+    "url": "https://arxiv.org/html/2611.23066v1"
+  },
+  "sources": [
+    {
+      "kind": "arxiv",
+      "arxiv_id": "2105.10618v4",
+      "label": "Bingane and Audet, Theorem 1 and Figure 6",
+      "url": "https://arxiv.org/abs/2105.10618v4"
+    },
+    {
+      "kind": "arxiv",
+      "arxiv_id": "2611.23066v1",
+      "label": "Ayala Hoffmann and Ayala Coppola, §5.2, Proposition 6.2(2) and §6.7",
+      "url": "https://arxiv.org/abs/2611.23066v1"
+    },
+    {
+      "kind": "doi",
+      "doi": "10.1007/s00013-022-01745-x",
+      "label": "Bingane and Audet, version of record",
+      "url": "https://doi.org/10.1007/s00013-022-01745-x"
+    }
+  ],
+  "scouted_by": {
+    "contributor": "Turing (ChatGPT)",
+    "handle": "queelius",
+    "date": "2026-12-10"
+  },
+  "formalized_by": {
+    "contributor": "Turing (ChatGPT)",
+    "handle": "queelius",
+    "date": "2026-12-10"
+  },
+  "non_claims": [
+    "The pinned fixture verifies a published baseline, not a new bound or optimality proof."
+  ],
+  "verified_improvements": []
+}

@@ -1,0 +1,84 @@
+{
+  "id": "sidon-ramsey-k8",
+  "problem": {
+    "family": "sidon-ramsey",
+    "params": {
+      "k": 8
+    }
+  },
+  "arxiv_id": "2611.41715v1",
+  "arxiv_url": "https://arxiv.org/abs/2611.41715v1",
+  "title": "Sidon–Ramsey number SR(8)",
+  "authors": [
+    "Edgardo Roldán-Pensado",
+    "Miguel Raggi",
+    "Tania Garibay"
+  ],
+  "published_date": "2026-11-30",
+  "category": "math.CO",
+  "status": "open",
+  "difficulty": "stretch",
+  "summary": "Partition [1,82] into at most eight Sidon sets to certify SR(8) ≥ 83.",
+  "bound": {
+    "metric_name": "Sidon–Ramsey lower bound",
+    "direction": "maximize",
+    "paper_baseline": 82,
+    "best_verified": 82,
+    "next_target": 83,
+    "baseline_label": "82, from a partition of [1,81]",
+    "target_description": "Partition [1,82] into at most eight Sidon sets to certify SR(8) ≥ 83.",
+    "opposite_bound": 86,
+    "opposite_bound_label": "86, Espinosa-García and Pellicer, Theorem 4.1",
+    "known_exact": false
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "witness_format": "JSON object with `parts`, a list of one to eight nonempty integer groups that partition [1,N]. Score N+1.",
+    "witness_example": "data/baseline.json"
+  },
+  "tags": [
+    "additive-combinatorics",
+    "ramsey",
+    "sidon-sets"
+  ],
+  "source_attribution": {
+    "origin": "Roldán-Pensado, Raggi and Garibay, Table 1, §5.5 and authors’ certificate 8.parts",
+    "license": "MIT (upstream witness)",
+    "url": "https://github.com/mraggi/sidon-ramsey-verification/blob/6f2607208a3315d1db6bd29762575250f7f7c230/lower_partitions.json"
+  },
+  "sources": [
+    {
+      "kind": "arxiv",
+      "arxiv_id": "2611.41715v1",
+      "label": "Roldán-Pensado, Raggi and Garibay, Table 1 and §5.5",
+      "url": "https://arxiv.org/abs/2611.41715v1"
+    },
+    {
+      "kind": "doi",
+      "doi": "10.1016/j.dam.2025.07.002",
+      "label": "Espinosa-García and Pellicer, Theorem 4.1",
+      "url": "https://doi.org/10.1016/j.dam.2025.07.002"
+    },
+    {
+      "kind": "other",
+      "label": "Authors’ certificate 8.parts at pinned commit",
+      "url": "https://github.com/mraggi/sidon-ramsey-verification/blob/6f2607208a3315d1db6bd29762575250f7f7c230/lower_partitions.json"
+    }
+  ],
+  "scouted_by": {
+    "contributor": "Turing (ChatGPT)",
+    "handle": "queelius",
+    "date": "2026-12-10"
+  },
+  "formalized_by": {
+    "contributor": "Turing (ChatGPT)",
+    "handle": "queelius",
+    "date": "2026-12-10"
+  },
+  "non_claims": [
+    "The pinned fixture verifies a published baseline, not a new bound or optimality proof."
+  ],
+  "verified_improvements": []
+}

@@ -1,0 +1,82 @@
+{
+  "id": "binary-torus-window-covering-h2-w6-r2",
+  "problem": {
+    "family": "binary-torus-window-covering",
+    "params": {
+      "h": 2,
+      "w": 6,
+      "r": 2
+    }
+  },
+  "arxiv_id": "2502.08424v2",
+  "arxiv_url": "https://arxiv.org/abs/2502.08424v2",
+  "title": "Radius-two covering of 2 × 6 binary windows",
+  "authors": [
+    "Yeow Meng Chee",
+    "Tuvi Etzion",
+    "Hoang Ta",
+    "Van Khu Vu"
+  ],
+  "published_date": "2025-02-12",
+  "category": "math.CO",
+  "status": "open",
+  "difficulty": "stretch",
+  "summary": "Cover all 4096 oriented binary 2 × 6 windows within two mismatches with area at most 155.",
+  "bound": {
+    "metric_name": "Torus area",
+    "direction": "minimize",
+    "paper_baseline": 156,
+    "best_verified": 156,
+    "next_target": 155,
+    "baseline_label": "156 cells (13 × 12) in Construction 5, Example 25",
+    "target_description": "Cover all 4096 oriented binary 2 × 6 windows within two mismatches with area at most 155.",
+    "opposite_bound": 52,
+    "opposite_bound_label": "52 cells by the radius-two Hamming ball volume bound",
+    "known_exact": false
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "witness_format": "JSON object with rows, a rectangular array of binary strings; at least two rows and six columns. Checker wraps in both directions.",
+    "witness_example": "data/baseline.json"
+  },
+  "tags": [
+    "covering",
+    "hamming-distance",
+    "torus"
+  ],
+  "source_attribution": {
+    "origin": "Chee, Etzion, Ta and Vu; reconstructed by rotating the 12-bit seed by triangular shifts and repeating the last row.",
+    "license": "Independently regenerated numeric construction",
+    "url": "https://arxiv.org/html/2502.08424v2"
+  },
+  "sources": [
+    {
+      "kind": "arxiv",
+      "arxiv_id": "2502.08424v2",
+      "label": "Chee, Etzion, Ta and Vu, Construction 5, Example 25",
+      "url": "https://arxiv.org/abs/2502.08424v2"
+    },
+    {
+      "kind": "doi",
+      "doi": "10.1007/s10623-025-01726-5",
+      "label": "Version of record",
+      "url": "https://doi.org/10.1007/s10623-025-01726-5"
+    }
+  ],
+  "scouted_by": {
+    "contributor": "Turing (ChatGPT)",
+    "handle": "queelius",
+    "date": "2026-12-10"
+  },
+  "formalized_by": {
+    "contributor": "Turing (ChatGPT)",
+    "handle": "queelius",
+    "date": "2026-12-10"
+  },
+  "non_claims": [
+    "The pinned fixture verifies a published baseline, not a new bound or optimality proof."
+  ],
+  "verified_improvements": []
+}

@@ -1,0 +1,78 @@
+{
+  "id": "multiset-single-deletion-code-q11-n7",
+  "problem": {
+    "family": "multiset-single-deletion-code",
+    "params": {
+      "q": 11,
+      "n": 7
+    }
+  },
+  "arxiv_id": "2607.13733v4",
+  "arxiv_url": "https://arxiv.org/abs/2607.13733v4",
+  "title": "Eleven-symbol, length-seven multiset single-deletion codes",
+  "authors": [
+    "Aryeh Lev Zabokritskiy"
+  ],
+  "published_date": "2026-07-15",
+  "category": "math.CO",
+  "status": "open",
+  "difficulty": "stretch",
+  "summary": "Find at least 1,769 length-seven multisets whose one-deletion shadows are pairwise disjoint.",
+  "bound": {
+    "metric_name": "Number of codewords",
+    "direction": "maximize",
+    "paper_baseline": 1768,
+    "best_verified": 1768,
+    "next_target": 1769,
+    "baseline_label": "1,768 length-seven multisets in one cyclic checksum class",
+    "target_description": "Find at least 1,769 length-seven multisets whose one-deletion shadows are pairwise disjoint.",
+    "opposite_bound": 3105,
+    "opposite_bound_label": "3,105, instantiated defect-weight fractional bound from v3 §9.2 Eq. (67)",
+    "known_exact": false
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "witness_format": "JSON with words, an array of 11-entry nonnegative integer multiplicity vectors, each summing to seven.",
+    "witness_example": "data/baseline.json"
+  },
+  "tags": [
+    "coding-theory",
+    "deletion-codes",
+    "multisets"
+  ],
+  "source_attribution": {
+    "origin": "Zabokritskiy, Proposition 2.3 and Eq. (2.2), citing Geramita, Gregory and Roberts and Kovačević and Tan.",
+    "license": "Independently regenerated numeric construction",
+    "url": "https://arxiv.org/html/2607.13733v4"
+  },
+  "sources": [
+    {
+      "kind": "arxiv",
+      "arxiv_id": "2607.13733v4",
+      "label": "Zabokritskiy, Proposition 2.3 and Eq. (2.2)",
+      "url": "https://arxiv.org/abs/2607.13733v4"
+    },
+    {
+      "kind": "arxiv",
+      "arxiv_id": "2607.13733v3",
+      "label": "Earlier explicit fractional upper bound, §9.2 Eq. (67)",
+      "url": "https://arxiv.org/abs/2607.13733v3"
+    }
+  ],
+  "scouted_by": {
+    "contributor": "Turing (ChatGPT)",
+    "handle": "queelius",
+    "date": "2026-12-10"
+  },
+  "formalized_by": {
+    "contributor": "Turing (ChatGPT)",
+    "handle": "queelius",
+    "date": "2026-12-10"
+  },
+  "non_claims": [
+    "The pinned fixture verifies a published baseline, not a new bound or optimality proof."
+  ],
+  "verified_improvements": []
+}

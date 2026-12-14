@@ -1,0 +1,77 @@
+{
+  "id": "van-der-waerden-r13-k3",
+  "problem": {
+    "family": "van-der-waerden",
+    "params": {
+      "r": 13,
+      "k": 3
+    }
+  },
+  "arxiv_id": "2611.41715v1",
+  "arxiv_url": "https://arxiv.org/abs/2611.41715v1",
+  "title": "Van der Waerden number W(13,3)",
+  "authors": [
+    "Edgardo Roldán-Pensado",
+    "Miguel Raggi",
+    "Tania Garibay"
+  ],
+  "published_date": "2026-11-30",
+  "category": "math.CO",
+  "status": "open",
+  "difficulty": "stretch",
+  "summary": "Color [1,2390] without a monochromatic 3-term progression to certify W(13,3) ≥ 2391.",
+  "bound": {
+    "metric_name": "Van der Waerden lower bound",
+    "direction": "maximize",
+    "paper_baseline": 2390,
+    "best_verified": 2390,
+    "next_target": 2391,
+    "baseline_label": "2390 from a checked 2389-point coloring",
+    "target_description": "Color [1,2390] without a monochromatic 3-term progression to certify W(13,3) ≥ 2391.",
+    "known_exact": false
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "witness_format": "JSON object with coloring, a nonempty string containing only letters a through m, at most 8000 positions. The score is length plus one.",
+    "witness_example": "data/baseline.json"
+  },
+  "tags": [
+    "colorings",
+    "ramsey",
+    "arithmetic-progressions"
+  ],
+  "source_attribution": {
+    "origin": "Roldán-Pensado, Raggi and Garibay, Theorem 1.3/Table 2 and §6.4; author certificate best[13].",
+    "license": "MIT (upstream witness)",
+    "url": "https://github.com/mraggi/sidon-ramsey-verification/blob/6f2607208a3315d1db6bd29762575250f7f7c230/vdw/certificates.json"
+  },
+  "sources": [
+    {
+      "kind": "arxiv",
+      "arxiv_id": "2611.41715v1",
+      "label": "Roldán-Pensado, Raggi and Garibay, Theorem 1.3 and Table 2",
+      "url": "https://arxiv.org/abs/2611.41715v1"
+    },
+    {
+      "kind": "other",
+      "label": "Exact author coloring in best[13], pinned commit",
+      "url": "https://github.com/mraggi/sidon-ramsey-verification/blob/6f2607208a3315d1db6bd29762575250f7f7c230/vdw/certificates.json"
+    }
+  ],
+  "scouted_by": {
+    "contributor": "Turing (ChatGPT)",
+    "handle": "queelius",
+    "date": "2026-12-10"
+  },
+  "formalized_by": {
+    "contributor": "Turing (ChatGPT)",
+    "handle": "queelius",
+    "date": "2026-12-10"
+  },
+  "non_claims": [
+    "The pinned fixture verifies a published baseline, not a new bound or optimality proof."
+  ],
+  "verified_improvements": []
+}

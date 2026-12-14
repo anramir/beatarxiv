@@ -1,0 +1,21 @@
+{
+  "family": "multiset-single-deletion-code",
+  "title": "Single-deletion codes for unordered multisets",
+  "definition": "Maximize the size of a family of length-n multisets over q symbols such that no two codewords can become the same multiset after deleting one occurrence. Order is ignored and repeated symbols are allowed.",
+  "params": [
+    {
+      "name": "q",
+      "description": "alphabet size",
+      "minimum": 2
+    },
+    {
+      "name": "n",
+      "description": "multiset cardinality",
+      "minimum": 2
+    }
+  ],
+  "msc": [
+    "94B25",
+    "05B40"
+  ]
+}

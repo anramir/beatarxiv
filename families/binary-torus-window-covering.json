@@ -1,0 +1,26 @@
+{
+  "family": "binary-torus-window-covering",
+  "title": "Binary torus window covering",
+  "definition": "Minimize the area of a binary rectangular doubly periodic tile whose consecutive h × w windows cover all oriented binary h × w patterns within Hamming distance r; the tile has at least h rows and w columns.",
+  "params": [
+    {
+      "name": "h",
+      "description": "height of a target window",
+      "minimum": 1
+    },
+    {
+      "name": "w",
+      "description": "width of a target window",
+      "minimum": 1
+    },
+    {
+      "name": "r",
+      "description": "Hamming radius",
+      "minimum": 0
+    }
+  ],
+  "msc": [
+    "05B40",
+    "94B75"
+  ]
+}
