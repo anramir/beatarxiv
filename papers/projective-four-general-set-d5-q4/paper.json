@@ -1,0 +1,82 @@
+{
+  "id": "projective-four-general-set-d5-q4",
+  "problem": {
+    "family": "projective-four-general-set",
+    "params": {
+      "d": 5,
+      "q": 4
+    }
+  },
+  "arxiv_id": "2610.03272v1",
+  "arxiv_url": "https://arxiv.org/abs/2610.03272v1",
+  "title": "The climb problem for 4-general sets in PG(n,4)",
+  "authors": [
+    "Liangdong Lu",
+    "Ruipan Yang",
+    "Qiang Fu",
+    "Hao Song"
+  ],
+  "published_date": "2026-10-02",
+  "category": "math.CO",
+  "status": "open",
+  "difficulty": "frontier",
+  "summary": "Find 22 or more projective points such that every four are independent over GF(4).",
+  "bound": {
+    "metric_name": "Size of a four-general set in PG(5,4)",
+    "direction": "maximize",
+    "paper_baseline": 21,
+    "best_verified": 21,
+    "next_target": 22,
+    "baseline_label": "Liangdong Lu et al., Sections 6–7 and Appendix A (reproduces Pavese’s construction)",
+    "target_description": "Find 22 or more projective points such that every four are independent over GF(4).",
+    "opposite_bound": 30,
+    "opposite_bound_label": "Published verified upper bound 30 (arXiv:2610.03272v1 §8), not the table-only upper bound 29"
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "witness_format": "Object with key points: list of nonzero vectors, six entries from 0 to 3; 2 means ω, 3 means ω+1, ω²=ω+1. Proportional vectors denote the same point.",
+    "witness_example": "data/baseline.json"
+  },
+  "non_claims": [
+    "The published set cannot be extended by one point. This does not prove nonexistence of all 22-point sets. No orbit or incumbent-point restriction is imposed."
+  ],
+  "scouted_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-10"
+  },
+  "formalized_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-10"
+  },
+  "tags": [
+    "certificates"
+  ],
+  "source_attribution": {
+    "origin": "Liangdong Lu et al., Sections 6–7 and Appendix A (reproduces Pavese’s construction)",
+    "license": "Reconstructed from CC BY 4.0 source",
+    "url": "https://doi.org/10.1007/s10801-025-01383-w"
+  },
+  "sources": [
+    {
+      "kind": "arxiv",
+      "label": "Versioned primary paper: 2610.03272v1",
+      "url": "https://arxiv.org/abs/2610.03272v1",
+      "arxiv_id": "2610.03272v1"
+    },
+    {
+      "kind": "doi",
+      "label": "Pavese, original 21-point construction, Theorem 4.6 d=3",
+      "url": "https://doi.org/10.1007/s10801-025-01383-w"
+    },
+    {
+      "kind": "other",
+      "label": "Current Grassl [22,16] code bounds, 4 to 5",
+      "url": "https://www.codetables.de/BKLC/BKLC.php?k=16&n=22&q=4"
+    }
+  ],
+  "verified_improvements": []
+}

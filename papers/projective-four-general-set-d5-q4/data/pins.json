@@ -1,0 +1,6 @@
+{
+  "description": "Pinned construction: Liangdong Lu et al., Sections 6–7 and Appendix A (reproduces Pavese’s construction). Normalized point data independently rebuilt from Pavese’s formula as specified in the CC BY 4.0 arXiv paper.",
+  "files": {
+    "data/baseline.json": "ee68df5622b8ba39b4851dab13de43761358dd7cb1a7fc8d544276551eeabe3c"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "id": "grid-no-four-coplanar-3d-n22",
+  "problem": {
+    "family": "grid-no-four-coplanar-3d",
+    "params": {
+      "n": 22
+    }
+  },
+  "arxiv_id": "2609.25133v1",
+  "arxiv_url": "https://arxiv.org/abs/2609.25133v1",
+  "title": "Certified computations on no-three-in-line problems: exact values and witnesses in the cube, and the Guy-Kelly count in the plane",
+  "authors": [
+    "Aleksei Kudriashov"
+  ],
+  "published_date": "2026-09-20",
+  "category": "math.CO",
+  "status": "open",
+  "difficulty": "accessible",
+  "summary": "Place at least 50 points in the 22 × 22 × 22 integer cube with no four coplanar.",
+  "bound": {
+    "metric_name": "Points with no coplanar quadruple in a 22 × 22 × 22 cube",
+    "direction": "maximize",
+    "paper_baseline": 49,
+    "best_verified": 49,
+    "next_target": 50,
+    "baseline_label": "Aleksei Kudriashov, Section 4 and the tagged original construction data",
+    "target_description": "Place at least 50 points in the 22 × 22 × 22 integer cube with no four coplanar.",
+    "opposite_bound": 66,
+    "opposite_bound_label": "At most three points in each of the 22 planes x = constant"
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "witness_format": "Object with key points, a list of distinct integer [x,y,z] triples with each coordinate in [0,n−1]. Score is the length of that list.",
+    "witness_example": "data/baseline.json"
+  },
+  "non_claims": [
+    "The baseline is a construction, not an optimality claim. Any valid integer point set is eligible."
+  ],
+  "scouted_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-10"
+  },
+  "formalized_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-10"
+  },
+  "tags": [
+    "certificates"
+  ],
+  "source_attribution": {
+    "origin": "Aleksei Kudriashov, Section 4 and the tagged original construction data",
+    "license": "CC BY 4.0",
+    "url": "https://github.com/iwasborninbali/oeis-A280537/blob/oeis-approved-2026-11-14/witnesses/A280537_no4coplanar_cube.txt"
+  },
+  "sources": [
+    {
+      "kind": "arxiv",
+      "label": "Versioned primary paper: 2609.25133v1",
+      "url": "https://arxiv.org/abs/2609.25133v1",
+      "arxiv_id": "2609.25133v1"
+    },
+    {
+      "kind": "other",
+      "label": "Tagged original data, Git blob 240aa1b63fba22d630ac9fc116369e839c3fbb10",
+      "url": "https://github.com/iwasborninbali/oeis-A280537/blob/oeis-approved-2026-11-14/witnesses/A280537_no4coplanar_cube.txt"
+    }
+  ],
+  "verified_improvements": []
+}

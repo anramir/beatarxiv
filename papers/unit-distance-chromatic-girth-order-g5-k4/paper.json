@@ -1,0 +1,74 @@
+{
+  "id": "unit-distance-chromatic-girth-order-g5-k4",
+  "problem": {
+    "family": "unit-distance-chromatic-girth-order",
+    "params": {
+      "g": 5,
+      "k": 4
+    }
+  },
+  "arxiv_id": "2611.10735v1",
+  "arxiv_url": "https://arxiv.org/abs/2611.10735v1",
+  "title": "A 43-vertex 4-chromatic unit-distance graph in the plane with girth 5",
+  "authors": [
+    "Chandan Shukla"
+  ],
+  "published_date": "2026-11-07",
+  "category": "math.CO",
+  "status": "open",
+  "difficulty": "frontier",
+  "summary": "Find at most 42 points whose full unit-distance graph has girth five and chromatic number four.",
+  "bound": {
+    "metric_name": "Order of a 4-chromatic induced unit-distance graph of girth 5",
+    "direction": "minimize",
+    "paper_baseline": 43,
+    "best_verified": 43,
+    "next_target": 42,
+    "baseline_label": "Chandan Shukla, Theorem 1 and the exact author supplement",
+    "target_description": "Find at most 42 points whose full unit-distance graph has girth five and chromatic number four.",
+    "opposite_bound": 21,
+    "opposite_bound_label": "21, the abstract graph lower bound of Exoo and Goedgebeur (2019), as cited by Shukla §4"
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "witness_format": "Graph, two fixed anchor vertices, exact rational coordinate box, approximate inverse of the square anchored Jacobian, and a proper four-coloring; see data/baseline.json.",
+    "witness_example": "data/baseline.json"
+  },
+  "non_claims": [
+    "The supported isolation format verifies square anchored systems. This is a certificate-format limitation, not an extra rigidity condition on the mathematical problem. Larger three-color proofs may need a different proof format."
+  ],
+  "scouted_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-10"
+  },
+  "formalized_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-10"
+  },
+  "tags": [
+    "certificates"
+  ],
+  "source_attribution": {
+    "origin": "Chandan Shukla, Theorem 1 and the exact author supplement",
+    "license": "CC BY 4.0",
+    "url": "https://doi.org/10.5281/zenodo.24036368"
+  },
+  "sources": [
+    {
+      "kind": "arxiv",
+      "label": "Versioned primary paper: 2611.10735v1",
+      "url": "https://arxiv.org/abs/2611.10735v1",
+      "arxiv_id": "2611.10735v1"
+    },
+    {
+      "kind": "doi",
+      "label": "Exact original CC BY 4.0 certificate archive",
+      "url": "https://doi.org/10.5281/zenodo.24036368"
+    }
+  ],
+  "verified_improvements": []
+}
