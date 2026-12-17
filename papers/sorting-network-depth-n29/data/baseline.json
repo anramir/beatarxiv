@@ -1,0 +1,20 @@
+{
+  "value": 14,
+  "metric": "parallel depth of a sorting network on 29 channels",
+  "source": "arXiv:2511.04107 (Wang, Depth-13 Sorting Networks for 28 Channels), Table 1, row n = 29: upper bound 14 (odd-even merge), lower bound 10",
+  "witness_canonical_sha256": "48ebde0e94a2b152fe40218c3ad599830a2a388210e82fce88c2b2dbe681998f",
+  "witness_shape": "14 layers, 168 comparators",
+  "witness_in_repository": false,
+  "canonical_form": "ASCII text: the line 'n=29', then one line per layer with that layer's comparators sorted and written as u:v joined by commas; every line ends with a newline",
+  "construction": "Two copies of a 16-channel depth-9 sorting network (61 comparators) on channels 0-15 and 16-31, followed by the 5 layers of Batcher's odd-even merge of two sorted 16-channel halves, then every comparator touching a channel >= 29 is deleted. The paper gives no explicit network for n = 29; its table states the value 14 and attributes it to odd-even merge.",
+  "upstream": {
+    "what": "16-channel network with 61 comparators and 9 layers from Bert Dobbelaere's list of sorting networks",
+    "url": "https://bertdobbelaere.github.io/sorting_networks_extended.html",
+    "licence": "none shown on the page (read 2026-12-17), so the network is not copied here",
+    "upstream_file_sha256_note": "the canonical hash above is over the derived 29-channel network, not over an upstream file"
+  },
+  "example": {
+    "file": "data/example_batcher_n29_depth15.json",
+    "what": "Batcher's odd-even merge sort on 32 channels with every comparator touching a channel >= 29 deleted: depth 15, 171 comparators, built for this folder from the classical recursion; one layer worse than the baseline"
+  }
+}

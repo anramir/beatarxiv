@@ -1,0 +1,83 @@
+{
+  "id": "sorting-network-depth-n29",
+  "problem": {
+    "family": "sorting-network-depth",
+    "params": {
+      "n": 29
+    }
+  },
+  "arxiv_id": "2511.04107",
+  "arxiv_url": "https://arxiv.org/abs/2511.04107",
+  "title": "Depth-13 Sorting Networks for 28 Channels",
+  "authors": [
+    "Chengu Wang"
+  ],
+  "published_date": "2025-11-06",
+  "category": "cs.DS",
+  "status": "open",
+  "difficulty": "frontier",
+  "summary": "Beat the depth-14 upper bound for sorting networks on 29 channels listed in Table 1 of Wang (arXiv:2511.04107; odd-even merge, lower bound 10) by exhibiting a 29-channel comparator network of parallel depth at most 13 that sorts every input.",
+  "bound": {
+    "metric_name": "29-channel sorting network parallel depth",
+    "direction": "minimize",
+    "paper_baseline": 14,
+    "best_verified": 14,
+    "next_target": 13,
+    "baseline_label": "arXiv:2511.04107, Table 1, row n = 29: D(29) <= 14 (odd-even merge)",
+    "target_description": "Exhibit a 29-channel sorting network of parallel depth at most 13.",
+    "opposite_bound": 10,
+    "opposite_bound_label": "Codish et al. (2019), as cited in arXiv:2511.04107 Table 1: D(29) >= 10"
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "witness_format": "JSON object {\"n\": 29, \"layers\": [[[u, v], ...], ...]} with exactly these two keys, where each layer lists disjoint comparator pairs 0 <= u < v < 29. metric_value is the number of layers.",
+    "witness_example": "data/example_batcher_n29_depth15.json"
+  },
+  "non_claims": [
+    "The verifier checks parallel depth only, not total comparator count (size).",
+    "The baseline 14 is the upper bound that Table 1 of arXiv:2511.04107 lists for n = 29 (odd-even merge). The paper's own result is for 27 and 28 channels and it prints no 29-channel network.",
+    "The lower bound D(29) >= 10 is quoted from the paper's Table 1 and was not re-derived.",
+    "No depth-14 network is shipped: the 16-channel depth-9 network it needs comes from a page with no licence, so only a canonical SHA-256 is pinned (data/baseline.json).",
+    "The shipped example has depth 15. It is a format example, not a record.",
+    "A depth-13 network for 30, 31 or 32 channels would give one for 29 by deleting channels; those channel counts are not tracked here.",
+    "A verified witness certifies an upper bound by the 0-1 principle and does not replace peer review."
+  ],
+  "scouted_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-17"
+  },
+  "formalized_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-17"
+  },
+  "tags": [
+    "sorting-networks",
+    "parallel-depth",
+    "comparator-networks",
+    "algorithms",
+    "frontier"
+  ],
+  "source_attribution": {
+    "origin": "C. Wang (arXiv:2511.04107, Nov 2025), Table 1, row n = 29 (upper bound 14, odd-even merge); depth-15 example built with Claude Code",
+    "license": "Apache-2.0 verifier; CC BY 4.0 example; baseline by hash only",
+    "url": "https://arxiv.org/abs/2511.04107"
+  },
+  "sources": [
+    {
+      "kind": "arxiv",
+      "label": "Wang, Depth-13 Sorting Networks for 28 Channels (arXiv:2511.04107), Table 1",
+      "url": "https://arxiv.org/abs/2511.04107",
+      "arxiv_id": "2511.04107"
+    },
+    {
+      "kind": "other",
+      "label": "Bert Dobbelaere, list of sorting networks (29 inputs: depth range 10 to 14)",
+      "url": "https://bertdobbelaere.github.io/sorting_networks_extended.html"
+    }
+  ],
+  "verified_improvements": []
+}

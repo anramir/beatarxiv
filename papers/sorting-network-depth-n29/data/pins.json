@@ -1,0 +1,7 @@
+{
+  "description": "SHA-256 pins for the 29-channel sorting network depth benchmark: the baseline record (value 14 from arXiv:2511.04107 Table 1, with the canonical SHA-256 of a depth-14 network that is not redistributed here) and a depth-15 format-example network built for this folder.",
+  "files": {
+    "data/baseline.json": "26635786732e05bdd1d901055af26ff611622a03b7ec0d08891dabfc5af81e07",
+    "data/example_batcher_n29_depth15.json": "c91b70828963470de2cace2632907678a08ead3c5e96b18548728845fb1f842c"
+  }
+}
