@@ -1,0 +1,13 @@
+{
+  "description": "SHA-256 pin of the self-built 91-word greedy lexicographic A(28, 8, 6) example code. The published 132-word code (arXiv:2608.13906) is not redistributed; only its hashes are recorded under published_witness.",
+  "files": {
+    "data/example_greedy_code.json": "7425509cbd9d266a590a39bb84455f75174816ec006454dcd633d93c922a3c7a"
+  },
+  "published_witness": {
+    "size": 132,
+    "upstream_file": "codes/28_8_6_132.txt in the repository named by arXiv:2608.13906 (github.com/williamechols/cwc-seeded-tabu-search, commit 4f0bf18b094fb15c3634001ea8aed847e8353d1c per the scout record of 2026-12-10)",
+    "upstream_file_sha256": "31f97af062ee4bdd3108e85f97ff4e57b9d5384e8afa7dd0ddedfc0702f11770",
+    "codeword_set_sha256": "d58f2a2542080315b5d5570c0dfabccd8b6e8508fe1ccdf4aa613143ad792c61",
+    "codeword_set_sha256_rule": "SHA-256 of the 132 words as 28-character 0/1 strings, sorted ascending, each followed by a newline; verify.py prints it for any accepted witness"
+  }
+}
