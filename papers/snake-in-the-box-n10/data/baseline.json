@@ -1,0 +1,22 @@
+{
+  "problem": "snake-in-the-box in dimension 10: longest induced path in the 10-dimensional hypercube, length counted in edges",
+  "dimension": 10,
+  "value": 379,
+  "previous_record_quoted_by_paper": 376,
+  "witness_sha256": "4190c684ba56ab322caa8c3a704dfed1bb095e1fd18e0688e8b0ccf61b55df5f",
+  "witness_sha256_definition": "SHA-256 of the ASCII text made of the transitions in decimal, joined by single spaces and followed by one newline (verify.py canonical_sha256).",
+  "source": "Orland, Fagan, Tarquini, Passaro, Manko, Heyes, Gruen, Butbaia, Tan, Gukov, arXiv:2607.15270v3, Table 1, row n = 10: length 379 (previous record 376, Ace 2025)",
+  "source_url": "https://arxiv.org/abs/2607.15270",
+  "pinned_as": "hash only: the published snake is not copied into this folder",
+  "license": "none stated for the upstream data file, so the snake is pinned by SHA-256 only",
+  "provenance": {
+    "repository": "https://github.com/Math-AI-Caltech/Snake-in-the-Box",
+    "commit": "46c765399353a588ea50444a5d6610f53102b1c2",
+    "path": "record_snakes.csv.zip",
+    "member": "record_snakes.csv",
+    "row": "a row with n = 10 and 379 transitions; the row number was not recorded, so README.md selects the row by this hash",
+    "license": "none stated: the repository has no licence file at this commit (as read on 2026-12-10)"
+  },
+  "replayed": "2026-12-10: one n = 10 row was saved from the upstream archive at the commit above and checked as a snake of length 379. 2026-12-17: that saved transition list was replayed with this verifier (valid, length 379, canonical hash as pinned). The upstream archive was not downloaded again on 2026-12-17, and the other n = 10 rows were not replayed.",
+  "paper_appendix_note": "A stored copy of the arXiv HTML of v3 shows that Appendix E announces a length-379 snake in dimension 10 with digit counts (81, 63, 62, 61, 60, 19, 16, 12, 4, 1). The pinned snake has the same digit counts. The Appendix E sequence itself could not be read on 2026-12-17, so it is not copied here and its identity with the pinned snake is not claimed."
+}
