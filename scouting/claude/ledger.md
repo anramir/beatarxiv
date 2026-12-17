@@ -2,7 +2,7 @@
 
 Built 2026-12-17 by tools/merge.py from raw/*.jsonl. Full records (sources, checker plans, provenance logs) are in ledger.jsonl.
 
-Counts: vetted 229, already-on-board 4, lead 174, rejected 97, witness_in_hand 178
+Counts: vetted 229, already-on-board 4, lead 190, rejected 101, witness_in_hand 178
 
 Attractiveness 5 = small gap, cheap exact check, compute likely helps. "Best" is the best value known anywhere (table or later paper), which can be better than the arXiv paper's value; the target is to beat "Best".
 
@@ -249,15 +249,18 @@ Attractiveness 5 = small gap, cheap exact check, compute likely helps. "Best" is
 | None | hales-jewett-rowsmouhibtable1 | max | 2611.22205  |  |  () |  |  | not in hand:  |
 | None | schur-k6 | max | 2610.31362 arXiv 2610.31362 Theorem 1 | 537 | 538 (A. McKenna, github.com/mysticflounder/s…) |  | 539 | in hand: witnesses/schur-k6/mckenna_s6_538.json |
 
-## Leads (what is left is in todo) (174)
+## Leads (what is left is in todo) (190)
 
 | A | Problem | arXiv | Paper | Best | Other side | Left to do |
 |---|---|---|---|---|---|---|
 | 5 | tsp-tour-instancemona-lisa100k |  | 5757191 | 5757191 | 5757084 | (1) from a session whose network allows www.math.uwaterloo.ca, download mona-lisa100K.tsp… |
 | 5 | max-independent-set-instance-instance1dc.2048 |  | 172 | 172 | 174 | download the graph file and a best-known independent set from a session whose network all… |
-| 5 | kobon-triangles-lines16 |  | 72 | 72 | 74 | (1) Open Bader's Kobon page / MathWorld / Wikipedia for the 72-triangle 16-line arrangeme… |
+| 5 | kobon-triangles-lines16 |  | 72 | 72 | 74 | (1) Write a multiple-point-aware exact face counter and replay the saved 16-line file to … |
 | 5 | truncated-poly-mult-rank-n6-fieldf2 | 2603.07280 | 13 | 14 | 13 | Upper bound 14 is cited to Cenk-Ozbudak 2011, which no one opened; open it (or Covanov 17… |
+| 5 | qary-code-q4-n6-d3 |  | 164 | 164 | 176 | Table-only: the cell was read on Brouwer's page through a fetch summary (not raw HTML), n… |
 | 5 | cyclic-convolution-rank-n6-fieldf2 | 2603.07280 | 11 | 12 | 11 | Upper bound 12 from Covanov 1705.07728 (opened) but no explicit rank-12 formula pinned; e… |
+| 5 | qary-code-q3-n7-d3 |  | 99 | 99 | 111 | Table-only: the cell was read on Brouwer's page through a fetch summary (not raw HTML), n… |
+| 5 | qary-code-q3-n8-d3 |  | 252 | 252 | 333 | Table-only: the cell was read on Brouwer's page through a fetch summary (not raw HTML), n… |
 | 5 | sbox-circuit-size-sboxaes-basisand-xor-xnor-… |  |  | 28 |  | Open a primary write-up of the 28-AND result (paper or post by the finder) and the origin… |
 | 5 | slp-xor-count-matrixaes-mixcolumns-n32-gatex… |  | 88 | 88 |  | The 88-XOR circuit is in hand and replays exactly against the FIPS-197 matrix, and the NI… |
 | 4 | superpermutation-n9 |  | 408689 | 408689 | 408470 | obtain the 408,689 word (Almanac record page download in a normal browser, or the poster'… |
@@ -274,8 +277,10 @@ Attractiveness 5 = small gap, cheap exact check, compute likely helps. "Best" is
 | 4 | covering-code-q7-n4-r2 | 2608.19872 | 19 | 19 | 17 | No arXiv paper states it (2608.19872 v3 does not mention K_7(4,2); coldcase cov/bounds.js… |
 | 4 | subspace-code-q2-n7-d4-k3 | 1708.06224 | 333 | 333 | 381 | Open the live table cell (2,7,4,3) and its file field; open arXiv 1708.06224 full text fo… |
 | 4 | min-chromatic-girth-chromatic6-girth4 | 1707.07581 | 40 | 40 | 32 | Read the paper body for theorem numbers; fetch a 40-vertex witness (House of Graphs 30633… |
-| 4 | graph-colouring-instance-instancedsjc1000.5 |  | 83 | 83 |  | (1) find the current best k and who/when from 2012-2026 sources (the page is from 2011; l… |
-| 4 | graph-colouring-instance-instanceflat1000760 |  | 81 | 81 |  | (1) find the current best k and who/when from 2012-2026 sources (the page is from 2011; l… |
+| 4 | qary-code-q4-n7-d4 |  | 128 | 128 | 155 | Table-only: the cell was read on Brouwer's page through a fetch summary (not raw HTML), n… |
+| 4 | qary-code-q4-n9-d6 |  | 76 | 76 | 120 | Table-only: the cell was read on Brouwer's page through a fetch summary (not raw HTML), n… |
+| 4 | graph-colouring-instance-instancedsjc1000.5 |  | 83 | 82 |  | (1) open the original Titiloye and Crispin QA-col papers (2011-2012) to confirm who first… |
+| 4 | graph-colouring-instance-instanceflat1000760 |  | 81 | 81 |  | (1) open the original Titiloye and Crispin QA-col papers (2011-2012) to confirm who first… |
 | 4 | max-clique-instance-instancec2000.9 |  | 80 | 80 |  | find who first reached 80 and when; search 2015-2026 exact-solver and heuristic papers fo… |
 | 4 | other-labs-N99-118-group | 2504.00987 | see statement |  |  | Split per N the way run2-witness-other did for labs-N92/N98 (Table II hex -> witness file… |
 | 4 | other-zarankiewicz-Z33-open | 2605.01120 | exact Z(11,21;3,3)=… | unknown - NeurIPS 2… |  | Family record. Per-cell record started: zarankiewicz-Z33-m16-n18-ge136. Next: from 2608.2… |
@@ -294,6 +299,8 @@ Attractiveness 5 = small gap, cheap exact check, compute likely helps. "Best" is
 | 3 | qap-instance-instancetai100a |  | 21044752 | 21044752 | 17853840 | (1) the QAPLIB page is from 2018: search 2018-2026 papers for a lower cost or a higher bo… |
 | 3 | degree-diameter-d15-d2 |  | 190 | 190 | 222 | No arXiv anchor: open the cited primary source (Zenodo/GitHub/Comellas table) and the upp… |
 | 3 | degree-diameter-d16-d2 |  | 216 | 216 | 254 | No arXiv anchor: open the cited primary source (Zenodo/GitHub/Comellas table) and the upp… |
+| 3 | multicolour-ramsey-lower-cliques3to3 | 2610.36648 | 50 | 50 | 59 | (1) read survey rev #18 Section 6.1.1 directly for the lower-bound reference and any newe… |
+| 3 | qary-code-q3-n9-d4 |  | 243 | 243 | 297 | confirm who is credited for the lower bound 243 (likely a linear code) and open the Oster… |
 | 3 | udg-4chromatic-girth-min-order-girth5 | 2612.10125 | 27 | 27 | 21 | Read through a WebFetch summary only (stored copy 2026-12-15); get v-number and date from… |
 | 3 | degree-diameter-d5-d3 |  | 76 | 76 | 104 | No arXiv anchor: open the cited primary source (Zenodo/GitHub/Comellas table) and the upp… |
 | 3 | other-del2-binary-n12-18 | 2504.00613 | 37 | 37 | 53 | find an independent table of best-known 2-/3-deletion code sizes (e.g. Landjev-Haralambie… |
@@ -301,10 +308,12 @@ Attractiveness 5 = small gap, cheap exact check, compute likely helps. "Best" is
 | 3 | binary-code-n23-d10 | 2610.11609 | 84 | 96 | 150 | 96 is an email-only record with no hosted file (no link on the cell); keep as lead until … |
 | 3 | kissing-number-dim12 | 2606.18984 | 841 | 841 | 1354 | locate the repository with the 841 Gram matrix; rationalize and check; licence arXiv non-… |
 | 3 | min-chromatic-girth-chromatic5-girth5 |  | 80 | 80 | 29 | 2019 value; search for anything newer, fetch witness, time the checker. |
+| 3 | qary-code-q4-n8-d5 |  | 76 | 76 | 128 | find the named source for the upper bound 128; open Laaksonen-Ostergard 2017 to see wheth… |
 | 3 | degree-diameter-d7-d3 |  | 176 | 176 | 300 | No arXiv anchor: open the cited primary source (Zenodo/GitHub/Comellas table) and the upp… |
 | 3 | min-chromatic-girth-chromatic4-girth7 |  | 171 | 171 | 30 | 2019 value; search for anything newer (Rampone 2026 treats girth 6 only), fetch witness, … |
 | 3 | kissing-number-dim17 | 2411.04916 | 5730 | 5730 | 10954 | find the Cohn-Li d17 coordinate file |
 | 3 | taxicab-number-n7 |  | 2488518931788589897… | 2488518931788589897… | 2415331958125431206… | open Boyer's JIS 2008 paper and Su's JIS 2016 paper (URLs in the OEIS entry) for the pair… |
+| 3 | asymmetric-code-n11-asymd3 |  |  |  |  | read the lower and upper bounds for n=11..23 from Weber, de Vroedt & Boekee (IEEE Trans. … |
 | 3 | boolean-function-max-nonlinearity-n11to13 | 2504.17666 | best known 996 (n=1… | 996 (n=11), 4040 (n… | 1000 (n=11), 4050 (… | pin the paper that first gave 996 (n=11) and 4040 (n=13) with an explicit function; check… |
 | 3 | covering-array-seepaper | 2612.15106 |  |  |  | read paper: which (t,k,v) cells, new N, ancillary CPHF data; compare with Colbourn's tabl… |
 | 3 | cunningham-chain-kind1-measurelength |  | 17 | 17 |  | read the primary records page for the current record (Wikipedia table is dated Feb 2025);… |
@@ -317,10 +326,10 @@ Attractiveness 5 = small gap, cheap exact check, compute likely helps. "Best" is
 | 3 | girth5-extremal-number-n176 | 2508.05562 | 1020 | 1020 |  | Only bar item 2 left: open the previous-value source (Marshall 2011 thesis / Mehrabian et… |
 | 3 | girth5-extremal-number-n198 | 2508.05562 | 1166 | 1166 |  | Only bar item 2 left: open the previous-value source (Marshall 2011 thesis / Mehrabian et… |
 | 3 | girth5-extremal-number-n74 | 2508.05562 | 285 | 285 |  | Only bar item 2 left: open the previous-value source (Marshall 2011 thesis / Mehrabian et… |
-| 3 | graph-colouring-instance-instancec2000.5 |  | 145 | 145 |  | (1) find the current best k and who/when from 2012-2026 sources (the page is from 2011; l… |
-| 3 | graph-colouring-instance-instancec4000.5 |  | 259 | 259 |  | (1) find the current best k and who/when from 2012-2026 sources (the page is from 2011; l… |
-| 3 | graph-colouring-instance-instancedsjc1000.9 |  | 222 | 222 |  | (1) find the current best k and who/when from 2012-2026 sources (the page is from 2011; l… |
-| 3 | graph-colouring-instance-instancedsjc500.5 |  | 48 | 48 |  | (1) find the current best k and who/when from 2012-2026 sources (the page is from 2011; l… |
+| 3 | graph-colouring-instance-instancec2000.5 |  | 145 | 145 |  | (1) re-read Table 1 of arXiv:1401.2184 directly to fix which column holds 145 and who fir… |
+| 3 | graph-colouring-instance-instancec4000.5 |  | 259 | 259 |  | (1) re-read Table 1 of arXiv:1401.2184 directly to fix which column holds 259 and who fir… |
+| 3 | graph-colouring-instance-instancedsjc1000.9 |  | 222 | 222 |  | (1) open the original Titiloye and Crispin QA-col papers (2011-2012) to confirm who first… |
+| 3 | graph-colouring-instance-instancedsjc500.5 |  | 48 | 47 |  | (1) open the original Titiloye and Crispin QA-col papers (2011-2012) to confirm who first… |
 | 3 | graph-colouring-instance-instancelatinsquare… |  | 97 | 97 |  | (1) find the current best k and who/when from 2012-2026 sources (the page is from 2011; l… |
 | 3 | hadamard-maxdet-n51to119 | 2608.22518 | det/D_ref = 1.00000… | paper's values (no … | Ehlich (1964) bound… | get Table 2 sequences verbatim from the PDF in a normal viewer; get Orrick's archived tab… |
 | 3 | heilbronn-triangle-variantsquaretoconvex-n37… | 2611.38364 | pipeline holds 218 … | live table math.tej… | none useful for n>=… | (1) open the per-entry pages (exact coordinates) for the 86 cells not in hand; (2) open F… |
@@ -330,6 +339,7 @@ Attractiveness 5 = small gap, cheap exact check, compute likely helps. "Best" is
 | 3 | max-cut-gset-graphg63 | 2510.21105 | 27047 | 27047 |  | Read arXiv 2606.25203 (claims a new G63 best per qvsc SOURCES.md); if higher and its part… |
 | 3 | max-cut-gset-graphg64 | 2605.30355 | 8753 | 8753 |  | Get a clean copy of the S5 hex string (arXiv source tarball or another rendering), re-che… |
 | 3 | mrs-perkins-quilt-nnone |  |  |  |  | Open Wynn 2014 for the proved range and Pegg's table for the first n where best known exc… |
+| 3 | multicolour-ramsey-lower-cliquesseveral33534… |  |  |  |  | Read Section 6.1.1 of revision #18 (PDF text beyond the fetch cap; direct download of the… |
 | 3 | no5-cospherical-grid-n8 | 2511.02864 | 23 | 23 |  | Read Section 6.40 of 2511.02864 (fetch truncates); find the source of the n=8 value 22 (l… |
 | 3 | other-book-ramsey-wesley | 2410.03625 | 33 |  |  | Most of Wesley's small cells are now exact: R(B8,B8)=33 (lower 33 = Rousseau-Sheehan uppe… |
 | 3 | other-cvrp-xl-2601.11467 | 2601.11467 |  |  |  | Read the paper and the challenge report (galgos.inf.puc-rio.br/cvrplib/uploads/files/repo… |
@@ -413,6 +423,7 @@ Attractiveness 5 = small gap, cheap exact check, compute likely helps. "Best" is
 | 2 | ramsey-s3-t48 | 2608.18769 | 391 | 391 |  | Only bar item left: exact check alpha(C_390(D)) <= 47. Pure-Python B&B with circulant spe… |
 | 2 | ramsey-s3-t49 | 2608.18769 | 411 | 411 |  | Only bar item left: exact check alpha(C_410(D)) <= 48. Pure-Python B&B with circulant spe… |
 | 2 | ramsey-s4-t16 | 2603.09172 | 174 | 178 |  | R(4,16) >= 178 rests on a personal communication (Kuznetsov) with no paper and witness li… |
+| 2 | strongly-regular-graph-existence-v99-k14-lam… | 2608.11211 |  |  |  | Open arXiv:2608.11211 full text for its 'verifiable bounds' (68.0% constraint satisfactio… |
 | 2 | sum-of-three-cubes-k114 | 2007.01209 |  |  |  | open the paper (or Sutherland's page) to confirm the list of open k below 1000 and the se… |
 | 2 | unit-distance-exponent-criterionsawin2026 | 2606.03419 | delta = 0.015262868… | 1.0316 (Tseng, Zeno… | u(n)=O(n^{4/3}) | read Sawin's criterion statement (2605.20579 body) and the Zenodo certificates; write an … |
 | 1 | degree-diameter-d14-d2 |  | 183 | 183 | 194 | No arXiv anchor: open the cited primary source (Zenodo/GitHub/Comellas table) and the upp… |
@@ -423,12 +434,17 @@ Attractiveness 5 = small gap, cheap exact check, compute likely helps. "Best" is
 | 1 | max-independent-set-instance-instance1zc.512 |  | 62 | 62 | 68 | download the graph file and a best-known independent set from a session whose network all… |
 | 1 | erdos-szekeres-k7 |  |  | 32 | no exact upper boun… | find a 2024-2026 arXiv anchor (none found in this run); probably leave as background |
 | 1 | max-clique-instance-instancekeller6 |  | 59 | 59 |  | find who first reached 59 and when; search 2015-2026 exact-solver and heuristic papers fo… |
+| 1 | moore-graph-existence-degree57-diameter2 | 2606.29183 |  |  |  | Open the full text of arXiv:2606.29183 for how it treats Makhnev's non-existence claim; d… |
 | 1 | other-golomb-dense-2612.00687 | 2612.00687 |  |  |  | likely statistical/asymptotic; check for any new optimal-ruler or near-optimal records / … |
 | 1 | other-perm-decoding-2612.06826 | 2612.06826 |  |  |  | abstract still unread: arXiv fetch hit the fetch service rate limit twice again on 2026-1… |
 | 1 | other-unit-disk-cover-2612.13642 | 2612.13642 |  |  |  | read paper: if finite records (e.g. min disks to cover a square/region) with explicit cen… |
+| 1 | projective-plane-existence-order12 |  |  |  |  | Find and open a dated primary source stating order 12 is open (search hits not opened: ht… |
 | 1 | ramsey-regular-induced-order6 | 2612.14762 |  |  |  | upper bounds from exhaustive computation are not witness-checkable; lower-bound side (exp… |
+| 1 | steiner-system-existence-t6 |  |  |  |  | Open 'Steiner t-designs for large t' (https://arxiv.org/abs/0809.3117, search hit not ope… |
+|  | cvrp-instance-instancex-n1001-k43 |  |  | 72332 |  | (1) re-read the raw table: confirm 72,332 (from memory an older value for this instance w… |
+|  | graph-partition-instance-instanceauto |  |  | 10101 |  | (1) re-read the raw table to confirm 10101 and the exact balance rule (largest part weigh… |
 
-## Rejected (do not re-check) (97)
+## Rejected (do not re-check) (101)
 
 | Problem | arXiv | Reason |
 |---|---|---|
@@ -449,6 +465,10 @@ Attractiveness 5 = small gap, cheap exact check, compute likely helps. "Best" is
 | other-pyraminx-god-2612.14405 | 2612.14405 | exact value settled (24); no open bound to beat |
 | other-ramsey-R3-n-24to49-family | 2608.18769 | split into per-n records ramsey-R3-<n>-ge<value> for n=25..49 (n!=27); n=24 is ramsey-R3-24-ge151 (run2-leads… |
 | jobshop-makespan-instanceta26 | 2504.16106 | Not a new bound (1643 already found by BFW2011 per ScheduleOpt) and claimed closed by OptalCP in 2025; the tw… |
+| kobon-triangles-lines15 |  | No gap: best known equals the upper bound per OEIS table. Kept because the witness is saved and replayed (sim… |
+| kobon-triangles-lines17 |  | No gap: best known equals the upper bound per OEIS table. Kept because the witness is saved and replayed (sim… |
+| multicolour-ramsey-lower-cliques3to4 |  | Exact value R(3,3,4)=30 is reported as known (secondary source citing the survey); nothing to beat. |
+| bibd-existence-v22-k8-lambda4 |  | Closed: Bilous, Lam, Thiel, Li, van Rees, Radziszowski, Holzmann, Kharaghani, 'There is no 2-(22, 8, 4) Block… |
 | other-ca-binary-t3-t4-exact-2510.17596 | 2510.17596 | exact values determined (lower bound meets upper bound); nothing to beat |
 | other-ca-failover-2602.23860 | 2602.23860 | asymptotic only; no explicit numeric object |
 | other-cd-C12-6-4-exact-2607.23766 | 2607.23766 | exact determination (SAT proof with DRAT/cake_lpr certificates); nothing to beat |
