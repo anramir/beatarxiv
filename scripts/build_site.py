@@ -689,17 +689,18 @@ def render_site_html(
         for t in THEMES
     )
 
-    board_rows: list[str] = []
+    board_items: list[tuple[str, str, int, str]] = []
     for p in papers:
+        pid = p["id"]
         _, short_id, src_url = _source_ref(p)
-        for imp in p.get("verified_improvements", []):
+        for idx, imp in enumerate(p.get("verified_improvements", [])):
             model_str = f" <span class=\"muted\">({html.escape(imp['model'])})</span>" if imp.get("model") else ""
             doi_link = (
                 f'<a class="doi-pill" href="https://doi.org/{html.escape(imp["doi"])}" target="_blank" rel="noopener">Zenodo DOI</a>'
                 if imp.get("doi")
                 else "—"
             )
-            board_rows.append(
+            row_html = (
                 "<tr>"
                 f"<td><a href=\"{html.escape(src_url)}\" target=\"_blank\" rel=\"noopener\"><code>{html.escape(short_id)}</code></a></td>"
                 f"<td>{html.escape(imp['contributor'])} ({_contributor_link(imp['handle'])}){model_str}</td>"
@@ -709,6 +710,9 @@ def render_site_html(
                 f"<td>{doi_link}</td>"
                 "</tr>"
             )
+            board_items.append((str(imp.get("date") or ""), pid, idx, row_html))
+    board_items.sort(key=lambda item: (item[0], item[1], item[2]), reverse=True)
+    board_rows = [item[3] for item in board_items]
 
     board_html = (
         '<div class="table-wrap"><table><thead><tr>'

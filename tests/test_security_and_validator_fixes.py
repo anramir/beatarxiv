@@ -501,3 +501,75 @@ def test_p1_20_verifier_stream_separation_and_strict_json(tmp_path: Path) -> Non
     rc, stdout, stderr, timed_out = validate.run_verifier(v_good, tmp_path, [], timeout=10)
     assert rc == 0 and not timed_out and stderr == "debug note"
     assert validate.parse_verifier_metric(stdout) == (42, "")
+
+
+# --- Issue #68: Backfilled earlier-dated literature record chronology --------
+
+
+def test_issue_68_backfilled_literature_record_preserves_historical_beats() -> None:
+    doc = _base_paper()
+    doc["status"] = "beaten"
+    doc["bound"].update(paper_baseline=3621, best_verified=3920, next_target=3921)
+    doc["literature_records"] = [
+        {
+            "author": "Scott Schubr",
+            "date": "2026-12-05",
+            "metric_value": 3920,
+            "summary": "Earlier published coloring backfilled after historical beats.",
+            "source_url": "https://example.org/schubr-3920",
+            "artifact": "submissions/schubr_3920.json",
+            "reported_by": {"contributor": "Alice", "handle": "alice", "date": "2026-12-19"},
+        }
+    ]
+    doc["verified_improvements"] = [
+        {
+            "contributor": "Bob",
+            "handle": "bob",
+            "date": "2026-12-10",
+            "metric_value": 3683,
+            "summary": "Historical beat submitted before the literature backfill.",
+            "artifact": "submissions/bob_3683.json",
+        },
+        {
+            "contributor": "Bob",
+            "handle": "bob",
+            "date": "2026-12-11",
+            "metric_value": 3732,
+            "summary": "Second historical beat submitted before the literature backfill.",
+            "artifact": "submissions/bob_3732.json",
+        },
+    ]
+    # Backfilled literature record updates best_verified cleanly without rejecting historical beats.
+    assert validate.derive_frontier(doc) == {"best_verified": 3920, "next_target": 3921, "status": "beaten"}
+    assert validate.validate_paper_data(doc, doc["id"]) == []
+
+    # A new beat submitted on or after reported_by.date that fails to beat 3920 is rejected.
+    for sub_date in ("2026-12-19", "2026-12-20"):
+        doc_stale = copy.deepcopy(doc)
+        doc_stale["verified_improvements"].append(
+            {
+                "contributor": "Carol",
+                "handle": "carol",
+                "date": sub_date,
+                "metric_value": 3800,
+                "summary": "Beat submitted after backfill that fails to beat 3920.",
+                "artifact": "submissions/carol_3800.json",
+            }
+        )
+        errs = validate.check_frontier(doc_stale)
+        assert any("does not strictly beat" in e and "3920" in e for e in errs), (sub_date, errs)
+
+    # A new beat submitted after reported_by.date that strictly beats 3920 is accepted.
+    doc_new = copy.deepcopy(doc)
+    doc_new["bound"].update(best_verified=3921, next_target=3922)
+    doc_new["verified_improvements"].append(
+        {
+            "contributor": "Carol",
+            "handle": "carol",
+            "date": "2026-12-20",
+            "metric_value": 3921,
+            "summary": "Strictly beats the backfilled literature record.",
+            "artifact": "submissions/carol_3921.json",
+        }
+    )
+    assert validate.validate_paper_data(doc_new, doc_new["id"]) == []

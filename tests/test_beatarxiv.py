@@ -1379,3 +1379,52 @@ def test_difficulty_and_code_url_validation_and_rendering(built_site: Path) -> N
 
     # robots.txt generated for crawlers and agents
     assert (built_site / "robots.txt").read_text(encoding="utf-8") == "User-agent: *\nAllow: /\n"
+
+
+def test_verified_bound_improvements_board_sorted_newest_first(built_site: Path) -> None:
+    import re
+
+    html_text = (built_site / "index.html").read_text(encoding="utf-8")
+    board_section = html_text.split('id="board"', 1)[1].split("</section>", 1)[0]
+    row_dates = re.findall(r"<td><code>(\d{4}-\d{2}-\d{2})</code></td>", board_section)
+    assert len(row_dates) >= 2
+    assert row_dates == sorted(row_dates, reverse=True), f"board rows not newest-first: {row_dates}"
+
+    # Verify exact (date, paper_id) descending ordering on a synthetic multi-paper fixture
+    def _paper(pid: str, date: str, val: int) -> dict:
+        return {
+            "id": pid,
+            "arxiv_id": "2612.00001",
+            "title": pid,
+            "authors": ["Author"],
+            "published_date": "2026-12-01",
+            "category": "math.CO",
+            "status": "beaten",
+            "summary": "Demo.",
+            "bound": {
+                "metric_name": "n",
+                "direction": "maximize",
+                "paper_baseline": 1,
+                "best_verified": val,
+                "next_target": val + 1,
+                "baseline_label": "Baseline 1",
+                "target_description": "Beat baseline.",
+            },
+            "verification": {"kind": "executable-verifier", "verifier": "verify.py"},
+            "tags": ["demo"],
+            "source_attribution": {"origin": "x", "license": "MIT", "url": "https://example.org"},
+            "verified_improvements": [
+                {"contributor": "Tester", "handle": "tester", "date": date, "metric_value": val, "summary": f"Beat {val} on {pid}", "artifact": "submissions/a.json"}
+            ],
+        }
+
+    rendered = build_site.render_site_html(
+        [_paper("alpha-old", "2026-12-10", 10), _paper("beta-new", "2026-12-18", 96), _paper("zeta-new", "2026-12-18", 2403)]
+    )
+    syn_board = rendered.split('id="board"', 1)[1].split("</section>", 1)[0]
+    tbody = re.findall(r"<tbody>(.*?)</tbody>", syn_board, flags=re.S)[0]
+    tr_list = re.findall(r"<tr>(.*?)</tr>", tbody, flags=re.S)
+    assert len(tr_list) == 3
+    assert "Beat 2403 on zeta-new" in tr_list[0]
+    assert "Beat 96 on beta-new" in tr_list[1]
+    assert "Beat 10 on alpha-old" in tr_list[2]
