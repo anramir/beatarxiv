@@ -1,0 +1,88 @@
+{
+  "id": "difference-triangle-set-n4-k7",
+  "problem": {
+    "family": "difference-triangle-set",
+    "params": {
+      "n": 4,
+      "k": 7
+    }
+  },
+  "arxiv_id": "2502.19517",
+  "arxiv_url": "https://arxiv.org/abs/2502.19517",
+  "title": "New Difference Triangle Sets by an FPGA-Based Search Technique",
+  "authors": [
+    "Mohannad Shehadeh",
+    "William Kingsford",
+    "Frank R. Kschischang"
+  ],
+  "published_date": "2025-02-26",
+  "category": "cs.IT",
+  "status": "open",
+  "difficulty": "frontier",
+  "summary": "Find a (4,7) difference triangle set, 4 rows of 8 increasing integers starting at 0 with all 112 within-row differences distinct, whose largest entry (scope) is below 134, the upper bound on m(4,7) in Table I of the paper.",
+  "bound": {
+    "metric_name": "scope of a (4,7) difference triangle set",
+    "direction": "minimize",
+    "paper_baseline": 134,
+    "best_verified": 134,
+    "next_target": 133,
+    "baseline_label": "arXiv:2502.19517v2 Table I: m(4,7) <= 134 (previous best 135); pinned array = Appendix A rows 1-3 + a searched row 4",
+    "target_description": "Exhibit a (4,7) difference triangle set with scope 133 or less: 4 rows, 7 positive marks each, all 112 differences distinct.",
+    "opposite_bound": 124,
+    "opposite_bound_label": "Shearer 1999 (Electron. J. Combin. 6, R31), Table 1 linear-programming lower bound m(4,7) >= 124"
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "witness_format": "JSON object {\"rows\": [[...], ...]} with exactly 4 rows, each a list of exactly 7 strictly increasing positive integers (the leading zero of each row is left out); optional string keys source, url and notes. metric_value is the scope, the largest entry.",
+    "witness_example": "data/dts_n4_k7_s134_rows123_paper_row4_search.json"
+  },
+  "tags": [
+    "difference-triangle-sets",
+    "golomb-rulers",
+    "combinatorial-designs",
+    "convolutional-codes"
+  ],
+  "source_attribution": {
+    "origin": "Value 134: Shehadeh, Kingsford, Kschischang, arXiv:2502.19517v2, Table I, (4,7). Pinned array: Appendix A rows 1-3 plus a searched row 4 (not the paper's)",
+    "license": "arXiv non-exclusive license / Apache-2.0 verifier",
+    "url": "https://arxiv.org/abs/2502.19517v2"
+  },
+  "sources": [
+    {
+      "kind": "arxiv",
+      "label": "Shehadeh, Kingsford, Kschischang: Table I gives m(4,7) <= 134 (previous 135); HTML text of Appendix A shows three rows of the array (read 2026-12-17)",
+      "url": "https://arxiv.org/abs/2502.19517v2",
+      "arxiv_id": "2502.19517v2"
+    },
+    {
+      "kind": "journal",
+      "label": "Shearer, Improved LP lower bounds for difference triangle sets, EJC 6 (1999) R31: m(4,7) >= 124 (read 2026-12-17)",
+      "url": "https://www.combinatorics.org/ojs/index.php/eljc/article/download/v6i1r31/pdf"
+    },
+    {
+      "kind": "other",
+      "label": "Shearer, Difference triangle set constructions, IBM RC24623 (2008): 136 for (4,7) (scout's reading of 2026-12-10, not re-read 2026-12-17)",
+      "url": "https://dominoweb.draco.res.ibm.com/reports/rc24623.pdf"
+    }
+  ],
+  "verified_improvements": [],
+  "scouted_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-17"
+  },
+  "formalized_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-17"
+  },
+  "non_claims": [
+    "Scope 134 is the best published value found on 2026-12-17, not a proven optimum; the known LP lower bound is 124.",
+    "The pinned witness is not the paper's array byte for byte: rows 1-3 are the paper's Appendix A rows; the fourth row was lost in text extraction and was replaced by a row found by backtracking search. Only the value 134 is the paper's.",
+    "A verified finite certificate establishes an upper bound on m(n, k); it is not journal peer review.",
+    "Only (4,7) is scored here; the other entries of the paper's Table I are separate problems.",
+    "The paper's PDF was not opened on 2026-12-17 (stored HTML and abstract copies were read). The 2008 Shearer table value 136 is from the scout's record of 2026-12-10; the previous best 135 is as quoted in the paper's Table I."
+  ]
+}
