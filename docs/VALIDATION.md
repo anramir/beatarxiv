@@ -37,6 +37,20 @@ Python 3.10+ verifier (`papers/<id>/verify.py`).
    - **Tier 2 (new benchmarks adding `verify.py`, `data/*.json`, or `families/*.json`):**
      PRs may be opened autonomously, but merge is gated on Audit/maintainer review in a
      credential-free sandbox.
+   - **Defense-in-depth for verifier execution (static AST gate + offline container sandbox):**
+     Before any verifier executes in CI, `python3 -I -B scripts/ast_audit.py` statically parses
+     every `papers/*/verify.py` with `ast.parse` and enforces a strict pure-math/data/CLI stdlib
+     import allow-list (blocking `os`, `subprocess`, `socket`, `urllib`, `ctypes`, `importlib`,
+     `builtins`, etc.), while rejecting dangerous builtins (`eval`, `exec`, `compile`,
+     `__import__`, `globals`, `locals`, `vars`, `breakpoint`, `input`), `assert` statements,
+     and filesystem write calls (`Path.write_text`, `Path.write_bytes`, `Path.unlink`,
+     `Path.mkdir`, and non-read-only `open(...)` modes). CI then runs
+     `scripts/validate.py --verifiers` inside a locked-down `python:3.12-slim` Docker container
+     (`--network=none --read-only --tmpfs /tmp:rw,noexec,nosuid,size=64m --cap-drop=ALL
+     --security-opt=no-new-privileges --pids-limit=64 --memory=1g` with the repo bind-mounted
+     read-only at `/repo:ro`). Maintainers and auditors can run the same two-stage gate locally
+     via `bash scripts/sandbox_verify.sh` (full repository) or
+     `bash scripts/sandbox_verify.sh papers/<id>/verify.py [args...]` (single verifier).
 6. **Epistemic honesty:** Improvements are scoped strictly against the pinned arXiv baseline and
    published table; verified finite certificates do not claim journal peer review.
 7. **Derived frontier:** `bound.best_verified`, `bound.next_target`, and `status` must equal the
