@@ -1,0 +1,94 @@
+{
+  "id": "hales-jewett-t7-r2",
+  "problem": {
+    "family": "hales-jewett",
+    "params": {
+      "t": 7,
+      "r": 2
+    }
+  },
+  "arxiv_id": "2611.22205v1",
+  "arxiv_url": "https://arxiv.org/abs/2611.22205v1",
+  "title": "More lower bounds for Hales-Jewett and van der Waerden numbers",
+  "authors": [
+    "Younes Mouhib"
+  ],
+  "published_date": "2026-11-17",
+  "category": "math.CO",
+  "status": "beaten",
+  "difficulty": "accessible",
+  "summary": "Improve the Hales-Jewett lower bound HJ(7, 2) >= p + 1 (and one-weight bracket ceiling kappa_ow(7, 2) >= p - 1) from arXiv:2611.22205v1 Table 1 via an explicit generalized Rabung certificate (p, g, S) checked across every translate in F_p.",
+  "bound": {
+    "metric_name": "HJ(7, 2) lower bound",
+    "direction": "maximize",
+    "paper_baseline": 1362,
+    "best_verified": 1368,
+    "next_target": 1370,
+    "target_step": 2,
+    "baseline_label": "arXiv:2611.22205v1 Table 1: HJ(7,2) >= 1362 (p=1361)",
+    "target_description": "Exhibit a valid generalized Rabung certificate (p, g, S) for row (7, 2) with odd prime p pushing HJ(7, 2) >= p + 1 strictly above best_verified."
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "metric_args": [
+      "--row",
+      "7,2"
+    ],
+    "witness_format": "One certificate {\"t\": 7, \"r\": 2, \"p\", \"g\", \"S\"} or a bundle {\"certificates\": [...]}: p prime with 2 | (p - 1), g a primitive root mod p, S a list of 7 integers with both parities. With --row 7,2, metric_value is p + 1.",
+    "witness_example": "data/mouhib_2026_table1.json"
+  },
+  "tags": [
+    "hales-jewett",
+    "ramsey-theory",
+    "power-residues",
+    "certificates"
+  ],
+  "source_attribution": {
+    "origin": "Y. Mouhib (arXiv:2611.22205v1, Nov 2026) & verified extensions",
+    "license": "Apache-2.0 / CC-BY-4.0 / MIT (external certificates)",
+    "url": "https://arxiv.org/abs/2611.22205v1"
+  },
+  "sources": [
+    {
+      "kind": "arxiv",
+      "label": "Younes Mouhib, More lower bounds for Hales-Jewett and van der Waerden numbers (arXiv:2611.22205v1, Table 1, row (7, 2))",
+      "url": "https://arxiv.org/abs/2611.22205v1",
+      "arxiv_id": "2611.22205v1"
+    },
+    {
+      "kind": "zenodo",
+      "label": "A. R. Towell (2026), Nine Verified Lower-Bound Improvements for Hales-Jewett Numbers via Generalized Rabung Colourings",
+      "url": "https://doi.org/10.5281/zenodo.24981035",
+      "doi": "10.5281/zenodo.24981035"
+    }
+  ],
+  "verified_improvements": [
+    {
+      "contributor": "Alexander Richard Towell",
+      "handle": "queelius",
+      "model": "Antigravity + 60-core C++20 bitset-prefix search",
+      "date": "2026-12-08",
+      "metric_value": 1368,
+      "summary": "Constructed generalized Rabung certificate (p=1367, g=5) verified across all 1,367 translates in F_p, raising HJ(7, 2) >= 1,368 (+6 over arXiv:2611.22205v1 baseline 1,362).",
+      "artifact": "submissions/queelius_2026_hj_7_2_1368.json",
+      "doi": "10.5281/zenodo.24981035",
+      "pr_url": null
+    }
+  ],
+  "scouted_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-19"
+  },
+  "formalized_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-19"
+  },
+  "non_claims": [
+    "Only row (7, 2) generalized Rabung certificates (p + 1) are scored here.",
+    "Verified finite certificates; not journal peer review."
+  ]
+}

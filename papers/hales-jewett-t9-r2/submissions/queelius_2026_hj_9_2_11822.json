@@ -1,0 +1,24 @@
+{
+  "contributor": "Alexander Richard Towell",
+  "handle": "queelius",
+  "date": "2026-12-10",
+  "method": "Exhaustive 2-coset multiplicative subgroup search S = Z u H u bH over F_p^*",
+  "t": 9,
+  "r": 2,
+  "p": 11821,
+  "g": 2,
+  "S": [
+    0,
+    1,
+    1610,
+    4071,
+    5476,
+    6345,
+    7750,
+    10211,
+    11820
+  ],
+  "previous_p": 9221,
+  "hj_lower_bound": 11822,
+  "kappa_ow_lower_bound": 11820
+}
