@@ -1,0 +1,126 @@
+{
+  "id": "hales-jewett-t9-r2",
+  "problem": {
+    "family": "hales-jewett",
+    "params": {
+      "t": 9,
+      "r": 2
+    }
+  },
+  "arxiv_id": "2611.22205v1",
+  "arxiv_url": "https://arxiv.org/abs/2611.22205v1",
+  "title": "More lower bounds for Hales-Jewett and van der Waerden numbers",
+  "authors": [
+    "Younes Mouhib"
+  ],
+  "published_date": "2026-11-17",
+  "category": "math.CO",
+  "status": "beaten",
+  "difficulty": "accessible",
+  "summary": "Improve the Hales-Jewett lower bound HJ(9, 2) >= p + 1 (and one-weight bracket ceiling kappa_ow(9, 2) >= p - 1) from arXiv:2611.22205v1 Table 1 via an explicit generalized Rabung certificate (p, g, S) checked across every translate in F_p.",
+  "bound": {
+    "metric_name": "HJ(9, 2) lower bound",
+    "direction": "maximize",
+    "paper_baseline": 7284,
+    "best_verified": 11822,
+    "next_target": 11824,
+    "target_step": 2,
+    "baseline_label": "arXiv:2611.22205v1 Table 1: HJ(9,2) >= 7284 (p=7283)",
+    "target_description": "Exhibit a valid generalized Rabung certificate (p, g, S) for row (9, 2) with odd prime p pushing HJ(9, 2) >= p + 1 strictly above best_verified."
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "metric_args": [
+      "--row",
+      "9,2"
+    ],
+    "witness_format": "One certificate {\"t\": 9, \"r\": 2, \"p\", \"g\", \"S\"} or a bundle {\"certificates\": [...]}: p prime with 2 | (p - 1), g a primitive root mod p, S a list of 9 integers with both parities. With --row 9,2, metric_value is p + 1.",
+    "witness_example": "data/mouhib_2026_table1.json"
+  },
+  "tags": [
+    "hales-jewett",
+    "ramsey-theory",
+    "power-residues",
+    "certificates"
+  ],
+  "source_attribution": {
+    "origin": "Y. Mouhib (arXiv:2611.22205v1, Nov 2026) & verified extensions",
+    "license": "Apache-2.0 / CC-BY-4.0 / MIT (external certificates)",
+    "url": "https://arxiv.org/abs/2611.22205v1"
+  },
+  "sources": [
+    {
+      "kind": "arxiv",
+      "label": "Younes Mouhib, More lower bounds for Hales-Jewett and van der Waerden numbers (arXiv:2611.22205v1, Table 1, row (9, 2))",
+      "url": "https://arxiv.org/abs/2611.22205v1",
+      "arxiv_id": "2611.22205v1"
+    },
+    {
+      "kind": "zenodo",
+      "label": "A. R. Towell (2026), Nine Verified Lower-Bound Improvements for Hales-Jewett Numbers via Generalized Rabung Colourings",
+      "url": "https://doi.org/10.5281/zenodo.24981035",
+      "doi": "10.5281/zenodo.24981035"
+    },
+    {
+      "kind": "other",
+      "label": "Y. Mouhib reproducibility repository (cyclotomic_and_2orbit_rabung.json, commit e1d6ce3c, MIT license): R9_11821 (HJ >= 11,822)",
+      "url": "https://github.com/ysmouhib/hj-vdw-reproducibility/blob/e1d6ce3c/certificates/algebraic/cyclotomic_and_2orbit_rabung.json"
+    }
+  ],
+  "verified_improvements": [
+    {
+      "contributor": "Alexander Richard Towell",
+      "handle": "queelius",
+      "model": "Antigravity + 60-core C++20 bitset-prefix search",
+      "date": "2026-12-08",
+      "metric_value": 9222,
+      "summary": "Constructed generalized Rabung certificate (p=9221, g=2) verified across all 9,221 translates in F_p, raising HJ(9, 2) >= 9,222 (+1,938 over arXiv:2611.22205v1 baseline 7,284).",
+      "artifact": "submissions/queelius_2026_hj_9_2_9222.json",
+      "doi": "10.5281/zenodo.24981035",
+      "pr_url": null
+    },
+    {
+      "contributor": "Alexander Richard Towell",
+      "handle": "queelius",
+      "model": "Antigravity + C++ 2-coset multiplicative subgroup search",
+      "date": "2026-12-10",
+      "metric_value": 11822,
+      "summary": "Constructed 2-coset multiplicative subgroup Rabung certificate (p=11821, g=2) verified across all 11,821 translates in F_p, raising HJ(9, 2) >= 11,822 (+2,600 over 9,222 and +4,538 over baseline 7,284).",
+      "artifact": "submissions/queelius_2026_hj_9_2_11822.json",
+      "doi": null,
+      "pr_url": "https://github.com/beatarxiv/beatarxiv/pull/14"
+    }
+  ],
+  "scouted_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-19"
+  },
+  "formalized_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-19"
+  },
+  "non_claims": [
+    "Only row (9, 2) generalized Rabung certificates (p + 1) are scored here.",
+    "Verified finite certificates; not journal peer review."
+  ],
+  "literature_records": [
+    {
+      "author": "Younes Mouhib",
+      "date": "2026-12-07",
+      "metric_value": 11822,
+      "summary": "2-orbit mu_4 cyclotomic Rabung certificate R9_11821 (p=11821, g=2) in ysmouhib/hj-vdw-reproducibility (commit e1d6ce3c, MIT license), establishing HJ(9, 2) >= 11,822 (independently reproduced on 2026-12-10).",
+      "source_url": "https://github.com/ysmouhib/hj-vdw-reproducibility/blob/e1d6ce3c/certificates/algebraic/cyclotomic_and_2orbit_rabung.json",
+      "doi": null,
+      "artifact": "submissions/mouhib_2026_hj_9_2_11822.json",
+      "reported_by": {
+        "contributor": "Alexander Richard Towell",
+        "handle": "queelius",
+        "date": "2026-12-19"
+      }
+    }
+  ]
+}

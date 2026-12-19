@@ -1,0 +1,24 @@
+{
+  "contributor": "Alexander Richard Towell",
+  "handle": "queelius",
+  "date": "2026-12-08",
+  "method": "Doubled-bitset prefix elimination (A)-(C) with greedy/coordinate-descent prefix minimizer on 60 CPU threads",
+  "t": 9,
+  "r": 2,
+  "p": 9221,
+  "g": 2,
+  "S": [
+    0,
+    1,
+    289,
+    4110,
+    4183,
+    5705,
+    5923,
+    8031,
+    9126
+  ],
+  "previous_p": 7283,
+  "hj_lower_bound": 9222,
+  "kappa_ow_lower_bound": 9220
+}
