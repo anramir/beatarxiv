@@ -17,15 +17,15 @@
   ],
   "published_date": "2025-04-01",
   "category": "cs.DC",
-  "status": "open",
+  "status": "beaten",
   "difficulty": "frontier",
   "summary": "Find a +1/-1 sequence of length 114 whose aperiodic autocorrelation energy E (sum of squared off-peak autocorrelations) is below 777, the value in Table II of arXiv:2504.00987v2 (previous best 817). Lower energy means higher merit factor N^2/(2E).",
   "bound": {
     "metric_name": "LABS energy at length N=114",
     "direction": "minimize",
     "paper_baseline": 777,
-    "best_verified": 777,
-    "next_target": 773,
+    "best_verified": 761,
+    "next_target": 757,
     "baseline_label": "arXiv:2504.00987v2 Table II: N=114, energy 777 (merit factor 8.36), previous best 817",
     "target_description": "Exhibit a +1/-1 sequence of length 114 with energy below 777. Energies at this length are always 1 mod 4, so the next possible value is 773.",
     "opposite_bound": 57,
@@ -70,7 +70,19 @@
       "arxiv_id": "1512.02475"
     }
   ],
-  "verified_improvements": [],
+  "verified_improvements": [
+    {
+      "contributor": "Andrés Ramírez Martín",
+      "handle": "anramir",
+      "model": "Antigravity + custom CUDA/Lean 4 on NVIDIA GB10",
+      "date": "2026-12-18",
+      "metric_value": 761,
+      "summary": "Reduced LABS energy at N=114 from 777 to 761 (merit factor 8.5388, -16 vs baseline) from a Ins2L(N=112) cross-length seed via zero-tableC CUDA memetic tabu search on NVIDIA GB10, with Lean 4 formal verification.",
+      "artifact": "submissions/anramir_2026_n114_e761.json",
+      "doi": null,
+      "pr_url": null
+    }
+  ],
   "scouted_by": {
     "contributor": "Alexander Richard Towell",
     "handle": "queelius",
