@@ -1,0 +1,80 @@
+{
+  "id": "boolean-fourier-degree-n12",
+  "problem": {
+    "family": "boolean-fourier-degree",
+    "params": {
+      "n": 12
+    }
+  },
+  "title": "The first possible small Boolean violation of the square-root degree bound",
+  "authors": [
+    "Alexander Richard Towell"
+  ],
+  "published_date": "2026-11-29",
+  "category": "math.CO",
+  "status": "open",
+  "difficulty": "frontier",
+  "summary": "Find a 12-variable Boolean function whose normalized singleton Fourier sum exceeds its square-root degree. The published finite audit leaves only degree five with singleton sum 9/4.",
+  "bound": {
+    "metric_name": "Scaled squared singleton Fourier sum / degree",
+    "direction": "maximize",
+    "paper_baseline": 465064427520,
+    "best_verified": 465064427520,
+    "next_target": 470877732864,
+    "target_step": 5813305344,
+    "opposite_bound": 470877732864,
+    "baseline_label": "Towell, Family 192 finite audit, dictator ratio 1",
+    "target_description": "Submit a twelve-variable Boolean truth table of degree five with singleton absolute sum 9/4 (squared ratio 81/80).",
+    "opposite_bound_label": "Towell’s exact dual certificates and Boolean granularity give the squared ratio upper bound 81/80."
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "witness_format": "One truth_table_hex field, 1024 lowercase hex characters. Bit i of the decoded little-endian byte sequence indicates f(x) = −1 at cube mask i. All other entries are +1.",
+    "witness_example": "data/dictator.json"
+  },
+  "non_claims": [
+    "The baseline is the classical dictator, independently re-encoded for this benchmark.",
+    "This verifies truth-table witnesses. The published reduction to degree five uses a separate exact certificate and written argument."
+  ],
+  "scouted_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-11"
+  },
+  "formalized_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-11"
+  },
+  "tags": [
+    "boolean-functions",
+    "fourier-analysis",
+    "polynomial-degree",
+    "finite-witness"
+  ],
+  "source_attribution": {
+    "origin": "Alexander Richard Towell with Anthropic Claude Code assistance on the exact bound; OpenAI supplied the underlying square-root question",
+    "license": "MIT",
+    "url": "https://github.com/piiiico/openai-math-counterexamples/pull/54"
+  },
+  "sources": [
+    {
+      "kind": "other",
+      "label": "Towell, Family 192 exact small-cube bound and unresolved degree-five case",
+      "url": "https://github.com/piiiico/openai-math-counterexamples/pull/54"
+    },
+    {
+      "kind": "other",
+      "label": "C verifier portability follow-up",
+      "url": "https://github.com/piiiico/openai-math-counterexamples/pull/61"
+    },
+    {
+      "kind": "preprint",
+      "label": "OpenAI, Unbounded Violations of the Square-Root Degree Bound",
+      "url": "https://github.com/openai/math/tree/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb/preprints/Unbounded-Violations-of-the-Square-Root-Degree-Bound-September-26-2026"
+    }
+  ],
+  "verified_improvements": []
+}

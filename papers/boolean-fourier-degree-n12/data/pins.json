@@ -1,0 +1,6 @@
+{
+  "description": "Truth table of the dictator x₁ on twelve signs. The baseline is its exact scaled squared ratio.",
+  "files": {
+    "data/dictator.json": "a85972a28f04d8a73ff9942368e030c38df53989c2ebba04c5ca069def900148"
+  }
+}

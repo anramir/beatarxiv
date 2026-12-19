@@ -1,0 +1,17 @@
+{
+  "family": "boolean-fourier-degree",
+  "title": "Singleton Fourier sum over square-root Boolean degree",
+  "definition": "Among nonconstant functions f from the n-dimensional sign cube to {−1,+1}, maximize the square of the sum of the absolute singleton Fourier coefficients divided by the real multilinear degree of f. Coordinate flips realize the same maximum as the signed singleton sum.",
+  "params": [
+    {
+      "name": "n",
+      "description": "number of signs in the cube",
+      "minimum": 1
+    }
+  ],
+  "msc": [
+    "42C10",
+    "06E30",
+    "05A15"
+  ]
+}
