@@ -1,0 +1,84 @@
+{
+  "id": "constant-weight-code-n28-d8-w6",
+  "problem": {
+    "family": "constant-weight-code",
+    "params": {
+      "n": 28,
+      "d": 8,
+      "w": 6
+    }
+  },
+  "arxiv_id": "2608.13906",
+  "arxiv_url": "https://arxiv.org/abs/2608.13906",
+  "title": "New lower bounds for constant-weight codes via seeded bit-swap tabu search",
+  "authors": [
+    "William Echols"
+  ],
+  "published_date": "2026-08-14",
+  "category": "math.CO",
+  "status": "open",
+  "difficulty": "frontier",
+  "summary": "Raise the lower bound A(28, 8, 6) >= 132 for binary constant-weight codes (length 28, distance 8, weight 6), equivalently a packing of 3-subsets of a 28-set by 6-subsets. The Johnson bound gives at most 149.",
+  "bound": {
+    "metric_name": "A(28, 8, 6) code size",
+    "direction": "maximize",
+    "paper_baseline": 132,
+    "best_verified": 132,
+    "next_target": 133,
+    "baseline_label": "arXiv:2608.13906v1 Table 1, n = 28, (d, w) = (8, 6): 131 -> 132",
+    "target_description": "Exhibit >= 133 distinct 28-bit weight-6 vectors with all-pairs Hamming distance >= 8 passing verify.py."
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "witness_format": "JSON object {\"n\": 28, \"d\": 8, \"w\": 6, \"size\": <optional int>, \"codewords\": [...]}. Each codeword is a 28-character 0/1 string or an integer in [0, 2^28). metric_value is the number of codewords.",
+    "witness_example": "data/example_greedy_code.json"
+  },
+  "tags": [
+    "coding-theory",
+    "constant-weight-codes",
+    "packing-designs",
+    "tabu-search"
+  ],
+  "source_attribution": {
+    "origin": "W. Echols (arXiv:2608.13906, Aug 2026); example code and verifier built for BeatArXiv",
+    "license": "CC-BY-4.0 / Apache-2.0",
+    "url": "https://arxiv.org/abs/2608.13906"
+  },
+  "sources": [
+    {
+      "kind": "arxiv",
+      "label": "W. Echols, New lower bounds for constant-weight codes via seeded bit-swap tabu search (Table 1: A(28,8,6) 131 -> 132)",
+      "url": "https://arxiv.org/abs/2608.13906",
+      "arxiv_id": "2608.13906"
+    },
+    {
+      "kind": "other",
+      "label": "A. E. Brouwer, Bounds for binary constant weight codes (table cell A(28,8,6))",
+      "url": "https://aeb.win.tue.nl/codes/Andw.html"
+    }
+  ],
+  "verified_improvements": [],
+  "scouted_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-10"
+  },
+  "formalized_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-17"
+  },
+  "non_claims": [
+    "The baseline 132 is from arXiv:2608.13906v1, Table 1 (n = 28, (d, w) = (8, 6), 131 -> 132), as recorded by the scout on 2026-12-10.",
+    "The paper, its author list, date and table were not re-read on 2026-12-17 (arXiv could not be reached); only the title was seen again in a web search.",
+    "The published 132-word code is not in this repository and CI does not replay it: its licence could not be confirmed on 2026-12-17, so data/pins.json records only its SHA-256 hashes.",
+    "A stored copy of the published code with the pinned file hash was re-checked with this verifier on 2026-12-17: 132 words, weight 6, minimum distance 8.",
+    "The shipped example is a self-built 91-word greedy code. It shows the witness format and is weaker than the baseline.",
+    "The category math.CO is an assumption; the primary arXiv class of the paper was not confirmed.",
+    "No claim that 132 is the best published value: Brouwer's table and arXiv could not be opened on 2026-12-17, and later 2026 papers on constant-weight codes (for example arXiv:2611.24958) were not read.",
+    "The scout's stored copy of Brouwer's table from 2026-12-09 showed 132 for this cell with upper bound 149; that copy was not re-read here.",
+    "A verified finite constant-weight code is not journal peer review and does not by itself rule out larger unpublished codes. A(28, 8, 6) is not known exactly."
+  ]
+}
