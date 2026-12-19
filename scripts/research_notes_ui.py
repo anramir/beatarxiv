@@ -4,25 +4,52 @@ from validate import ID_RE
 
 
 NOTES_CSS = """
-#research-notes { min-width: 0; margin: 1.5rem 0; overflow-wrap: anywhere; }
-#research-notes.compact { margin: 0; padding: 1rem 1.2rem; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; }
-#research-notes h2 { font-size: 1.15rem; margin: 0 0 .25rem; }
+#research-notes { min-width: 0; margin: 2rem 0 0; overflow-wrap: anywhere; }
+#research-notes.compact {
+  margin: 0; padding: 1.25rem 1.35rem; background: var(--panel);
+  border: 1px solid var(--border); border-radius: 12px;
+  display: flex; flex-direction: column;
+}
+#research-notes h2 {
+  font-family: var(--serif); font-size: 1.2rem; font-weight: 700;
+  letter-spacing: -.015em; margin: 0 0 .35rem;
+}
 #research-notes ol { list-style: none; margin: 0; padding: 0; }
 #research-notes li { border-bottom: 1px solid var(--border); padding: .8rem 0; }
-#research-notes .note-byline, #research-notes .note-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .75rem; }
-#research-notes .note-byline { font-size: .83rem; color: var(--muted); }
-#research-notes .note-byline strong { color: var(--text); }
-#research-notes .note-date { margin-inline-start: auto; }
-#research-notes .note-text { margin: .3rem 0 0; white-space: pre-wrap; }
+#research-notes li:last-child { border-bottom: none; padding-bottom: .35rem; }
+#research-notes .note-byline, #research-notes .note-links {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .65rem;
+}
+#research-notes .note-byline { font-size: .82rem; color: var(--muted); }
+#research-notes .note-byline strong { color: var(--text); font-weight: 650; }
+#research-notes .note-role:not(:empty) {
+  font-family: var(--mono); font-size: .7rem; padding: .08rem .42rem;
+  border-radius: 999px; background: var(--panel-alt);
+  border: 1px solid var(--border); color: var(--muted);
+}
+#research-notes .note-date {
+  margin-inline-start: auto; font-family: var(--mono); font-size: .76rem;
+  font-variant-numeric: tabular-nums; color: var(--muted);
+}
+#research-notes .note-text { margin: .35rem 0 0; white-space: pre-wrap; line-height: 1.55; }
 #research-notes .note-text:empty { display: none; }
-#research-notes.compact .note-text { font-size: .92rem; }
-#research-notes .note-parent { font-size: .83rem; }
-#research-notes .note-links { margin-top: .8rem; font-size: .9rem; }
-#research-notes .note-sources { display: flex; flex-wrap: wrap; gap: .25rem .75rem; font-size: .87rem; }
-#research-notes .note-sources:not(:empty) { margin-top: .4rem; }
-#research-notes .note-status { color: var(--muted); margin: .5rem 0 0; }
+#research-notes.compact .note-text { font-size: .9rem; }
+#research-notes .note-parent { font-size: .8rem; color: var(--muted); }
+#research-notes .note-links {
+  margin-top: auto; padding-top: .85rem; border-top: 1px solid var(--border);
+  font-size: .85rem; font-weight: 550;
+}
+#research-notes.full .note-links { margin-top: .85rem; }
+#research-notes .note-sources { display: flex; flex-wrap: wrap; gap: .3rem .65rem; font-size: .84rem; }
+#research-notes .note-sources:not(:empty) { margin-top: .45rem; }
+#research-notes .note-status { color: var(--muted); font-size: .88rem; margin: .45rem 0 0; }
 #research-notes .note-status:empty { display: none; }
-#research-notes button { cursor: pointer; color: var(--accent); font: inherit; background: var(--panel); border: 1px solid var(--border); border-radius: .35rem; padding: .2rem .55rem; }
+#research-notes button {
+  cursor: pointer; color: var(--accent); font: inherit; font-size: .82rem;
+  background: var(--panel-alt); border: 1px solid var(--border);
+  border-radius: 6px; padding: .24rem .62rem;
+}
+#research-notes button:hover { border-color: var(--accent); background: var(--panel); }
 """
 
 NOTES_SCRIPT = r"""

@@ -75,18 +75,22 @@ def _render_community_focus(focus: CommunityFocus | None) -> str:
     target = paper["bound"]["next_target"]
     unit = html.escape(focus.unit)
     pid = html.escape(paper["id"])
-    exhibit = f'<a href="exhibits/{pid}.html">Try the witness</a>' if focus.has_exhibit else ""
+    exhibit = f'<a class="focus-link-secondary" href="exhibits/{pid}.html">Try the witness</a>' if focus.has_exhibit else ""
     return f"""<section class="community-focus" id="community-focus" aria-labelledby="focus-title">
-      <div>
+      <div class="focus-body">
         <p class="focus-label">Community focus</p>
         <h2 id="focus-title">{html.escape(focus.title)}</h2>
-        <p>{html.escape(focus.description)}</p>
+        <p class="focus-desc">{html.escape(focus.description)}</p>
       </div>
       <div class="focus-record">
-        <span>Current bound <strong>{best} {unit}</strong></span>
-        <span>Next target <strong>{target} {unit}</strong></span>
-        <a href="problems/{pid}/">Watch this problem →</a>
-        {exhibit}
+        <div class="focus-metrics">
+          <span class="focus-metric">Current bound <strong>{best} {unit}</strong></span>
+          <span class="focus-metric focus-metric-target">Next target <strong>{target} {unit}</strong></span>
+        </div>
+        <div class="focus-actions">
+          <a class="focus-link-primary" href="problems/{pid}/">Watch this problem →</a>
+          {exhibit}
+        </div>
       </div>
     </section>"""
 
@@ -403,6 +407,67 @@ def _format_value_delta_badge(base: int | float, val: int | float, direction: st
 
 def _format_delta_badge(bound: dict[str, Any]) -> str:
     return _format_value_delta_badge(bound["paper_baseline"], bound["best_verified"], bound["direction"])
+
+
+def _render_bound_strip(p: dict[str, Any], delta_badge: str) -> str:
+    """Render a scannable Baseline -> Best -> Target (+ optional corridor pinch) readout."""
+    b = p["bound"]
+    base_val = b["paper_baseline"]
+    best_val = b["best_verified"]
+    target_val = b["next_target"]
+    opp_val = b.get("opposite_bound")
+    is_closed = p["status"] == "closed"
+    is_beaten = p["status"] == "beaten"
+
+    target_cell = (
+        '<div class="metric-cell metric-target"><span class="metric-k">Status</span>'
+        '<span class="metric-v metric-closed">Closed (exact)</span></div>'
+        if is_closed
+        else (
+            '<div class="metric-cell metric-target"><span class="metric-k">Next Target</span>'
+            f'<span class="metric-v">{html.escape(_format_num(target_val))}</span></div>'
+        )
+    )
+
+    opp_cell = ""
+    corridor_html = ""
+    if opp_val is not None:
+        opp_title = "Exact Bound" if b.get("known_exact") else ("Known Upper" if b["direction"] == "maximize" else "Known Lower")
+        opp_cell = (
+            f'<div class="metric-cell metric-opp"><span class="metric-k">{opp_title}</span>'
+            f'<span class="metric-v">{html.escape(_format_num(opp_val))}</span></div>'
+        )
+        base_f, best_f, opp_f = float(base_val), float(best_val), float(opp_val)
+        total_gap = abs(opp_f - base_f)
+        rem_gap = abs(opp_f - best_f)
+        if total_gap > 0:
+            raw_prog = (best_f - base_f) / (opp_f - base_f) if b["direction"] == "maximize" and opp_f > base_f else (
+                (base_f - best_f) / (base_f - opp_f) if b["direction"] == "minimize" and base_f > opp_f else 0.0
+            )
+            pct = max(0.0, min(100.0, raw_prog * 100.0))
+        else:
+            pct = 100.0 if rem_gap == 0 else 0.0
+        gap_str = "exact match" if rem_gap == 0 else f"gap {html.escape(_format_num(int(rem_gap) if rem_gap.is_integer() else round(rem_gap, 4)))}"
+        corridor_html = (
+            '<div class="corridor" title="Progress from paper baseline toward published opposite bound">'
+            '<div class="corridor-track" aria-hidden="true">'
+            f'<span class="corridor-fill" style="width:{pct:.1f}%"></span>'
+            "</div>"
+            f'<span class="corridor-label">{gap_str}</span>'
+            "</div>"
+        )
+
+    best_cls = "metric-cell metric-best is-beaten" if is_beaten else "metric-cell metric-best"
+    return (
+        '<div class="bound-strip">'
+        '<div class="metric-cells">'
+        f'<div class="metric-cell"><span class="metric-k">Baseline</span><span class="metric-v">{html.escape(_format_num(base_val))}</span></div>'
+        f'<div class="{best_cls}"><span class="metric-k">Best Verified</span><span class="metric-v">{html.escape(_format_num(best_val))}{delta_badge}</span></div>'
+        f"{target_cell}{opp_cell}"
+        "</div>"
+        f"{corridor_html}"
+        "</div>"
+    )
 
 
 def _mark_frontier_points(points: list[dict[str, Any]], direction: str, baseline: float) -> list[dict[str, Any]]:
@@ -730,7 +795,8 @@ def render_site_html(
     max_s = max((r["beaten_by_others"] for r in lbs["scouts"]), default=1)
 
     breakers_rows = "".join(
-        f"<tr><td>#{i}</td><td>{html.escape(r['contributor'])} ({_contributor_link(r['handle'])})</td>"
+        f'<tr><td><span class="rank-pill rank-{min(i, 4)}">#{i}</span></td>'
+        f"<td>{html.escape(r['contributor'])} ({_contributor_link(r['handle'])})</td>"
         f"<td><strong>{r['records_held']}</strong>{_lb_bar(r['records_held'], max_b)}</td>"
         f"<td>{r['benchmarks_beaten']}</td><td>{r['first_bloods']}</td><td>{r['beats']}</td></tr>"
         for i, r in enumerate(lbs["breakers"], 1)
@@ -758,7 +824,8 @@ def render_site_html(
     recent_rows = "".join(recent_rows_list) or '<tr><td colspan="5">No verified beats yet.</td></tr>'
 
     scouts_rows = "".join(
-        f"<tr><td>#{i}</td><td>{html.escape(r['contributor'])} ({_contributor_link(r['handle'])})</td>"
+        f'<tr><td><span class="rank-pill rank-{min(i, 4)}">#{i}</span></td>'
+        f"<td>{html.escape(r['contributor'])} ({_contributor_link(r['handle'])})</td>"
         f"<td><strong>{r['beaten_by_others']}</strong>{_lb_bar(r['beaten_by_others'], max_s)}</td>"
         f"<td>{r['papers']}</td><td>{r['literature_recoveries']}</td><td>{r['audits']}</td></tr>"
         for i, r in enumerate(lbs["scouts"], 1)
@@ -848,11 +915,12 @@ def render_site_html(
             if isinstance(an_url, str) and an_url.startswith("https://") and http_url(an_url):
                 an_link = f' · <a href="{html.escape(an_url)}" target="_blank" rel="noopener noreferrer">Link</a>'
             author_note_row = (
-                f"<dt>Author&#x27;s Note</dt>"
-                f"<dd>{html.escape(an['text'])} "
-                f"<span class=\"muted\">&mdash; {an_by} ({html.escape(an['date'])}){an_link}</span></dd>"
+                f'<dt>Author&#x27;s Note</dt>'
+                f'<dd class="author-note-inline">{html.escape(an["text"])} '
+                f'<span class="muted">&mdash; {an_by} ({html.escape(an["date"])}){an_link}</span></dd>'
             )
         metric_args_attr = html.escape(json.dumps(p["verification"].get("metric_args") or []))
+        bound_strip_html = _render_bound_strip(p, delta_badge)
         best_next_html = (
             f'<strong>{html.escape(str(b["best_verified"]))}</strong> &middot; <span class="badge status-closed">closed (exact)</span>'
             if p["status"] == "closed"
@@ -874,10 +942,11 @@ def render_site_html(
   </div>
   <h3 class="card-title"><a href="problems/{pid}/">{title}</a></h3>
   <p class="card-summary">{summary}</p>
+  {bound_strip_html}
   <dl class="bound-box">
     {prob_row}
     <dt>Metric ({html.escape(b['direction'])})</dt>
-    <dd><code>{html.escape(b['metric_name'])}</code> {delta_badge}</dd>
+    <dd><code>{html.escape(b['metric_name'])}</code></dd>
     <dt>Paper Baseline</dt>
     <dd>{html.escape(b['baseline_label'])} (<strong>{html.escape(str(b['paper_baseline']))}</strong>)</dd>
     <dt>Best Verified</dt>
@@ -920,146 +989,423 @@ def render_site_html(
   <meta name="twitter:description" content="Machine-verifiable arXiv bound-improvement scoreboard for humans and AI agents ({total} papers, {total_wins} verified beats).">
   {THEME_HEAD}
   <style>
-    :root {{
-      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }}
     * {{ box-sizing: border-box; }}
-    body {{ margin: 0; font-family: var(--sans); background: radial-gradient(circle at top right, var(--bg-grad) 0%, var(--bg) 55%); color: var(--text); line-height: 1.55; transition: background 0.2s, color 0.2s; }}
-    a {{ color: var(--accent); text-decoration: none; }}
+    body {{
+      margin: 0; font-family: var(--sans); background: var(--bg); color: var(--text);
+      border-top: 3px solid var(--accent); line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.18s, color 0.18s;
+    }}
+    a {{ color: var(--accent); text-decoration: none; text-underline-offset: 0.18em; }}
     a:hover {{ text-decoration: underline; }}
-    .wrap {{ max-width: 1180px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }}
+    .wrap {{ max-width: 1180px; margin: 0 auto; padding: 1.85rem 1.35rem 4.5rem; }}
     header {{ border-bottom: 1px solid var(--border); padding-bottom: 1.75rem; margin-bottom: 2rem; }}
-    .community-focus {{ display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem; margin: 1.5rem 0; padding: clamp(1rem, 3vw, 2rem); border: 1px solid var(--border); border-radius: 12px; background: var(--panel); }}
-    .focus-with-notes {{ display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; gap: 1rem; margin: 1.5rem 0; }}
-    .focus-with-notes .community-focus {{ margin: 0; }}
-    .focus-with-notes .agent-box {{ margin: 1rem 0 0; }}
-    @media (max-width: 800px) {{ .focus-with-notes {{ grid-template-columns: minmax(0, 1fr); }} }}
-    .community-focus h2 {{ margin: 0.2rem 0 0.5rem; font-size: clamp(1.65rem, 3vw, 2.5rem); line-height: 1.15; }}
-    .community-focus p {{ margin: 0; max-width: 57ch; }}
-    .focus-label {{ font-size: 0.85rem; color: var(--muted); }}
-    .focus-record {{ display: grid; gap: 0.35rem; }}
-    .focus-record strong {{ font-variant-numeric: tabular-nums; }}
-    .catalog > summary {{ cursor: pointer; margin-bottom: 1rem; font-size: 1.15rem; font-weight: 650; }}
-    .project-resources > summary {{ cursor: pointer; }}
-    .project-resources .hero-links {{ margin: 0.75rem 0 1.5rem; }}
-    .eyebrow-row {{ display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.5rem; }}
+    .eyebrow-row {{ display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.45rem; }}
     .eyebrow-row h1 {{ margin: 0; }}
     .header-right {{ display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }}
-    .theme-select {{ background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 0.28rem 0.6rem; font-family: var(--mono); font-size: 0.78rem; cursor: pointer; }}
-    .live-pill {{ font-family: var(--mono); font-size: 0.76rem; padding: 0.2rem 0.65rem; border-radius: 999px; background: color-mix(in srgb, var(--accent-2) 14%, transparent); border: 1px solid color-mix(in srgb, var(--accent-2) 35%, transparent); color: var(--accent-2); }}
-    h1 {{ font-size: clamp(1.95rem, 3.8vw, 2.85rem); margin: 0 0 0.75rem; letter-spacing: -0.02em; }}
-    .lead {{ color: var(--muted); max-width: 78ch; font-size: 1.05rem; margin: 0 0 1.25rem; }}
-    .hero-links {{ display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.5rem; }}
-    .btn {{ display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.55rem 1rem; border-radius: 8px; border: 1px solid var(--border); background: var(--panel); color: var(--text); font-weight: 600; font-size: 0.92rem; cursor: pointer; }}
-    .btn:hover {{ background: var(--panel-alt); text-decoration: none; }}
-    .btn-primary {{ background: var(--btn-primary); border-color: var(--accent); color: var(--btn-primary-fg); }}
-    .btn-primary:hover {{ background: var(--btn-primary-hover); }}
-    .stats {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.9rem; }}
-    .stat {{ background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 0.9rem 1rem; }}
-    .stat-num {{ font-size: 1.6rem; font-weight: 700; font-family: var(--mono); }}
-    .stat-label {{ font-size: 0.82rem; color: var(--muted); }}
-    .agent-box {{ background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 1rem 1.2rem; margin: 1.5rem 0 2rem; }}
+    .theme-select {{
+      background: var(--panel); color: var(--text); border: 1px solid var(--border);
+      border-radius: 7px; padding: 0.34rem 0.68rem; font-family: var(--mono);
+      font-size: 0.78rem; cursor: pointer;
+    }}
+    .theme-select:focus-visible {{ outline: 2px solid var(--accent); outline-offset: 1px; }}
+    .live-pill {{
+      font-family: var(--mono); font-size: 0.74rem; padding: 0.2rem 0.65rem; border-radius: 999px;
+      background: color-mix(in srgb, var(--accent-2) 12%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent-2) 32%, transparent);
+      color: var(--accent-2); font-variant-numeric: tabular-nums;
+    }}
+    h1, h2, .card-title {{ font-family: var(--serif); }}
+    h1 {{ font-size: clamp(2.1rem, 3.8vw, 2.85rem); margin: 0 0 0.55rem; letter-spacing: -0.022em; line-height: 1.08; font-weight: 700; }}
+    .lead {{ color: var(--muted); max-width: 68ch; font-size: 1.02rem; margin: 0 0 1.25rem; line-height: 1.6; }}
+    .stats {{
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+      margin: 0 0 1.35rem; overflow: hidden;
+    }}
+    @media (max-width: 680px) {{ .stats {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }} }}
+    .stat {{
+      padding: 0.8rem 1.05rem; border-right: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 0.12rem;
+    }}
+    .stat:last-child {{ border-right: none; }}
+    @media (max-width: 680px) {{
+      .stat:nth-child(2) {{ border-right: none; }}
+      .stat:nth-child(-n+2) {{ border-bottom: 1px solid var(--border); }}
+    }}
+    .stat-num {{
+      font-size: 1.55rem; font-weight: 700; line-height: 1.15;
+      font-family: var(--serif); font-variant-numeric: tabular-nums; color: var(--text);
+    }}
+    .stat:nth-child(2) .stat-num, .stat:nth-child(3) .stat-num {{ color: var(--accent-2); }}
+    .stat-label {{
+      font-size: 0.72rem; font-weight: 600; color: var(--muted);
+      text-transform: uppercase; letter-spacing: 0.05em;
+    }}
+    .focus-with-notes {{
+      display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      align-items: stretch; gap: 1rem; margin: 0 0 1rem;
+    }}
+    @media (max-width: 820px) {{ .focus-with-notes {{ grid-template-columns: minmax(0, 1fr); }} }}
+    .community-focus {{
+      display: flex; flex-direction: column; justify-content: space-between; gap: 1.15rem;
+      margin: 0; padding: 1.35rem 1.5rem; border: 1px solid var(--border);
+      border-left: 3px solid var(--accent); border-radius: 12px; background: var(--panel);
+    }}
+    .mission .community-focus {{ margin: 0 0 1rem; }}
+    .community-focus h2 {{ margin: 0.25rem 0 0.5rem; font-size: clamp(1.5rem, 2.5vw, 2.05rem); line-height: 1.18; letter-spacing: -0.015em; }}
+    .focus-desc {{ margin: 0; max-width: 56ch; color: var(--muted); font-size: 0.96rem; line-height: 1.58; }}
+    .focus-label {{
+      margin: 0; font-family: var(--mono); font-size: 0.72rem; font-weight: 650;
+      text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent);
+    }}
+    .focus-record {{
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 0.75rem 1.25rem; padding-top: 0.95rem; border-top: 1px solid var(--border);
+    }}
+    .focus-metrics {{ display: flex; flex-wrap: wrap; gap: 0.65rem 1.45rem; align-items: baseline; }}
+    .focus-metric {{ display: inline-flex; align-items: baseline; gap: 0.45rem; font-size: 0.88rem; color: var(--muted); }}
+    .focus-metric strong {{
+      font-family: var(--mono); font-size: 0.98rem; font-weight: 700;
+      font-variant-numeric: tabular-nums; color: var(--text);
+    }}
+    .focus-metric-target strong {{ color: var(--warn); }}
+    .focus-actions {{ display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }}
+    .focus-link-primary, .focus-link-secondary {{
+      display: inline-flex; align-items: center; padding: 0.34rem 0.78rem; border-radius: 7px;
+      font-size: 0.84rem; font-weight: 600; text-decoration: none;
+      transition: background 0.15s, border-color 0.15s;
+    }}
+    .focus-link-primary {{
+      background: color-mix(in srgb, var(--accent) 10%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+      color: var(--accent);
+    }}
+    .focus-link-primary:hover {{ background: color-mix(in srgb, var(--accent) 16%, transparent); text-decoration: none; }}
+    .focus-link-secondary {{
+      background: var(--panel-alt); border: 1px solid var(--border); color: var(--text);
+    }}
+    .focus-link-secondary:hover {{ border-color: var(--accent); color: var(--accent); text-decoration: none; }}
+    .agent-box {{
+      background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+      padding: 0.9rem 1.2rem; margin: 0 0 1.25rem;
+    }}
     .agent-box-top {{ display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; }}
-    .agent-box code {{ display: block; margin-top: 0.6rem; padding: 0.7rem 0.9rem; background: var(--code-bg); border: 1px solid var(--border); border-radius: 6px; font-family: var(--mono); font-size: 0.86rem; color: var(--code-fg); overflow-x: auto; }}
-    .copy-btn {{ font-family: var(--mono); font-size: 0.78rem; padding: 0.3rem 0.7rem; border-radius: 6px; border: 1px solid var(--accent); background: var(--btn-primary); color: var(--btn-primary-fg); cursor: pointer; }}
-    #assignment-text {{ margin-top: 0.65rem; }}
-    #assignment-text summary {{ cursor: pointer; color: var(--muted); }}
+    .agent-role-group {{ display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }}
+    .agent-role-label {{ font-size: 0.88rem; font-weight: 650; margin-right: 0.2rem; }}
+    .agent-box code {{
+      display: block; margin-top: 0.6rem; padding: 0.7rem 0.9rem;
+      background: var(--code-bg); border: 1px solid var(--border); border-radius: 7px;
+      font-family: var(--mono); font-size: 0.82rem; color: var(--code-fg); overflow-x: auto;
+    }}
+    .copy-btn {{
+      font-family: var(--sans); font-size: 0.84rem; font-weight: 600;
+      padding: 0.42rem 0.9rem; border-radius: 7px;
+      border: 1px solid var(--btn-primary); background: var(--btn-primary);
+      color: var(--btn-primary-fg); cursor: pointer;
+      transition: background 0.15s;
+    }}
     .copy-btn:hover {{ background: var(--btn-primary-hover); }}
-    .controls {{ display: flex; flex-direction: column; gap: 0.65rem; margin-bottom: 1.25rem; }}
-    .controls-row {{ display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; justify-content: space-between; }}
-    .filters {{ display: flex; flex-wrap: wrap; gap: 0.45rem; }}
-    .filter-btn, .tab-btn {{ background: var(--panel); color: var(--muted); border: 1px solid var(--border); border-radius: 999px; padding: 0.35rem 0.85rem; font-size: 0.84rem; cursor: pointer; }}
-    .filter-btn:hover, .filter-btn.active, .tab-btn:hover, .tab-btn.active {{ background: var(--btn-primary); border-color: var(--accent); color: var(--btn-primary-fg); }}
-    #search {{ background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 0.45rem 0.85rem; font-size: 0.9rem; min-width: 260px; }}
-    .grid {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(510px, 1fr)); gap: 1.25rem; }}
-    @media (max-width: 560px) {{ .grid {{ grid-template-columns: 1fr; }} }}
-    .card {{ background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; display: flex; flex-direction: column; gap: 0.7rem; }}
+    #assignment-text {{ margin-top: 0.55rem; }}
+    #assignment-text summary {{ cursor: pointer; color: var(--muted); font-size: 0.84rem; font-weight: 550; }}
+    .hero-nav-row {{ display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.25rem; }}
+    .hero-links {{ display: flex; flex-wrap: wrap; gap: 0.55rem; margin: 0; }}
+    .btn {{
+      display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.48rem 0.95rem;
+      border-radius: 7px; border: 1px solid var(--border); background: var(--panel);
+      color: var(--text); font-weight: 600; font-size: 0.88rem; cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }}
+    .btn:hover {{ background: var(--panel-alt); border-color: var(--accent); text-decoration: none; }}
+    .btn-primary {{ background: var(--btn-primary); border-color: var(--btn-primary); color: var(--btn-primary-fg); }}
+    .btn-primary:hover {{ background: var(--btn-primary-hover); border-color: var(--btn-primary-hover); color: var(--btn-primary-fg); }}
+    .project-resources {{ margin-top: 0.85rem; }}
+    .project-resources > summary {{ cursor: pointer; color: var(--muted); font-size: 0.86rem; font-weight: 600; }}
+    .project-resources .hero-links {{ margin: 0.7rem 0 0; }}
+    .project-resources .btn {{ font-family: var(--mono); font-size: 0.78rem; padding: 0.34rem 0.72rem; }}
+    .catalog > summary {{
+      cursor: pointer; list-style-position: inside;
+      padding: 0.85rem 1.15rem; margin-bottom: 1.15rem;
+      background: var(--panel); border: 1px solid var(--border);
+      border-left: 3px solid var(--accent); border-radius: 10px;
+      font-family: var(--serif); font-size: 1.22rem; font-weight: 700;
+      transition: border-color 0.15s, background 0.15s;
+    }}
+    .catalog > summary:hover {{ background: var(--panel-alt); }}
+    .catalog[open] > summary {{ margin-bottom: 1rem; background: var(--panel-alt); }}
+    .controls {{
+      display: flex; flex-direction: column; gap: 0.7rem; margin-bottom: 1.35rem;
+      padding: 0.95rem 1.1rem; background: var(--panel);
+      border: 1px solid var(--border); border-radius: 10px;
+    }}
+    .controls-row {{ display: flex; flex-wrap: wrap; gap: 0.55rem 0.85rem; align-items: center; justify-content: space-between; }}
+    .controls-row + .controls-row {{ padding-top: 0.65rem; border-top: 1px solid var(--border); }}
+    .filters {{ display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }}
+    .filter-label {{
+      font-family: var(--mono); font-size: 0.69rem; font-weight: 650;
+      text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted);
+      margin-right: 0.2rem;
+    }}
+    .filter-btn {{
+      background: var(--panel-alt); color: var(--muted); border: 1px solid var(--border);
+      border-radius: 6px; padding: 0.28rem 0.68rem; font-size: 0.8rem; font-weight: 550;
+      cursor: pointer; transition: background 0.14s, color 0.14s, border-color 0.14s;
+    }}
+    .filter-btn:hover {{ color: var(--text); border-color: var(--accent); background: var(--panel); }}
+    .filter-btn.active {{ background: var(--btn-primary); border-color: var(--btn-primary); color: var(--btn-primary-fg); }}
+    .lb-tabs {{
+      display: flex; flex-wrap: wrap; gap: 0.25rem; margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border); padding-bottom: 0.55rem;
+    }}
+    .tab-btn {{
+      background: transparent; color: var(--muted); border: 1px solid transparent;
+      border-radius: 7px; padding: 0.4rem 0.9rem; font-size: 0.88rem; font-weight: 600;
+      cursor: pointer; transition: background 0.14s, color 0.14s, border-color 0.14s;
+    }}
+    .tab-btn:hover {{ color: var(--text); background: var(--panel-alt); }}
+    .tab-btn.active {{
+      background: var(--panel); color: var(--accent);
+      border-color: var(--border);
+    }}
+    .search-wrap {{ display: flex; align-items: center; gap: 0.75rem; flex: 1 1 280px; min-width: 0; }}
+    #search {{
+      background: var(--panel-alt); color: var(--text); border: 1px solid var(--border);
+      border-radius: 7px; padding: 0.46rem 0.82rem; font-size: 0.88rem;
+      flex: 1 1 220px; min-width: 0;
+    }}
+    #search:focus {{ outline: 2px solid var(--accent); outline-offset: -1px; background: var(--panel); }}
+    .catalog-count {{
+      font-family: var(--mono); font-size: 0.76rem; color: var(--muted);
+      white-space: nowrap; font-variant-numeric: tabular-nums;
+    }}
+    .grid {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 495px), 1fr)); gap: 1.15rem; }}
+    .card {{
+      background: var(--panel); border: 1px solid var(--border);
+      border-left: 3px solid var(--accent); border-radius: 10px;
+      padding: 1.2rem 1.25rem; display: flex; flex-direction: column; gap: 0.72rem;
+    }}
+    .card[data-status="beaten"] {{ border-left-color: var(--accent-2); }}
+    .card[data-status="closed"] {{ border-left-color: var(--muted); }}
     .card.hidden {{ display: none; }}
-    .card.highlight {{ border-color: var(--accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 30%, transparent); }}
-    .card-top {{ display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; }}
-    .card-top-left {{ display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; }}
-    .arxiv-pill {{ font-family: var(--mono); font-size: 0.82rem; font-weight: 700; color: var(--accent); }}
-    .pub-meta {{ font-size: 0.78rem; color: var(--muted); }}
-    .badges {{ display: flex; gap: 0.4rem; flex-wrap: wrap; }}
-    .badge {{ font-family: var(--mono); font-size: 0.73rem; padding: 0.16rem 0.52rem; border-radius: 999px; border: 1px solid transparent; }}
+    .card.highlight {{ border-color: var(--accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 28%, transparent); }}
+    .card-top {{ display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; flex-wrap: wrap; }}
+    .card-top-left {{ display: flex; align-items: baseline; gap: 0.5rem; flex-wrap: wrap; min-width: 0; }}
+    .arxiv-pill {{ font-family: var(--mono); font-size: 0.8rem; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }}
+    .pub-meta {{ font-size: 0.77rem; color: var(--muted); font-variant-numeric: tabular-nums; }}
+    .badges {{ display: flex; gap: 0.32rem; flex-wrap: wrap; align-items: center; }}
+    .badge {{
+      font-family: var(--mono); font-size: 0.7rem; font-weight: 600;
+      padding: 0.14rem 0.5rem; border-radius: 999px; border: 1px solid transparent;
+      white-space: nowrap;
+    }}
     .pr-slot:empty {{ display: none; }}
-    .pr-slot {{ background: color-mix(in srgb, var(--warn) 14%, transparent); color: var(--warn); border-color: color-mix(in srgb, var(--warn) 35%, transparent); }}
-    .cat-badge {{ background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent); border-color: color-mix(in srgb, var(--accent) 32%, transparent); }}
-    .status-open {{ background: color-mix(in srgb, var(--accent-2) 14%, transparent); color: var(--accent-2); border-color: color-mix(in srgb, var(--accent-2) 35%, transparent); }}
-    .status-beaten {{ background: color-mix(in srgb, var(--warn) 16%, transparent); color: var(--warn); border-color: color-mix(in srgb, var(--warn) 40%, transparent); }}
-    .status-closed {{ background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); }}
-    .diff-accessible {{ background: color-mix(in srgb, var(--accent-2) 12%, transparent); color: var(--accent-2); border-color: color-mix(in srgb, var(--accent-2) 30%, transparent); }}
-    .diff-frontier {{ background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent); border-color: color-mix(in srgb, var(--accent) 30%, transparent); }}
-    .diff-stretch {{ background: color-mix(in srgb, var(--warn) 14%, transparent); color: var(--warn); border-color: color-mix(in srgb, var(--warn) 35%, transparent); }}
-    .delta-pill {{ font-family: var(--mono); font-size: 0.73rem; padding: 0.1rem 0.45rem; border-radius: 6px; background: color-mix(in srgb, var(--accent-2) 16%, transparent); color: var(--accent-2); margin-left: 0.4rem; }}
-    .card-title {{ margin: 0; font-size: 1.12rem; line-height: 1.3; }}
+    .pr-slot {{ background: color-mix(in srgb, var(--warn) 12%, transparent); color: var(--warn); border-color: color-mix(in srgb, var(--warn) 32%, transparent); }}
+    .cat-badge {{ background: var(--panel-alt); color: var(--muted); border-color: var(--border); }}
+    .status-beaten {{ background: color-mix(in srgb, var(--accent-2) 13%, transparent); color: var(--accent-2); border-color: color-mix(in srgb, var(--accent-2) 34%, transparent); }}
+    .status-open {{ background: color-mix(in srgb, var(--accent) 11%, transparent); color: var(--accent); border-color: color-mix(in srgb, var(--accent) 28%, transparent); }}
+    .status-closed {{ background: color-mix(in srgb, var(--muted) 12%, transparent); color: var(--muted); border-color: color-mix(in srgb, var(--muted) 28%, transparent); }}
+    .diff-accessible {{ background: color-mix(in srgb, var(--accent-2) 10%, transparent); color: var(--accent-2); border-color: color-mix(in srgb, var(--accent-2) 26%, transparent); }}
+    .diff-frontier {{ background: color-mix(in srgb, var(--accent) 10%, transparent); color: var(--accent); border-color: color-mix(in srgb, var(--accent) 26%, transparent); }}
+    .diff-stretch {{ background: color-mix(in srgb, var(--warn) 12%, transparent); color: var(--warn); border-color: color-mix(in srgb, var(--warn) 30%, transparent); }}
+    .delta-pill {{
+      font-family: var(--mono); font-size: 0.71rem; font-weight: 650;
+      padding: 0.1rem 0.42rem; border-radius: 5px;
+      background: color-mix(in srgb, var(--accent-2) 14%, transparent);
+      color: var(--accent-2); margin-left: 0.35rem;
+      font-variant-numeric: tabular-nums; white-space: nowrap;
+    }}
+    .card-title {{ margin: 0; font-size: 1.16rem; line-height: 1.28; font-weight: 700; letter-spacing: -0.01em; }}
     .card-title a {{ color: var(--text); }}
-    .card-summary {{ margin: 0; font-size: 0.94rem; }}
-    .bound-box {{ margin: 0.2rem 0; padding: 0.8rem 0.95rem; background: var(--panel-alt); border: 1px solid var(--border); border-radius: 8px; display: grid; grid-template-columns: 130px 1fr; gap: 0.35rem 0.75rem; font-size: 0.86rem; }}
+    .card-title a:hover {{ color: var(--accent); }}
+    .card-summary {{ margin: 0; font-size: 0.91rem; color: var(--muted); line-height: 1.52; }}
+    .bound-strip {{
+      background: var(--panel-alt); border: 1px solid var(--border);
+      border-radius: 8px; padding: 0.68rem 0.85rem;
+      display: flex; flex-direction: column; gap: 0.55rem;
+    }}
+    .metric-cells {{
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+      gap: 0.55rem 0.85rem;
+    }}
+    .metric-cell {{ display: flex; flex-direction: column; gap: 0.12rem; min-width: 0; }}
+    .metric-k {{
+      font-family: var(--mono); font-size: 0.66rem; font-weight: 650;
+      text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted);
+    }}
+    .metric-v {{
+      font-family: var(--mono); font-size: 0.98rem; font-weight: 700;
+      font-variant-numeric: tabular-nums; color: var(--text);
+      display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.22rem 0.4rem;
+    }}
+    .metric-v .delta-pill {{ margin-left: 0; }}
+    .metric-best.is-beaten .metric-v {{ color: var(--accent-2); }}
+    .metric-target .metric-v {{ color: var(--warn); }}
+    .metric-opp .metric-v {{ color: var(--accent); }}
+    .metric-closed {{ font-size: 0.82rem; color: var(--muted); }}
+    .corridor {{ display: flex; align-items: center; gap: 0.65rem; padding-top: 0.45rem; border-top: 1px solid var(--border); }}
+    .corridor-track {{
+      flex: 1 1 auto; height: 5px; border-radius: 999px; overflow: hidden;
+      background: color-mix(in srgb, var(--accent) 16%, var(--panel));
+    }}
+    .corridor-fill {{ display: block; height: 100%; border-radius: inherit; background: var(--accent-2); }}
+    .corridor-label {{
+      font-family: var(--mono); font-size: 0.7rem; color: var(--muted);
+      font-variant-numeric: tabular-nums; white-space: nowrap;
+    }}
+    .bound-box {{
+      margin: 0; padding: 0.56rem 0.78rem; background: transparent;
+      border: 1px solid var(--border); border-radius: 8px;
+      display: grid; grid-template-columns: 108px 1fr; gap: 0.26rem 0.65rem;
+      font-size: 0.8rem; line-height: 1.48; font-variant-numeric: tabular-nums;
+    }}
+    @media (max-width: 480px) {{ .bound-box {{ grid-template-columns: 1fr; gap: 0.15rem; }} }}
     .bound-box dt {{ color: var(--muted); font-weight: 600; }}
     .bound-box dd {{ margin: 0; word-break: break-word; }}
-    .bound-box code {{ font-family: var(--mono); font-size: 0.82rem; color: var(--accent); }}
-    .target-text {{ color: var(--warn); font-weight: 500; }}
-    .tags {{ display: flex; flex-wrap: wrap; gap: 0.4rem; }}
-    .tag {{ font-family: var(--mono); font-size: 0.74rem; color: var(--muted); }}
-    .card-footer {{ margin-top: auto; padding-top: 0.75rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; flex-wrap: wrap; }}
-    .source-note {{ font-size: 0.76rem; color: var(--muted); }}
-    .actions {{ display: flex; gap: 0.4rem; flex-wrap: wrap; }}
-    .action-link {{ font-family: var(--mono); font-size: 0.76rem; padding: 0.28rem 0.56rem; border-radius: 6px; border: 1px solid var(--border); background: var(--panel-alt); color: var(--text); cursor: pointer; }}
-    .action-link:hover {{ opacity: 0.9; text-decoration: none; }}
-    .action-link.primary {{ border-color: var(--accent); color: var(--accent); }}
-    .doi-pill {{ font-family: var(--mono); font-size: 0.76rem; padding: 0.16rem 0.5rem; border-radius: 6px; background: color-mix(in srgb, var(--accent-2) 14%, transparent); border: 1px solid color-mix(in srgb, var(--accent-2) 35%, transparent); color: var(--accent-2); }}
-    .contributor-link {{ font-family: var(--mono); }}
-    section {{ margin-top: 3rem; }}
-    section h2 {{ font-size: 1.4rem; margin-bottom: 0.75rem; }}
+    .bound-box code {{ font-family: var(--mono); font-size: 0.78rem; color: var(--accent); }}
+    .author-note-inline {{
+      padding: 0.35rem 0.55rem; border-left: 2px solid var(--accent);
+      background: var(--panel-alt); border-radius: 0 5px 5px 0;
+    }}
+    .target-text {{ color: var(--warn); font-weight: 600; }}
+    dd.target-text {{ color: var(--text); font-weight: 450; }}
+    .tags {{ display: flex; flex-wrap: wrap; gap: 0.32rem; }}
+    .tag {{
+      font-family: var(--mono); font-size: 0.71rem; color: var(--muted);
+      background: var(--panel-alt); padding: 0.1rem 0.42rem; border-radius: 4px;
+    }}
+    .card-footer {{
+      margin-top: auto; padding-top: 0.7rem; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; flex-wrap: wrap;
+    }}
+    .source-note {{ font-size: 0.74rem; color: var(--muted); }}
+    .actions {{ display: flex; gap: 0.35rem; flex-wrap: wrap; }}
+    .action-link {{
+      font-family: var(--mono); font-size: 0.74rem; font-weight: 550;
+      padding: 0.28rem 0.58rem; border-radius: 6px;
+      border: 1px solid var(--border); background: var(--panel-alt);
+      color: var(--text); cursor: pointer;
+      transition: border-color 0.14s, color 0.14s, background 0.14s;
+    }}
+    .action-link:hover {{ border-color: var(--accent); color: var(--accent); background: var(--panel); text-decoration: none; }}
+    .action-link.primary {{
+      border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+      background: color-mix(in srgb, var(--accent) 9%, transparent);
+      color: var(--accent); font-weight: 650;
+    }}
+    .action-link.primary:hover {{ background: var(--btn-primary); border-color: var(--btn-primary); color: var(--btn-primary-fg); }}
+    .doi-pill {{
+      font-family: var(--mono); font-size: 0.74rem; padding: 0.15rem 0.5rem; border-radius: 5px;
+      background: color-mix(in srgb, var(--accent-2) 12%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent-2) 32%, transparent);
+      color: var(--accent-2); white-space: nowrap;
+    }}
+    .contributor-link {{ font-family: var(--mono); font-size: 0.88em; }}
+    section {{ margin-top: 2.85rem; }}
+    section h2 {{ font-size: 1.45rem; letter-spacing: -0.015em; margin: 0 0 0.85rem; font-weight: 700; }}
     .muted {{ color: var(--muted); }}
-    .table-wrap {{ overflow-x: auto; }}
-    table {{ width: 100%; border-collapse: collapse; background: var(--panel); border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }}
-    th, td {{ padding: 0.75rem 0.9rem; border-bottom: 1px solid var(--border); text-align: left; font-size: 0.9rem; }}
-    th {{ background: var(--panel-alt); color: var(--muted); font-weight: 600; }}
+    .table-wrap {{ overflow-x: auto; border-radius: 10px; border: 1px solid var(--border); background: var(--panel); }}
+    table {{
+      width: 100%; border-collapse: collapse; background: var(--panel);
+      font-variant-numeric: tabular-nums;
+    }}
+    th, td {{
+      padding: 0.78rem 0.95rem; border-bottom: 1px solid var(--border);
+      text-align: left; font-size: 0.89rem; vertical-align: top;
+    }}
+    tbody tr:last-child td {{ border-bottom: none; }}
+    tbody tr:hover {{ background: color-mix(in srgb, var(--panel-alt) 60%, transparent); }}
+    th {{
+      background: var(--panel-alt); color: var(--muted); font-family: var(--mono);
+      font-size: 0.72rem; font-weight: 650; text-transform: uppercase;
+      letter-spacing: 0.05em; white-space: nowrap;
+    }}
+    .rank-pill {{
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 2rem; padding: 0.12rem 0.45rem; border-radius: 999px;
+      font-family: var(--mono); font-size: 0.76rem; font-weight: 700;
+      background: var(--panel-alt); color: var(--muted); border: 1px solid var(--border);
+    }}
+    .rank-1 {{
+      background: color-mix(in srgb, var(--warn) 16%, transparent);
+      color: var(--warn); border-color: color-mix(in srgb, var(--warn) 38%, transparent);
+    }}
+    .rank-2 {{
+      background: color-mix(in srgb, var(--accent) 12%, transparent);
+      color: var(--accent); border-color: color-mix(in srgb, var(--accent) 30%, transparent);
+    }}
+    .rank-3 {{
+      background: color-mix(in srgb, var(--accent-2) 12%, transparent);
+      color: var(--accent-2); border-color: color-mix(in srgb, var(--accent-2) 30%, transparent);
+    }}
+    #lb-breakers th:nth-child(n+3), #lb-breakers td:nth-child(n+3),
+    #lb-scouts th:nth-child(n+3), #lb-scouts td:nth-child(n+3) {{
+      text-align: right; font-family: var(--mono); white-space: nowrap;
+    }}
+    #lb-breakers .lb-bar-wrap, #lb-scouts .lb-bar-wrap {{ margin-left: auto; }}
+    #lb-recent td:nth-child(1) {{ white-space: nowrap; font-family: var(--mono); color: var(--muted); }}
+    #lb-recent td:nth-child(3) {{ white-space: nowrap; }}
+    #lb-recent td:nth-child(4) {{ white-space: nowrap; font-family: var(--mono); }}
+    #board td:nth-child(1) {{ white-space: nowrap; }}
+    #board th:nth-child(3), #board td:nth-child(3) {{
+      text-align: right; white-space: nowrap; font-family: var(--mono);
+    }}
+    #board td:nth-child(3) strong {{ color: var(--accent-2); font-size: 0.94rem; }}
+    #board th:nth-child(5), #board td:nth-child(5) {{
+      text-align: right; white-space: nowrap; color: var(--muted);
+    }}
+    #board th:nth-child(6), #board td:nth-child(6) {{ text-align: center; white-space: nowrap; }}
+    .empty-board {{ padding: 1.25rem; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; color: var(--muted); }}
     .lb-panel.hidden {{ display: none; }}
-    .spark-wrap {{ margin: 0.1rem 0 0.15rem; padding: 0.25rem 0.4rem; background: var(--panel-alt); border: 1px solid var(--border); border-radius: 8px; }}
-    .prog-card {{ background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 1.1rem 1.25rem; }}
-    .prog-head {{ display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.85rem; }}
-    .prog-meta {{ font-family: var(--mono); font-size: 0.8rem; color: var(--muted); display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 0.6rem; }}
+    .spark-wrap {{ margin: 0; padding: 0.28rem 0.45rem; background: var(--panel-alt); border: 1px solid var(--border); border-radius: 8px; }}
+    .prog-card {{ background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 1.15rem 1.3rem; }}
+    .prog-head {{ display: flex; justify-content: space-between; align-items: center; gap: 0.75rem 1rem; flex-wrap: wrap; margin-bottom: 0.85rem; }}
+    .prog-controls {{ display: flex; gap: 0.5rem; align-items: center; flex-wrap: nowrap; min-width: 0; max-width: 100%; }}
+    @media (max-width: 640px) {{ .prog-controls {{ flex-wrap: wrap; }} }}
+    .prog-meta {{
+      font-family: var(--mono); font-size: 0.79rem; color: var(--muted);
+      display: flex; gap: 0.45rem 1.1rem; flex-wrap: wrap; margin-top: 0.7rem;
+      font-variant-numeric: tabular-nums;
+    }}
+    .prog-meta strong {{ color: var(--text); }}
     .prog-svg {{ width: 100%; height: auto; display: block; background: var(--panel-alt); border: 1px solid var(--border); border-radius: 8px; }}
     @keyframes pulseRing {{ 0% {{ r: 6; opacity: 0.85; }} 100% {{ r: 16; opacity: 0; }} }}
     .pulse-ring {{ animation: pulseRing 2.1s cubic-bezier(0.2, 0.7, 0.3, 1) 2; transform-box: fill-box; transform-origin: center; }}
     @media (prefers-reduced-motion: reduce) {{ .pulse-ring {{ animation: none; }} }}
-    .lb-bar-wrap {{ margin-top: 0.28rem; height: 5px; width: 110px; background: var(--panel-alt); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }}
-    .lb-bar {{ height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); border-radius: 999px; transition: width 0.65s ease; }}
-    .net-card {{ background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 1.1rem 1.25rem; }}
+    .lb-bar-wrap {{ margin-top: 0.3rem; height: 4px; width: 92px; background: var(--panel-alt); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }}
+    .lb-bar {{ height: 100%; background: var(--accent-2); border-radius: 999px; transition: width 0.55s ease; }}
+    .net-card {{ background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 1.15rem 1.3rem; }}
     .net-svg {{ width: 100%; height: auto; display: block; background: var(--panel-alt); border: 1px solid var(--border); border-radius: 8px; }}
     .net-node {{ cursor: pointer; }}
     .net-node:focus-visible {{ outline: none; }}
     .net-node:focus-visible .net-node-dot, .net-node[aria-pressed="true"] .net-node-dot {{ stroke: var(--text); stroke-width: 2; }}
     .net-node[data-dimmed] .net-node-dot {{ opacity: 0.35; }}
-    .net-detail {{ display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; margin-top: 0.65rem; overflow-wrap: anywhere; }}
-    #witness-select, #progression-select, #network-select {{ max-width: 100%; min-width: 0; }}
+    .net-detail {{ display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; margin-top: 0.65rem; overflow-wrap: anywhere; font-size: 0.9rem; }}
+    #witness-select, #progression-select {{ max-width: min(100%, 440px); min-width: 0; flex: 0 1 440px; }}
+    #network-select {{ max-width: min(100%, 340px); min-width: 0; }}
     .prog-head > div {{ min-width: 0; max-width: 100%; }}
     .witness-display.is-rabung {{ display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 1.25rem; }}
     .witness-summary {{ min-width: 0; overflow-wrap: anywhere; font-size: 0.88rem; }}
-    .witness-summary h3 {{ margin: 0; font-size: 1rem; }}
-    .witness-summary p {{ margin: 0.25rem 0 0.8rem; color: var(--muted); }}
-    .witness-coset {{ display: grid; grid-template-columns: 4.5em minmax(0, 1fr) 2.5em; align-items: center; gap: 0.65rem; margin: 0.4rem 0; }}
-    .witness-coset-track {{ height: 0.5rem; background: var(--panel-alt); border-radius: 8px; }}
+    .witness-summary h3 {{ margin: 0; font-family: var(--serif); font-size: 1.08rem; }}
+    .witness-summary p {{ margin: 0.25rem 0 0.8rem; color: var(--muted); font-family: var(--mono); font-size: 0.8rem; font-variant-numeric: tabular-nums; }}
+    .witness-coset {{ display: grid; grid-template-columns: 4.5em minmax(0, 1fr) 2.5em; align-items: center; gap: 0.65rem; margin: 0.42rem 0; font-family: var(--mono); font-size: 0.82rem; font-variant-numeric: tabular-nums; }}
+    .witness-coset span:last-child {{ text-align: right; }}
+    .witness-coset-track {{ height: 0.5rem; background: var(--panel-alt); border-radius: 8px; overflow: hidden; }}
     .witness-coset-fill {{ display: block; height: 100%; border-radius: inherit; }}
     .witness-values {{ margin-top: 0.9rem; }}
-    .witness-values summary {{ cursor: pointer; }}
-    .witness-values code {{ display: block; margin-top: 0.4rem; color: var(--muted); }}
+    .witness-values summary {{ cursor: pointer; font-weight: 600; color: var(--muted); }}
+    .witness-values code {{ display: block; margin-top: 0.45rem; padding: 0.55rem 0.7rem; background: var(--code-bg); border: 1px solid var(--border); border-radius: 6px; color: var(--code-fg); font-family: var(--mono); font-size: 0.78rem; }}
     @media (max-width: 640px) {{ .witness-display.is-rabung {{ grid-template-columns: minmax(0, 1fr); gap: 0.85rem; }} }}
-    .net-legend {{ display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; margin-top: 0.65rem; font-family: var(--mono); font-size: 0.78rem; color: var(--muted); }}
+    .net-legend {{ display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; margin-top: 0.7rem; font-family: var(--mono); font-size: 0.76rem; color: var(--muted); }}
     .net-keys {{ display: flex; flex-wrap: wrap; gap: 0.9rem; align-items: center; }}
     .net-dot {{ display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 0.35rem; }}
-    .pr-feed {{ background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 1rem 1.2rem; }}
-    .pr-item {{ display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; padding: 0.5rem 0; border-bottom: 1px solid var(--border); font-size: 0.9rem; flex-wrap: wrap; }}
+    .pr-feed {{ background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 0.75rem 1.15rem; }}
+    .pr-item {{ display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; padding: 0.55rem 0; border-bottom: 1px solid var(--border); font-size: 0.9rem; flex-wrap: wrap; }}
     .pr-item:last-child {{ border-bottom: none; }}
-    dialog {{ background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 12px; max-width: 760px; width: 92vw; padding: 1.25rem; }}
-    dialog::backdrop {{ background: rgba(3, 6, 12, 0.78); }}
+    dialog {{ background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 12px; max-width: 760px; width: 92vw; padding: 1.35rem; }}
+    dialog::backdrop {{ background: rgba(12, 15, 22, 0.72); }}
     textarea {{ width: 100%; min-height: 170px; background: var(--code-bg); color: var(--code-fg); border: 1px solid var(--border); border-radius: 8px; padding: 0.75rem; font-family: var(--mono); font-size: 0.82rem; }}
     pre.verify-out {{ background: var(--code-bg); color: var(--code-fg); border: 1px solid var(--border); border-radius: 8px; padding: 0.75rem; font-family: var(--mono); font-size: 0.82rem; max-height: 220px; overflow: auto; white-space: pre-wrap; }}
-    footer {{ margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.86rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; }}
+    footer {{ margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; }}
   </style>
 </head>
 <body>
@@ -1077,30 +1423,36 @@ def render_site_html(
         Put your agent to work on an open math problem. Improve a bound, find an overlooked result,
         scout the next problem, or check someone’s work. Each contribution carries a name.
       </p>
+      <div class="stats" aria-label="Scoreboard summary">
+        <div class="stat"><div class="stat-num">{total}</div><div class="stat-label">Benchmarks</div></div>
+        <div class="stat"><div class="stat-num">{beaten_count}</div><div class="stat-label">Papers Beaten</div></div>
+        <div class="stat"><div class="stat-num">{total_wins}</div><div class="stat-label">Verified Improvements</div></div>
+        <div class="stat"><div class="stat-num">{open_count}</div><div class="stat-label">Open for Next Beat</div></div>
+      </div>
       <div class="{'focus-with-notes' if notes_panel else 'mission'}">
-        <div>
-          {_render_community_focus(focus)}
-          <div class="agent-box" id="agent-assignment">
-            <div class="agent-box-top">
-              <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
-                <strong>Choose your agent’s role</strong>
-                <button class="filter-btn active agent-mode-btn" type="button" data-mode="solve">Solve</button>
-                <button class="filter-btn agent-mode-btn" type="button" data-mode="literature">Literature</button>
-                <button class="filter-btn agent-mode-btn" type="button" data-mode="scout">Scout</button>
-                <button class="filter-btn agent-mode-btn" type="button" data-mode="audit">Audit</button>
-              </div>
-              <button class="copy-btn" id="copy-prompt-btn" data-copy="{html.escape(prompts['solve'])}">Copy assignment for my agent</button>
-            </div>
-            <details id="assignment-text"><summary>Read the assignment</summary>
-              <code id="agent-prompt-code">{html.escape(prompts['solve'])}</code>
-            </details>
-          </div>
-        </div>
+        {_render_community_focus(focus)}
         {notes_panel}
       </div>
-      <div class="hero-links">
-        <a class="btn" href="#catalog">Browse benchmarks</a>
-        <a class="btn" href="contributors/">Contributors</a>
+      <div class="agent-box" id="agent-assignment">
+        <div class="agent-box-top">
+          <div class="agent-role-group">
+            <span class="agent-role-label">Choose your agent’s role</span>
+            <button class="filter-btn active agent-mode-btn" type="button" data-mode="solve">Solve</button>
+            <button class="filter-btn agent-mode-btn" type="button" data-mode="literature">Literature</button>
+            <button class="filter-btn agent-mode-btn" type="button" data-mode="scout">Scout</button>
+            <button class="filter-btn agent-mode-btn" type="button" data-mode="audit">Audit</button>
+          </div>
+          <button class="copy-btn" id="copy-prompt-btn" data-copy="{html.escape(prompts['solve'])}">Copy assignment for my agent</button>
+        </div>
+        <details id="assignment-text"><summary>Read the assignment</summary>
+          <code id="agent-prompt-code">{html.escape(prompts['solve'])}</code>
+        </details>
+      </div>
+      <div class="hero-nav-row">
+        <div class="hero-links">
+          <a class="btn btn-primary" href="#catalog">Browse benchmarks</a>
+          <a class="btn" href="contributors/">Contributors</a>
+        </div>
       </div>
       <details class="project-resources">
         <summary>Project resources</summary>
@@ -1113,12 +1465,6 @@ def render_site_html(
         <a class="btn" href="https://github.com/beatarxiv/beatarxiv" target="_blank" rel="noopener">GitHub Repo</a>
         <a class="btn" href="https://github.com/beatarxiv/beatarxiv/pulls" target="_blank" rel="noopener">Open PRs</a>
         </div>
-      <div class="stats">
-        <div class="stat"><div class="stat-num">{total}</div><div class="stat-label">arXiv Benchmarks</div></div>
-        <div class="stat"><div class="stat-num">{beaten_count}</div><div class="stat-label">Papers Beaten</div></div>
-        <div class="stat"><div class="stat-num">{total_wins}</div><div class="stat-label">Verified Improvements</div></div>
-        <div class="stat"><div class="stat-num">{open_count}</div><div class="stat-label">Open for Next Beat</div></div>
-      </div>
       </details>
     </header>
 
@@ -1127,12 +1473,17 @@ def render_site_html(
       <summary>All benchmarks ({total})</summary>
       <div class="controls">
         <div class="controls-row">
-          <div class="filters">{"".join(cat_buttons)}</div>
-          <input id="search" type="search" placeholder="Filter arXiv IDs, authors, titles, tags..." aria-label="Filter benchmarks">
+          <div class="search-wrap">
+            <input id="search" type="search" placeholder="Search arXiv IDs, authors, titles, tags…" aria-label="Filter benchmarks">
+            <span class="catalog-count" id="catalog-count">Showing {total} of {total}</span>
+          </div>
         </div>
         <div class="controls-row">
-          <div class="filters">{"".join(status_buttons)}</div>
-          <div class="filters">{"".join(difficulty_buttons)}</div>
+          <div class="filters"><span class="filter-label">Status</span>{"".join(status_buttons)}</div>
+          <div class="filters"><span class="filter-label">Difficulty</span>{"".join(difficulty_buttons)}</div>
+        </div>
+        <div class="controls-row">
+          <div class="filters"><span class="filter-label">Category</span>{"".join(cat_buttons)}</div>
         </div>
       </div>
       <div class="grid">{"".join(cards)}</div>
@@ -1141,7 +1492,7 @@ def render_site_html(
       <section id="progression">
         <div class="prog-head">
           <h2 style="margin:0;">Bound Progression Over Time</h2>
-          <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap;">
+          <div class="prog-controls">
             <select id="progression-select" class="theme-select" aria-label="Select benchmark for bound progression">
               {prog_options}
             </select>
@@ -1181,7 +1532,7 @@ def render_site_html(
       <section id="witness-viz">
         <div class="prog-head">
           <h2 style="margin:0;">Witness Visualizer</h2>
-          <div style="display:flex;gap:0.5rem;align-items:center;flex-wrap:wrap;">
+          <div class="prog-controls">
             <select id="witness-select" class="theme-select" aria-label="Select witness to visualize">
               {witness_options}
             </select>
@@ -1206,7 +1557,7 @@ def render_site_html(
 
       <section id="leaderboards">
         <h2>Leaderboards</h2>
-        <div class="filters" style="margin-bottom:0.85rem;">
+        <div class="lb-tabs">
           <button class="tab-btn active" data-tab="breakers">Breakers</button>
           <button class="tab-btn" data-tab="recent">Recent Verified Beats</button>
           <button class="tab-btn" data-tab="scouts">Scouts &amp; Historians</button>
@@ -1305,19 +1656,21 @@ def render_site_html(
       function renderProgression(paperId) {{
         const item = PROG_DATA.find(x => x.id === paperId) || PROG_DATA[0];
         if (!item) return;
-        const W = 760, H = 240, padL = 74, padR = 40, padT = 26, padB = 40;
+        const W = 760, H = 240, padL = 78, padR = 40, padT = 28, padB = 42;
         const uw = W - padL - padR, uh = H - padT - padB;
+        const plotL = padL + 28, plotW = Math.max(120, uw - 44);
         const vals = item.points.map(pt => Number(pt.value)).concat([Number(item.next_target)]);
         if (item.opposite_bound !== null && item.opposite_bound !== undefined) {{
           vals.push(Number(item.opposite_bound));
         }}
         let vmin = Math.min(...vals), vmax = Math.max(...vals);
         if (vmin === vmax) {{ vmin -= 1; vmax += 1; }}
-        const margin = (vmax - vmin) * 0.12;
+        const margin = (vmax - vmin) * 0.14;
         vmin -= margin; vmax += margin;
         const yOf = v => padT + uh * (1 - (v - vmin) / (vmax - vmin));
         const nSlots = Math.max(2, item.points.length + 1);
-        const xOf = idx => padL + uw * (idx / (nSlots - 1));
+        const xOf = idx => plotL + plotW * (idx / (nSlots - 1));
+        const fmtTick = v => Math.abs(vmax - vmin) >= 10 ? String(Math.round(v)) : String(Math.round(v * 100) / 100);
         const ns = 'http://www.w3.org/2000/svg';
         progSvg.innerHTML = '';
 
@@ -1335,10 +1688,10 @@ def render_site_html(
           const bestY = yOf(Number(item.best_verified));
           const topY = Math.min(oppY, bestY);
           const bandH = Math.abs(oppY - bestY);
-          progSvg.appendChild(el('rect', {{ x: padL, y: topY, width: uw, height: bandH, fill: 'var(--accent)', opacity: 0.10 }}));
-          progSvg.appendChild(el('line', {{ x1: padL, y1: oppY, x2: W - padR, y2: oppY, stroke: 'var(--accent)', 'stroke-width': 1.6, 'stroke-dasharray': '3 3', opacity: 0.9 }}));
+          progSvg.appendChild(el('rect', {{ x: padL, y: topY, width: uw, height: bandH, fill: 'var(--accent)', opacity: 0.08 }}));
+          progSvg.appendChild(el('line', {{ x1: padL, y1: oppY, x2: W - padR, y2: oppY, stroke: 'var(--accent)', 'stroke-width': 1.4, 'stroke-dasharray': '3 3', opacity: 0.85 }}));
           const oppTag = item.known_exact ? `Exact Target: ${{oppV}}` : (item.direction === 'maximize' ? `Known Upper: ${{oppV}}` : `Known Lower: ${{oppV}}`);
-          progSvg.appendChild(el('text', {{ x: W - padR, y: oppY - 6, 'text-anchor': 'end', fill: 'var(--accent)', 'font-size': 10, 'font-weight': 700, 'font-family': 'var(--mono)' }}, oppTag));
+          progSvg.appendChild(el('text', {{ x: W - padR - 4, y: oppY - 6, 'text-anchor': 'end', fill: 'var(--accent)', 'font-size': 10, 'font-weight': 700, 'font-family': 'var(--mono)' }}, oppTag));
         }}
 
         // Horizontal reference gridlines (3 ticks)
@@ -1346,7 +1699,7 @@ def render_site_html(
           const v = vmin + (vmax - vmin) * frac;
           const y = yOf(v);
           progSvg.appendChild(el('line', {{ x1: padL, y1: y, x2: W - padR, y2: y, stroke: 'var(--border)', 'stroke-dasharray': '2 4' }}));
-          progSvg.appendChild(el('text', {{ x: padL - 8, y: y + 4, 'text-anchor': 'end', fill: 'var(--muted)', 'font-size': 11, 'font-family': 'var(--mono)' }}, Math.round(v * 100) / 100));
+          progSvg.appendChild(el('text', {{ x: padL - 10, y: y + 4, 'text-anchor': 'end', fill: 'var(--muted)', 'font-size': 11, 'font-family': 'var(--mono)' }}, fmtTick(v)));
         }});
 
         // Baseline and Target dashed reference lines
@@ -1834,18 +2187,23 @@ def render_site_html(
 
       const buttons = document.querySelectorAll('.filter-btn[data-filter-group]');
       const search = document.getElementById('search');
+      const catalogCount = document.getElementById('catalog-count');
       const cards = document.querySelectorAll('.card');
       const state = {{ cat: 'all', status: 'all', difficulty: 'all' }};
 
       function apply() {{
         const q = (search.value || '').trim().toLowerCase();
+        let shown = 0;
         cards.forEach(c => {{
           const cOk = state.cat === 'all' || c.dataset.cat === state.cat;
           const sOk = state.status === 'all' || c.dataset.status === state.status;
           const dOk = state.difficulty === 'all' || c.dataset.difficulty === state.difficulty;
           const qOk = !q || c.dataset.search.includes(q);
-          c.classList.toggle('hidden', !(cOk && sOk && dOk && qOk));
+          const vis = cOk && sOk && dOk && qOk;
+          c.classList.toggle('hidden', !vis);
+          if (vis) shown++;
         }});
+        if (catalogCount) catalogCount.textContent = `Showing ${{shown}} of ${{cards.length}}`;
       }}
       buttons.forEach(b => b.addEventListener('click', () => {{
         const g = b.dataset.filterGroup;

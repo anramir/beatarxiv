@@ -48,8 +48,9 @@ def _history(paper: dict[str, Any]) -> str:
             date_text = escape(date)
             evidence = _links(result_links(paper["id"], record))
             value = escape(str(record["metric_value"]))
+            entry_cls = "entry-beat" if collection == "verified_improvements" else "entry-lit"
             entry = (
-                f'<li class="entry" id="{event_id}"><div class="entry-meta">'
+                f'<li class="entry {entry_cls}" id="{event_id}"><div class="entry-meta">'
                 f'<span>{label}</span><a href="#{event_id}" aria-label="Link to {label.lower()} on {date_text}">'
                 f'<time datetime="{date_text}">{date_text}</time></a></div>'
                 f'<h3>{value}</h3><p>{byline}</p><p>{escape(record["summary"])}</p>{evidence}</li>'
@@ -225,16 +226,47 @@ def render_problem_page(
 <meta property="og:description" content="{summary}">
 {THEME_HEAD}
 <style>{PAGE_CSS}
-.hero h1 {{ font-size:clamp(1.8rem, 5vw, 3rem); }}
+.hero h1 {{ font-size:clamp(1.85rem, 4.4vw, 2.75rem); margin-top:.45rem; }}
 .hero p, details {{ margin-top:.75rem; }}
-.hero .state {{ color:var(--accent); font-weight:650; }}
-.credits div {{ display:flex; flex-wrap:wrap; gap:.25rem 1rem; }}
+.hero .state {{
+  display:inline-block; margin-top:0; padding:.18rem .65rem; border-radius:999px;
+  font-family:var(--mono); font-size:.74rem; font-weight:650;
+  letter-spacing:.04em; text-transform:uppercase;
+  background:color-mix(in srgb, var(--accent) 12%, transparent);
+  border:1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  color:var(--accent);
+}}
+.hero .state-closed {{
+  background:color-mix(in srgb, var(--muted) 14%, transparent);
+  border-color:color-mix(in srgb, var(--muted) 32%, transparent);
+  color:var(--muted);
+}}
+.hero .stats div:nth-child(2) dd {{ color:var(--accent-2); }}
+.hero .stats div:nth-child(3) dd {{ color:var(--warn); }}
+.history > p {{ margin-top:.55rem; }}
+.entry h3 {{ font-family:var(--mono); font-size:1.35rem; font-weight:700; color:var(--text); }}
+.entry-beat h3 {{ color:var(--accent-2); }}
+.entry-meta a {{ text-decoration:none; }}
+.entry-meta a:hover time {{ color:var(--accent); text-decoration:underline; }}
+.credits {{ display:grid; gap:.45rem; margin:.75rem 0 0; padding:1rem 1.2rem; background:var(--panel); border:1px solid var(--border); border-radius:10px; }}
+.credits div {{ display:flex; flex-wrap:wrap; align-items:baseline; gap:.25rem 1rem; }}
 .credits dd {{ margin:0; }}
-.credits dt {{ min-width:6rem; color:var(--muted); }}
-.author-note p {{ margin-top:.5rem; }}
-.author-note-meta {{ color:var(--muted); font-size:.92rem; }}
-.author-note-cta {{ margin-top:1.5rem; color:var(--muted); font-size:.92rem; }}
-#watch-status {{ margin-top:1.25rem; color:var(--muted); }}
+.credits dt {{ min-width:6.5rem; color:var(--muted); font-size:.82rem; font-weight:600; text-transform:uppercase; letter-spacing:.04em; }}
+.author-note {{
+  background:var(--panel); border:1px solid var(--border); border-left:3px solid var(--accent);
+  border-radius:10px; padding:1.15rem 1.35rem;
+}}
+.author-note h2 {{ font-size:1.15rem; color:var(--accent); }}
+.author-note p {{ margin-top:.55rem; max-width:64ch; line-height:1.65; }}
+.author-note-meta {{ color:var(--muted); font-size:.86rem; font-family:var(--mono); font-variant-numeric:tabular-nums; }}
+.author-note-cta {{
+  margin-top:1.75rem; padding:.8rem 1.05rem; border-radius:8px;
+  background:var(--panel-alt); border:1px dashed var(--border);
+  color:var(--muted); font-size:.88rem;
+}}
+details summary {{ cursor:pointer; color:var(--muted); font-weight:600; font-size:.9rem; }}
+details ul {{ margin:.5rem 0 0; padding-left:1.25rem; color:var(--muted); font-size:.92rem; }}
+#watch-status {{ margin-top:1.1rem; color:var(--muted); font-size:.85rem; font-family:var(--mono); }}
 @media (prefers-reduced-motion:no-preference) {{
   .arrived {{ animation:record-arrived 3s ease-out; }}
   @keyframes record-arrived {{ from {{ background:var(--bg-grad); }} to {{ background:var(--panel); }} }}
@@ -242,7 +274,7 @@ def render_problem_page(
 </style></head>
 <body><main><a class="back" href="../../#paper-{pid}">← BeatArXiv scoreboard</a>
 <div id="published-problem">
-<header class="hero"><p class="state">{state}</p><h1>{metric}</h1><p>{summary}</p>
+<header class="hero"><p class="state{' state-closed' if paper['status'] == 'closed' else ''}">{state}</p><h1>{metric}</h1><p>{summary}</p>
 {_frontier(paper)}
 {_links(actions)}</header>
 {author_note_html}
