@@ -23,7 +23,8 @@ Python 3.10+ verifier (`papers/<id>/verify.py`).
    an existing `paper.json` are locked: `arxiv_id`, `arxiv_url`, `primary_doi`, `title`,
    `authors`, `published_date`, `verification`, `non_claims`, `bound.paper_baseline`,
    `bound.direction`, `bound.metric_name`, `problem`, `aliases`, `scouted_by`, `formalized_by`,
-   `audited_by`, `bound.opposite_bound`, `bound.opposite_bound_label`, and `bound.known_exact`.
+   `audited_by`, `bound.opposite_bound`, `bound.opposite_bound_label`, `bound.known_exact`, and
+   `author_note`.
    `verified_improvements` and `literature_records` are append-only on existing papers (existing
    entries must remain verbatim as an unmodified prefix). `status` may move between `open` and
    `beaten` with the records, but only a maintainer may set or clear `closed`.
