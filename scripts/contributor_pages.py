@@ -40,6 +40,63 @@ class Contribution:
     relation: tuple[str, str] | None = None
 
 
+@dataclass(frozen=True)
+class BreakerStats:
+    records_held: int = 0
+    benchmarks_beaten: int = 0
+    first_bloods: int = 0
+    beats: int = 0
+
+
+def _is_better_bound(direction: str, candidate: float, current: float) -> bool:
+    return candidate > current if direction == "maximize" else candidate < current
+
+
+def first_blood_index(improvements: list[dict[str, Any]]) -> int | None:
+    """Return index of the earliest verified improvement by (date, index)."""
+    if not improvements:
+        return None
+    return min(range(len(improvements)), key=lambda i: (str(improvements[i].get("date") or "9999-99-99"), i))
+
+
+def active_record_index(paper: dict[str, Any]) -> int | None:
+    """Return index of the verified improvement holding bound.best_verified, or None.
+
+    Returns None when a literature record holds or beats best_verified, or when no
+    verified improvement strictly improves on paper_baseline and equals best_verified.
+    """
+    imps = paper.get("verified_improvements") or []
+    if not imps:
+        return None
+    bound = paper.get("bound") or {}
+    direction = bound.get("direction", "maximize")
+    base = bound.get("paper_baseline")
+    lits = paper.get("literature_records") or []
+
+    best = bound.get("best_verified")
+    if best is None:
+        if base is None:
+            return None
+        best = base
+        for rec in (*lits, *imps):
+            val = rec.get("metric_value")
+            if val is not None and _is_better_bound(direction, val, best):
+                best = val
+
+    if base is not None and not _is_better_bound(direction, best, base):
+        return None
+
+    for rec in lits:
+        val = rec.get("metric_value")
+        if val is not None and (val == best or _is_better_bound(direction, val, best)):
+            return None
+
+    matching = [i for i, imp in enumerate(imps) if imp.get("metric_value") == best]
+    if not matching:
+        return None
+    return min(matching, key=lambda i: (str(imps[i].get("date") or "9999-99-99"), i))
+
+
 @dataclass
 class Contributor:
     slug: str
@@ -47,11 +104,15 @@ class Contributor:
     name: str
     profile: dict[str, Any]
     history: list[Contribution]
+    breaker: BreakerStats = BreakerStats()
 
     @property
     def counts(self) -> list[tuple[str, int]]:
         benchmarks = {credit.target for credit in self.history if credit.kind != Kind.FAMILY_SOURCE}
-        return [("Contributions", len(self.history)), ("Benchmarks", len(benchmarks))]
+        base = [("Contributions", len(self.history)), ("Benchmarks", len(benchmarks))]
+        if self.breaker.records_held:
+            base.append(("Records Held", self.breaker.records_held))
+        return base
 
 
 def contributor_handle(raw: Any) -> str | None:
@@ -291,7 +352,19 @@ def _render_page(
     )
     links_html = f'<div class="links">{identity}</div>' if identity else ""
     by_kind = Counter(credit.kind for credit in contributor.history)
-    stats = contributor.counts + [(kind.value[1], by_kind[kind]) for kind in Kind if by_kind[kind]]
+    benchmarks = {credit.target for credit in contributor.history if credit.kind != Kind.FAMILY_SOURCE}
+    stats: list[tuple[str, int]] = [
+        ("Contributions", len(contributor.history)),
+        ("Benchmarks", len(benchmarks)),
+    ]
+    if by_kind[Kind.BEAT]:
+        stats.extend([
+            ("Records Held", contributor.breaker.records_held),
+            ("Benchmarks Beaten", contributor.breaker.benchmarks_beaten),
+            ("First Bloods", contributor.breaker.first_bloods),
+            ("Total Beats", by_kind[Kind.BEAT]),
+        ])
+    stats.extend((kind.value[1], by_kind[kind]) for kind in Kind if kind != Kind.BEAT and by_kind[kind])
     records = "".join(
         _render_contribution(credit, titles, aliases, family_titles) for credit in contributor.history
     )
@@ -377,6 +450,24 @@ def render_contributor_site(
             if slug := contributor_handle(raw):
                 histories[slug].setdefault(event, (raw.casefold(), credit["contributor"]))
 
+    records_held: Counter[str] = Counter()
+    first_bloods: Counter[str] = Counter()
+    beaten_papers: dict[str, set[str]] = defaultdict(set)
+    beat_counts: Counter[str] = Counter()
+    for paper in papers:
+        pid = paper["id"]
+        imps = paper.get("verified_improvements") or []
+        fb_idx = first_blood_index(imps)
+        rec_idx = active_record_index(paper)
+        for idx, imp in enumerate(imps):
+            if slug := contributor_handle(imp.get("handle")):
+                beat_counts[slug] += 1
+                beaten_papers[slug].add(pid)
+                if idx == fb_idx:
+                    first_bloods[slug] += 1
+                if idx == rec_idx:
+                    records_held[slug] += 1
+
     contributors = []
     for slug in sorted(identities.keys() | histories.keys()):
         entries = histories.get(slug, {})
@@ -384,7 +475,15 @@ def render_contributor_site(
         history.sort(key=lambda credit: credit.date, reverse=True)
         handle, fallback = entries[history[0]] if history else (slug, slug)
         handle, profile = identities.get(slug, (handle, {}))
-        contributors.append(Contributor(slug, handle, profile.get("display_name") or fallback, profile, history))
+        breaker = BreakerStats(
+            records_held=records_held[slug],
+            benchmarks_beaten=len(beaten_papers.get(slug, set())),
+            first_bloods=first_bloods[slug],
+            beats=beat_counts[slug],
+        )
+        contributors.append(
+            Contributor(slug, handle, profile.get("display_name") or fallback, profile, history, breaker)
+        )
     contributors.sort(key=lambda contributor: (contributor.name.casefold(), contributor.handle))
 
     pages = {"index.html": _render_directory(contributors)}

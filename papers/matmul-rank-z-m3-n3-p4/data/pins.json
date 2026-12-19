@@ -1,0 +1,6 @@
+{
+  "description": "SHA-256 pinned exact integer rank-29 bilinear decomposition of <3,3,4> matrix multiplication over Z (from Perminov's FastMatrixMultiplication MIT catalogue, schemes/known/alpha_tensor/3x3x4_m29_Z.json, matching Smirnov 2013).",
+  "files": {
+    "data/baseline_rank29.json": "e3aea542a9231f49dc49efafb45f1d3e01e1dd688a33a90c188be026bb6274ba"
+  }
+}

@@ -22,8 +22,8 @@
     "metric_name": "W(17, 3) lower bound",
     "direction": "maximize",
     "paper_baseline": 3621,
-    "best_verified": 3732,
-    "next_target": 3733,
+    "best_verified": 3920,
+    "next_target": 3921,
     "baseline_label": "arXiv:2611.22205 Table 2: W(17, 3) > 3620 (coloring of length 3620)",
     "target_description": "Exhibit an explicit 17-coloring of {1, ..., n} with n >= 3621 containing no monochromatic 3-term arithmetic progression, certifying W(17, 3) >= n + 1 >= 3622."
   },
@@ -71,6 +71,28 @@
       "kind": "other",
       "label": "Author's certificate repository (MIT), certificates/vdw",
       "url": "https://github.com/ysmouhib/hj-vdw-reproducibility"
+    },
+    {
+      "kind": "zenodo",
+      "label": "Scott Schubr, Luminary Oddities ed. 8 (DOI 10.5281/zenodo.24897969)",
+      "url": "https://doi.org/10.5281/zenodo.24897969",
+      "doi": "10.5281/zenodo.24897969"
+    }
+  ],
+  "literature_records": [
+    {
+      "author": "Scott Schubr",
+      "date": "2026-12-05",
+      "metric_value": 3920,
+      "summary": "Explicit 3-AP-free 17-coloring of {1, ..., 3919} (W_17_3_3919.txt in Luminary Oddities ed. 8, Theorem 8.1, CC BY 4.0; first appeared ed. 7, 2026-12-05), proving W(17, 3) >= 3920.",
+      "source_url": "https://research.luminaryoddities.org/van-der-waerden-w14-w15-lower-bounds/v/8",
+      "doi": "10.5281/zenodo.24897969",
+      "artifact": "submissions/schubr_3920.json",
+      "reported_by": {
+        "contributor": "Alexander Richard Towell",
+        "handle": "queelius",
+        "date": "2026-12-19"
+      }
     }
   ],
   "verified_improvements": [

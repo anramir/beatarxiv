@@ -218,3 +218,58 @@ def test_legacy_handles_keep_credits_without_creating_unsafe_paths():
     assert f'href="{slug}/"' in pages["index.html"]
     assert "@../../legacy" in pages[path]
     assert "<dt>Contributions</dt><dd>2</dd>" in pages[path]
+
+
+def test_contributor_profile_displays_record_first_breaker_stats():
+    papers = [
+        {
+            "id": "bench-won",
+            "title": "Won benchmark",
+            "bound": {"metric_name": "Size", "direction": "maximize", "paper_baseline": 10, "best_verified": 20},
+            "verified_improvements": [
+                {
+                    "handle": "Alice",
+                    "contributor": "Alice",
+                    "date": "2026-12-01",
+                    "metric_value": 15,
+                    "summary": "First beat",
+                },
+                {
+                    "handle": "Alice",
+                    "contributor": "Alice",
+                    "date": "2026-12-02",
+                    "metric_value": 20,
+                    "summary": "Active record",
+                },
+            ],
+        },
+        {
+            "id": "bench-lit-held",
+            "title": "Literature-held benchmark",
+            "bound": {"metric_name": "Length", "direction": "minimize", "paper_baseline": 93, "best_verified": 71},
+            "literature_records": [
+                {
+                    "author": "Earlier Author",
+                    "date": "2020-01-01",
+                    "metric_value": 71,
+                    "summary": "Published optimal",
+                },
+            ],
+            "verified_improvements": [
+                {
+                    "handle": "alice",
+                    "contributor": "Alice",
+                    "date": "2026-12-03",
+                    "metric_value": 77,
+                    "summary": "Beats baseline but not literature",
+                },
+            ],
+        },
+    ]
+    pages = render(papers)
+    profile = pages["alice/index.html"]
+    assert "<dt>Records Held</dt><dd>1</dd>" in profile
+    assert "<dt>Benchmarks Beaten</dt><dd>2</dd>" in profile
+    assert "<dt>First Bloods</dt><dd>2</dd>" in profile
+    assert "<dt>Total Beats</dt><dd>3</dd>" in profile
+    assert "<dt>Records Held</dt><dd>1</dd>" in pages["index.html"]

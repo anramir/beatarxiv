@@ -149,6 +149,31 @@ WATCH_SCRIPT = """
 """
 
 
+def _author_note(paper: dict[str, Any]) -> str:
+    note = paper.get("author_note")
+    if not isinstance(note, dict):
+        return ""
+    author = escape(note["author"])
+    handle = note.get("handle")
+    if isinstance(handle, str) and handle:
+        byline = f'{author} (<a href="https://github.com/{quote(handle, safe="")}" rel="noopener noreferrer">@{escape(handle)}</a>)'
+    else:
+        byline = author
+    date = escape(note["date"])
+    link_html = ""
+    raw_url = note.get("url")
+    if isinstance(raw_url, str) and raw_url.startswith("https://"):
+        safe_url = http_url(raw_url)
+        if safe_url:
+            link_html = f' · <a href="{escape(safe_url)}" rel="noopener noreferrer">Reference link</a>'
+    return (
+        f'<section class="history author-note" id="author-note"><h2>Author&#x27;s Note</h2>'
+        f'<p>{escape(note["text"])}</p>'
+        f'<p class="author-note-meta">&mdash; {byline} &middot; <time datetime="{date}">{date}</time>{link_html}</p>'
+        f"</section>"
+    )
+
+
 def render_problem_page(
     paper: dict[str, Any], *, has_exhibit: bool = False, discussion_number: int | None = None,
 ) -> str:
@@ -181,6 +206,13 @@ def render_problem_page(
         if paper.get(field)
     )
     credits = f'<section class="history"><h2>Benchmark credits</h2><dl class="credits">{roles}</dl></section>' if roles else ""
+    author_note_html = _author_note(paper)
+    author_note_issue_url = f"https://github.com/beatarxiv/beatarxiv/issues/new?title=Author%27s+Note+for+{pid}"
+    author_cta = (
+        f'<p class="author-note-cta">Author of this paper? '
+        f'<a href="{author_note_issue_url}" rel="noopener noreferrer">Open an issue</a> '
+        f"to add an Author&#x27;s Note (up to 500 characters + optional link).</p>"
+    )
     notes = "".join(f"<li>{escape(note)}</li>" for note in paper.get("non_claims", []))
     scope = f"<details><summary>Scope of verification</summary><ul>{notes}</ul></details>" if notes else ""
     snapshot = json.dumps(paper, ensure_ascii=True, allow_nan=False, separators=(",", ":")).replace("<", r"\u003c")
@@ -199,6 +231,9 @@ def render_problem_page(
 .credits div {{ display:flex; flex-wrap:wrap; gap:.25rem 1rem; }}
 .credits dd {{ margin:0; }}
 .credits dt {{ min-width:6rem; color:var(--muted); }}
+.author-note p {{ margin-top:.5rem; }}
+.author-note-meta {{ color:var(--muted); font-size:.92rem; }}
+.author-note-cta {{ margin-top:1.5rem; color:var(--muted); font-size:.92rem; }}
 #watch-status {{ margin-top:1.25rem; color:var(--muted); }}
 @media (prefers-reduced-motion:no-preference) {{
   .arrived {{ animation:record-arrived 3s ease-out; }}
@@ -210,10 +245,12 @@ def render_problem_page(
 <header class="hero"><p class="state">{state}</p><h1>{metric}</h1><p>{summary}</p>
 {_frontier(paper)}
 {_links(actions)}</header>
+{author_note_html}
 <section class="history"><h2>Published results</h2>{_history(paper)}</section>
 <section class="history"><h2>Paper baseline</h2><p>{escape(paper["bound"]["baseline_label"])}</p>
 <p>{title}</p>{_links(source_links)}{scope}</section>
 {credits}</div>
+{author_cta}
 <p id="watch-status" role="status" hidden></p>
 {notes_panel}</main>
 <script id="paper-snapshot" type="application/json">{snapshot}</script>

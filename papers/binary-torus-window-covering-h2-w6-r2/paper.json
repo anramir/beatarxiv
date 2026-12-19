@@ -19,15 +19,15 @@
   ],
   "published_date": "2025-02-12",
   "category": "math.CO",
-  "status": "open",
+  "status": "beaten",
   "difficulty": "stretch",
   "summary": "Cover all 4096 oriented binary 2 × 6 windows within two mismatches with area at most 155.",
   "bound": {
     "metric_name": "Torus area",
     "direction": "minimize",
     "paper_baseline": 156,
-    "best_verified": 156,
-    "next_target": 155,
+    "best_verified": 96,
+    "next_target": 95,
     "baseline_label": "156 cells (13 × 12) in Construction 5, Example 25",
     "target_description": "Cover all 4096 oriented binary 2 × 6 windows within two mismatches with area at most 155.",
     "opposite_bound": 52,
@@ -78,5 +78,17 @@
   "non_claims": [
     "The pinned fixture verifies a published baseline, not a new bound or optimality proof."
   ],
-  "verified_improvements": []
+  "verified_improvements": [
+    {
+      "contributor": "Scott Brown",
+      "handle": "sc0ttbr0wn",
+      "model": "Antigravity + OpenMP C Breakout-Weighted Tabu Search",
+      "date": "2026-12-18",
+      "metric_value": 96,
+      "summary": "Explicit 8 x 12 horizontally antipodal (col[c+6] = ~col[c]) binary torus covering all 4,096 oriented 2 x 6 windows within Hamming radius 2 (area 96, -60 cells / -38.5% below the arXiv:2502.08424v2 baseline of 156; max depth 4).",
+      "artifact": "submissions/sc0ttbr0wn_2026_torus_8x12_96.json",
+      "doi": null,
+      "pr_url": null
+    }
+  ]
 }

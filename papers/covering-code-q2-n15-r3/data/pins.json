@@ -1,0 +1,6 @@
+{
+  "description": "SHA-256 pinned 104-word binary covering code for K_2(15, 3) (Quantavane / Arhan Canli, 2026-12-12, arhancanli/quantavane-lean-records, K15_3_9414860_M104.txt, CC BY 4.0).",
+  "files": {
+    "data/baseline_m104.json": "d057586cd44d9437b2288846115426df7ed3b15a10c763b416b0af9ba1fe361a"
+  }
+}
