@@ -24,15 +24,15 @@
   "category": "math.CO",
   "status": "beaten",
   "difficulty": "stretch",
-  "summary": "Beat the current verified 6-color sum-free partition of {1, ..., 538} (McKenna, Nov 2026; paper baseline 537 in arXiv:2610.31362) by constructing a verified sum-free 6-coloring of {1, ..., n} for n >= 539.",
+  "summary": "Beat the current verified 6-color sum-free partition of {1, ..., 545} (Onur Eşer, Dec 2026; McKenna 538; paper baseline 537 in arXiv:2610.31362) by constructing a verified sum-free 6-coloring of {1, ..., n} for n >= 546.",
   "bound": {
     "metric_name": "S(6) lower bound",
     "direction": "maximize",
     "paper_baseline": 537,
-    "best_verified": 538,
-    "next_target": 539,
+    "best_verified": 545,
+    "next_target": 546,
     "baseline_label": "arXiv:2610.31362: S(6) >= 537",
-    "target_description": "Exhibit an explicit 6-color sum-free partition of {1, ..., n} with n >= 539 accepted by verify.py."
+    "target_description": "Exhibit an explicit 6-color sum-free partition of {1, ..., n} with n >= 546 accepted by verify.py."
   },
   "verification": {
     "kind": "executable-verifier",
@@ -65,6 +65,19 @@
         "contributor": "Alexander Richard Towell",
         "handle": "queelius",
         "date": "2026-12-10"
+      }
+    },
+    {
+      "author": "Onur Eşer",
+      "date": "2026-12-12",
+      "metric_value": 545,
+      "summary": "Explicit 6-color sum-free partition of {1, ..., 545} (schur-6-lower-545 on Leaps in Bounds, MIT license), constructed via reflected partial coloring mod 546 and repair, proving S(6) >= 545.",
+      "source_url": "https://github.com/daniel-munro/leaps-in-bounds/blob/2c31a220eb37ba71a8dc1e6a85135c487e6c778a/certificates/schur/schur-6-lower-545.yml",
+      "artifact": "submissions/eser_545.json",
+      "reported_by": {
+        "contributor": "Alexander Richard Towell",
+        "handle": "queelius",
+        "date": "2026-12-19"
       }
     }
   ],
