@@ -1,0 +1,16 @@
+{
+  "family": "monochromatic-no-three-in-line",
+  "title": "Monochromatic no-three-in-line",
+  "definition": "Maximize the number of chosen cells of one checkerboard color on the n × n integer grid with no three chosen points collinear. All Euclidean slopes count.",
+  "params": [
+    {
+      "name": "n",
+      "description": "grid side length",
+      "minimum": 1
+    }
+  ],
+  "msc": [
+    "05B30",
+    "52C10"
+  ]
+}

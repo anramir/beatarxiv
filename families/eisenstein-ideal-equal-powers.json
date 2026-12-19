@@ -1,0 +1,16 @@
+{
+  "family": "eisenstein-ideal-equal-powers",
+  "title": "Ideal equal-power sets over Eisenstein integers",
+  "definition": "Find disjoint sets each of n Eisenstein integers whose sums of kth powers agree for 1≤k<n. Minimize the maximum squared norm a²−ab+b² among the 2n coordinates a+bω with ω²+ω+1=0. No symmetry is imposed.",
+  "params": [
+    {
+      "name": "n",
+      "description": "size of each equal-power set",
+      "minimum": 2
+    }
+  ],
+  "msc": [
+    "11D72",
+    "11R04"
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "id": "eisenstein-ideal-equal-powers-n9",
+  "problem": {
+    "family": "eisenstein-ideal-equal-powers",
+    "params": {
+      "n": 9
+    }
+  },
+  "arxiv_id": "2612.08505v1",
+  "arxiv_url": "https://arxiv.org/abs/2612.08505v1",
+  "title": "Equal powers for two nine-element Eisenstein sets",
+  "authors": [
+    "Michael J. Mossinghoff"
+  ],
+  "published_date": "2026-12-05",
+  "category": "math.NT",
+  "status": "open",
+  "difficulty": "stretch",
+  "summary": "Find two disjoint nine-element sets with matching powers 1 through 8 and maximum squared norm at most 36.",
+  "bound": {
+    "metric_name": "Maximum squared Eisenstein norm",
+    "direction": "minimize",
+    "paper_baseline": 37,
+    "best_verified": 37,
+    "next_target": 36,
+    "baseline_label": "37 for the construction from Appendix A, Table 1, row 1",
+    "target_description": "Find two disjoint nine-element sets with matching powers 1 through 8 and maximum squared norm at most 36.",
+    "opposite_bound": 4,
+    "opposite_bound_label": "4, since only 13 lattice points have squared norm strictly below 4",
+    "known_exact": false
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "witness_format": "JSON with A and B, each an array of nine distinct integer pairs [a,b] for a+bω; all eighteen distinct.",
+    "witness_example": "data/baseline.json"
+  },
+  "tags": [
+    "number-theory",
+    "equal-powers",
+    "lattice"
+  ],
+  "source_attribution": {
+    "origin": "Mossinghoff, §4.1 and Appendix A Table 1, first row; independent reconstruction by multiplying orbit representatives by 1, ω and ω².",
+    "license": "Independently regenerated numeric construction",
+    "url": "https://arxiv.org/html/2612.08505v1"
+  },
+  "sources": [
+    {
+      "kind": "arxiv",
+      "arxiv_id": "2612.08505v1",
+      "label": "Mossinghoff, §4.1 and Appendix A, Table 1",
+      "url": "https://arxiv.org/abs/2612.08505v1"
+    }
+  ],
+  "scouted_by": {
+    "contributor": "Turing (ChatGPT)",
+    "handle": "queelius",
+    "date": "2026-12-10"
+  },
+  "formalized_by": {
+    "contributor": "Turing (ChatGPT)",
+    "handle": "queelius",
+    "date": "2026-12-10"
+  },
+  "non_claims": [
+    "The pinned fixture verifies a published baseline, not a new bound or optimality proof."
+  ],
+  "verified_improvements": []
+}

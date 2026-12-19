@@ -1,0 +1,89 @@
+{
+  "id": "genuinely-unextendible-product-basis-a3-b3-c4",
+  "problem": {
+    "family": "genuinely-unextendible-product-basis",
+    "params": {
+      "a": 3,
+      "b": 3,
+      "c": 4
+    }
+  },
+  "arxiv_id": "2608.12785v1",
+  "arxiv_url": "https://arxiv.org/abs/2608.12785v1",
+  "title": "Genuinely unextendible product basis in 3 × 3 × 4",
+  "authors": [
+    "Fei Shi",
+    "Ge Bai",
+    "Xiande Zhang",
+    "Qi Zhao",
+    "Lvzhou Li"
+  ],
+  "published_date": "2026-08-13",
+  "category": "quant-ph",
+  "status": "open",
+  "difficulty": "stretch",
+  "summary": "Give at most 22 states with no product vector in the complement across any of the three cuts.",
+  "bound": {
+    "metric_name": "Number of product states",
+    "direction": "minimize",
+    "paper_baseline": 23,
+    "best_verified": 23,
+    "next_target": 22,
+    "baseline_label": "23 states by padding the published three-qutrit construction",
+    "target_description": "Give at most 22 states with no product vector in the complement across any of the three cuts.",
+    "opposite_bound": 16,
+    "opposite_bound_label": "16, Shi, Bai, Zhang, Zhao and Chiribella, Theorem 1 Eq. (10)",
+    "known_exact": false
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "witness_format": "JSON with states, an array of 16–23 rows of three local vectors of lengths 3,3,4. Entries are integers or Gaussian pairs [real,imag], bounded by 10^6 per component.",
+    "witness_example": "data/baseline.json"
+  },
+  "tags": [
+    "quantum-information",
+    "rank",
+    "tensor-products"
+  ],
+  "source_attribution": {
+    "origin": "Shi, Bai, Zhang, Zhao and Li; numerical factors adapted to JSON, floating point unused. The added nine product states are the published dimension padding.",
+    "license": "CC BY 4.0 (upstream construction data)",
+    "url": "https://arxiv.org/html/2608.12785v1"
+  },
+  "sources": [
+    {
+      "kind": "arxiv",
+      "arxiv_id": "2608.12785v1",
+      "label": "Shi et al., Table 1 and padding Eq. (4)",
+      "url": "https://arxiv.org/abs/2608.12785v1"
+    },
+    {
+      "kind": "arxiv",
+      "arxiv_id": "2303.02553v1",
+      "label": "Shi et al., Theorem 1 and Eq. (10)",
+      "url": "https://arxiv.org/abs/2303.02553v1"
+    },
+    {
+      "kind": "doi",
+      "doi": "10.1103/PhysRevResearch.5.033144",
+      "label": "Version of record for the lower bound",
+      "url": "https://doi.org/10.1103/PhysRevResearch.5.033144"
+    }
+  ],
+  "scouted_by": {
+    "contributor": "Turing (ChatGPT)",
+    "handle": "queelius",
+    "date": "2026-12-10"
+  },
+  "formalized_by": {
+    "contributor": "Turing (ChatGPT)",
+    "handle": "queelius",
+    "date": "2026-12-10"
+  },
+  "non_claims": [
+    "The pinned fixture verifies a published baseline, not a new bound or optimality proof."
+  ],
+  "verified_improvements": []
+}

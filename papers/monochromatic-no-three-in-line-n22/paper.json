@@ -1,0 +1,83 @@
+{
+  "id": "monochromatic-no-three-in-line-n22",
+  "problem": {
+    "family": "monochromatic-no-three-in-line",
+    "params": {
+      "n": 22
+    }
+  },
+  "arxiv_id": "2609.12340v2",
+  "arxiv_url": "https://arxiv.org/abs/2609.12340v2",
+  "title": "22 × 22 checkerboard no-three-in-line",
+  "authors": [
+    "Jujhar Aujla",
+    "Thomas Prellberg",
+    "Nirvair Sandhu"
+  ],
+  "published_date": "2026-09-11",
+  "category": "math.CO",
+  "status": "open",
+  "difficulty": "stretch",
+  "summary": "Place 34 points on one checkerboard color with no three collinear.",
+  "bound": {
+    "metric_name": "Number of points",
+    "direction": "maximize",
+    "paper_baseline": 33,
+    "best_verified": 33,
+    "next_target": 34,
+    "baseline_label": "33 checked points, Grisha Pochuev",
+    "target_description": "Place 34 points on one checkerboard color with no three collinear.",
+    "opposite_bound": 34,
+    "opposite_bound_label": "34, Pochuev’s exact four-direction fractional line cover",
+    "known_exact": false
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "witness_format": "JSON object with points, an array of distinct integer pairs (x,y), 0≤x,y≤21, all of one parity.",
+    "witness_example": "data/baseline.json"
+  },
+  "tags": [
+    "grids",
+    "geometry",
+    "no-three-in-line"
+  ],
+  "source_attribution": {
+    "origin": "Grisha Pochuev’s 33-point computational witness; Aujla, Prellberg and Sandhu give the arXiv problem definition.",
+    "license": "MIT (upstream witness)",
+    "url": "https://github.com/Grisha-Pochuev/monochromatic-no-three-in-line-solver/blob/c37a7242c150ab2e41da7b10c9a49370e7abe1af/22x22/config_33.json"
+  },
+  "sources": [
+    {
+      "kind": "arxiv",
+      "arxiv_id": "2609.12340v2",
+      "label": "Aujla, Prellberg and Sandhu, §1 and Definition 2.1",
+      "url": "https://arxiv.org/abs/2609.12340v2"
+    },
+    {
+      "kind": "other",
+      "label": "Pochuev’s pinned 33-point configuration",
+      "url": "https://github.com/Grisha-Pochuev/monochromatic-no-three-in-line-solver/blob/c37a7242c150ab2e41da7b10c9a49370e7abe1af/22x22/config_33.json"
+    },
+    {
+      "kind": "other",
+      "label": "Pochuev’s pinned upper certificate",
+      "url": "https://github.com/Grisha-Pochuev/monochromatic-no-three-in-line-solver/blob/c37a7242c150ab2e41da7b10c9a49370e7abe1af/22x22/upper_certificate_34_four_direction.json"
+    }
+  ],
+  "scouted_by": {
+    "contributor": "Turing (ChatGPT)",
+    "handle": "queelius",
+    "date": "2026-12-10"
+  },
+  "formalized_by": {
+    "contributor": "Turing (ChatGPT)",
+    "handle": "queelius",
+    "date": "2026-12-10"
+  },
+  "non_claims": [
+    "The pinned fixture verifies a published baseline, not a new bound or optimality proof."
+  ],
+  "verified_improvements": []
+}

@@ -1,0 +1,87 @@
+{
+  "id": "ternary-euclidean-lcd-distance-n24-k6",
+  "problem": {
+    "family": "ternary-euclidean-lcd-distance",
+    "params": {
+      "n": 24,
+      "k": 6
+    }
+  },
+  "arxiv_id": "2601.20600v2",
+  "arxiv_url": "https://arxiv.org/abs/2601.20600v2",
+  "title": "Shortest LCD embeddings of binary, ternary and quaternary linear codes",
+  "authors": [
+    "Junmin An",
+    "Ji-Hoon Hong",
+    "Jon-Lark Kim",
+    "Haeun Lim"
+  ],
+  "published_date": "2026-06-08",
+  "category": "cs.IT",
+  "status": "open",
+  "difficulty": "frontier",
+  "summary": "Find a ternary [24,6] Euclidean LCD code with minimum nonzero weight at least 13.",
+  "bound": {
+    "metric_name": "Minimum Hamming distance of a ternary [24,6] Euclidean LCD code",
+    "direction": "maximize",
+    "paper_baseline": 12,
+    "best_verified": 12,
+    "next_target": 13,
+    "baseline_label": "Junmin An et al., Proposition 4.1, C3,3, and Table 1",
+    "target_description": "Find a ternary [24,6] Euclidean LCD code with minimum nonzero weight at least 13.",
+    "opposite_bound": 13,
+    "opposite_bound_label": "Upper bound for all linear codes in the Grassl/Brouwer table for [24,6] over GF(3)"
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "witness_format": "Object with key generator: k rows of n integers from 0 to 2. Score is minimum nonzero Hamming weight of the generated code. The Gram matrix must be nonsingular over GF(3).",
+    "witness_example": "data/baseline.json"
+  },
+  "non_claims": [
+    "The known ordinary linear code of distance 13 is not an LCD witness: its independently replayed hull dimension is 4."
+  ],
+  "scouted_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-10"
+  },
+  "formalized_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-10"
+  },
+  "tags": [
+    "certificates"
+  ],
+  "source_attribution": {
+    "origin": "Junmin An et al., Proposition 4.1, C3,3, and Table 1",
+    "license": "CC BY 4.0",
+    "url": "https://arxiv.org/abs/2601.20600v2"
+  },
+  "sources": [
+    {
+      "kind": "arxiv",
+      "label": "Versioned primary paper: 2601.20600v2",
+      "url": "https://arxiv.org/abs/2601.20600v2",
+      "arxiv_id": "2601.20600v2"
+    },
+    {
+      "kind": "doi",
+      "label": "Journal version of the baseline",
+      "url": "https://doi.org/10.3934/amc.2026048"
+    },
+    {
+      "kind": "other",
+      "label": "Grassl/Brouwer ordinary-code bounds",
+      "url": "https://www.codetables.de/BKLC/BKLC.php?q=3&n=24&k=6"
+    },
+    {
+      "kind": "doi",
+      "label": "November 2026 hull comparison, Appendix B",
+      "url": "https://doi.org/10.3390/axioms15110848"
+    }
+  ],
+  "verified_improvements": []
+}

@@ -1,0 +1,86 @@
+{
+  "id": "binary-torus-window-covering-h2-w7-r2",
+  "problem": {
+    "family": "binary-torus-window-covering",
+    "params": {
+      "h": 2,
+      "w": 7,
+      "r": 2
+    }
+  },
+  "arxiv_id": "2502.08424v2",
+  "arxiv_url": "https://arxiv.org/abs/2502.08424v2",
+  "primary_doi": "10.1007/s10623-025-01726-5",
+  "title": "Radius-two covering of 2 x 7 binary torus windows",
+  "authors": [
+    "Yeow Meng Chee",
+    "Tuvi Etzion",
+    "Hoang Ta",
+    "Van Khu Vu"
+  ],
+  "published_date": "2025-02-12",
+  "category": "math.CO",
+  "status": "open",
+  "difficulty": "accessible",
+  "summary": "Cover all 16,384 oriented binary 2 x 7 windows within Hamming distance 2 using a doubly periodic binary torus of area at most 505. Example 26 (Construction 5) of Chee, Etzion, Ta and Vu (arXiv:2502.08424v2) constructs a 23 x 22 torus of area 506, leaving substantial room above the sphere-covering lower bound of 155.",
+  "bound": {
+    "metric_name": "Torus area",
+    "direction": "minimize",
+    "paper_baseline": 506,
+    "best_verified": 506,
+    "next_target": 505,
+    "baseline_label": "arXiv:2502.08424v2 Construction 5, Example 26: 23 x 22 torus (506 cells)",
+    "target_description": "Exhibit a binary rectangular torus (H >= 2, W >= 7) of area H * W <= 505 whose wrapped 2 x 7 windows cover all 16,384 binary 2 x 7 patterns within Hamming distance 2.",
+    "opposite_bound": 155,
+    "opposite_bound_label": "Sphere-covering bound: ceil(2^14 / (1 + 14 + C(14,2))) = ceil(16384 / 106) = 155"
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "witness_format": "JSON object {\"rows\": [\"<binary string>\", ...]} representing a rectangular binary torus with at least 2 rows and 7 columns (area <= 16384). Checker wraps cyclically in both dimensions; metric_value is H * W.",
+    "witness_example": "data/baseline.json"
+  },
+  "non_claims": [
+    "The 23 x 22 baseline tile was reconstructed directly via Construction 5 (cumulative cyclic shifts) from the length-22 (7, 1)-CS recorded in the arXiv:2502.08424v2 LaTeX source for Example 26.",
+    "Only the area H * W is scored; aspect ratio constraints are not enforced beyond H >= 2 and W >= 7.",
+    "A verified tile certifies an upper bound only and does not substitute for peer review."
+  ],
+  "scouted_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-19"
+  },
+  "formalized_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-19"
+  },
+  "tags": [
+    "covering",
+    "hamming-distance",
+    "torus",
+    "2d-sequences",
+    "accessible"
+  ],
+  "source_attribution": {
+    "origin": "Chee, Etzion, Ta & Vu, Constructions of Covering Sequences and 2D-sequences (arXiv:2502.08424v2, Example 26 / Designs, Codes and Cryptography 2025)",
+    "license": "arXiv perpetual non-exclusive license / Apache-2.0 verifier",
+    "url": "https://arxiv.org/abs/2502.08424v2"
+  },
+  "sources": [
+    {
+      "kind": "arxiv",
+      "label": "Y. M. Chee, T. Etzion, H. Ta & V. K. Vu (2025), Constructions of Covering Sequences and 2D-sequences (Example 26)",
+      "url": "https://arxiv.org/abs/2502.08424v2",
+      "arxiv_id": "2502.08424v2"
+    },
+    {
+      "kind": "doi",
+      "label": "Journal version: Designs, Codes and Cryptography (2025)",
+      "url": "https://doi.org/10.1007/s10623-025-01726-5",
+      "doi": "10.1007/s10623-025-01726-5"
+    }
+  ],
+  "verified_improvements": []
+}

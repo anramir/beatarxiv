@@ -1,0 +1,21 @@
+{
+  "family": "unit-distance-chromatic-girth-order",
+  "title": "Minimum order of an induced unit-distance graph with specified girth and chromatic number",
+  "definition": "Minimize the number of planar points whose full unit-distance graph has girth exactly g and chromatic number exactly k. All pairs at distance one are edges, and no other pairs are edges.",
+  "params": [
+    {
+      "name": "g",
+      "description": "girth",
+      "minimum": 1
+    },
+    {
+      "name": "k",
+      "description": "chromatic number",
+      "minimum": 1
+    }
+  ],
+  "msc": [
+    "05C15",
+    "52C10"
+  ]
+}

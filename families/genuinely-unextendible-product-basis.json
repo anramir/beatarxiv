@@ -1,0 +1,26 @@
+{
+  "family": "genuinely-unextendible-product-basis",
+  "title": "Minimum genuinely unextendible product bases",
+  "definition": "Minimize the number of nonzero, mutually orthogonal fully product vectors in complex local dimensions a × b × c, whose nonempty orthogonal complement contains no nonzero vector product across any bipartition.",
+  "params": [
+    {
+      "name": "a",
+      "description": "first local dimension",
+      "minimum": 2
+    },
+    {
+      "name": "b",
+      "description": "second local dimension",
+      "minimum": 2
+    },
+    {
+      "name": "c",
+      "description": "third local dimension",
+      "minimum": 2
+    }
+  ],
+  "msc": [
+    "81P40",
+    "15A69"
+  ]
+}

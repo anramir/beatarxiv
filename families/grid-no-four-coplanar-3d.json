@@ -1,0 +1,19 @@
+{
+  "family": "grid-no-four-coplanar-3d",
+  "title": "No four coplanar in an integer cube",
+  "definition": "Maximize the number of lattice points in the integer cube {0,...,n−1}³ under the condition that no four lie in one affine plane.",
+  "params": [
+    {
+      "name": "n",
+      "description": "number of grid levels per axis",
+      "minimum": 1
+    }
+  ],
+  "msc": [
+    "52C10",
+    "05D05"
+  ],
+  "xrefs": {
+    "oeis": "A280537"
+  }
+}

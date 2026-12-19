@@ -14,17 +14,17 @@
   ],
   "published_date": "2025-01-19",
   "category": "math.CO",
-  "status": "open",
+  "status": "beaten",
   "difficulty": "frontier",
-  "summary": "Find a Sidon set in F_2^17 with more than 279 elements: vectors whose pairwise sums are all different. Theorem 5.6 of arXiv:2501.11184 gives size 279 for dimension 17 (previous 278 in arXiv:2411.12911); the best upper bound listed there is 510.",
+  "summary": "Find a Sidon set in F_2^17 with more than 288 elements: vectors whose pairwise sums are all different. Yassir Essai (Dec 2026, PALOMAR-2026-12-07-000049-v1) verified size 288 (beating baseline 279 in arXiv:2501.11184); upper bound 510.",
   "bound": {
     "metric_name": "size of a Sidon set in F_2^17",
     "direction": "maximize",
     "paper_baseline": 279,
-    "best_verified": 279,
-    "next_target": 280,
+    "best_verified": 288,
+    "next_target": 289,
     "baseline_label": "arXiv:2501.11184 Theorem 5.6 with n = 9: a Sidon set of size 279 in F_2^17 (previous 278)",
-    "target_description": "Exhibit at least 280 distinct vectors of F_2^17 whose pairwise sums (XORs of two distinct vectors) are all different.",
+    "target_description": "Exhibit at least 289 distinct vectors of F_2^17 whose pairwise sums (XORs of two distinct vectors) are all different.",
     "opposite_bound": 510,
     "opposite_bound_label": "arXiv:2411.12911v3 (Czerwinski and Pott), Table 2: upper bound 510 for dimension 17"
   },
@@ -74,6 +74,26 @@
       "label": "Czerwinski and Pott, On large Sidon sets (arXiv:2411.12911v3), Table 2: dimension 17 has 278 and upper bound 510",
       "url": "https://arxiv.org/abs/2411.12911v3",
       "arxiv_id": "2411.12911v3"
+    },
+    {
+      "kind": "other",
+      "label": "Yassir Essai, PALOMAR-2026-12-07-000049-v1 (MIT): Lean-verified 288-point binary Sidon set in GF(2)^17",
+      "url": "https://data.palomar-registry.org/entries/PALOMAR-2026-12-07-000049-v1.json"
+    }
+  ],
+  "literature_records": [
+    {
+      "author": "Yassir Essai",
+      "date": "2026-12-07",
+      "metric_value": 288,
+      "summary": "Explicit 288-point Sidon set in F_2^17 (a394031_n17_m288_x3.txt, MIT license; Lean 4 verified in Palomar Registry PALOMAR-2026-12-07-000049-v1, commit 97a2ce34), improving 279 by +9.",
+      "source_url": "https://github.com/PalomarArchive/axiom-archivist--sidon-a394031--721c4db02dd1/tree/97a2ce34611f7177ca19861ee8d165759ea84054",
+      "artifact": "submissions/essai_288.json",
+      "reported_by": {
+        "contributor": "Alexander Richard Towell",
+        "handle": "queelius",
+        "date": "2026-12-19"
+      }
     }
   ],
   "verified_improvements": []

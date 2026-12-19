@@ -1,0 +1,88 @@
+{
+  "id": "burnt-pancake-negative-stack-n30",
+  "problem": {
+    "family": "burnt-pancake-negative-stack",
+    "params": {
+      "n": 30
+    }
+  },
+  "arxiv_id": "2601.09447v2",
+  "arxiv_url": "https://arxiv.org/abs/2601.09447v2",
+  "title": "Thirty burnt pancakes, all negative",
+  "authors": [
+    "Gerold Jäger",
+    "Nacim Oijid"
+  ],
+  "published_date": "2026-01-14",
+  "category": "math.CO",
+  "status": "open",
+  "difficulty": "stretch",
+  "summary": "Sort the all-negative ordered stack using 46 flips.",
+  "bound": {
+    "metric_name": "Prefix reversals",
+    "direction": "minimize",
+    "paper_baseline": 47,
+    "best_verified": 47,
+    "next_target": 46,
+    "baseline_label": "47 flips, independently reconstructed from published constructions",
+    "target_description": "Sort the all-negative ordered stack using 46 flips.",
+    "opposite_bound": 46,
+    "opposite_bound_label": "46, signed pancake lower bound in Jäger–Oijid Corollary 2",
+    "known_exact": false
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "witness_format": "JSON object with flips, an array of positive integer prefix lengths 1…30; each flip also negates the reversed prefix.",
+    "witness_example": "data/baseline.json"
+  },
+  "tags": [
+    "puzzles",
+    "permutations",
+    "prefix-reversals"
+  ],
+  "source_attribution": {
+    "origin": "Jäger–Oijid n=29 S5 with s=0, then Cohen–Blum Theorem 7 case (a); Bouzy independently tabulates the numeric upper bound.",
+    "license": "Independently regenerated numeric construction",
+    "url": "https://arxiv.org/html/2601.09447v1"
+  },
+  "sources": [
+    {
+      "kind": "arxiv",
+      "arxiv_id": "2601.09447v2",
+      "label": "Jäger and Oijid, Corollary 2",
+      "url": "https://arxiv.org/abs/2601.09447v2"
+    },
+    {
+      "kind": "preprint",
+      "label": "Jäger and Oijid v1, §3.2 Lemma 7 case S5",
+      "url": "https://arxiv.org/html/2601.09447v1"
+    },
+    {
+      "kind": "doi",
+      "doi": "10.1016/0166-218X(94)00009-3",
+      "label": "Cohen and Blum, Theorem 7 case (a)",
+      "url": "https://doi.org/10.1016/0166-218X(94)00009-3"
+    },
+    {
+      "kind": "other",
+      "label": "Bouzy 2016, Table 1",
+      "url": "https://helios2.mi.parisdescartes.fr/~bouzy/publications/bouzy-burntpancakes-socs2016-2pages.pdf#page=2"
+    }
+  ],
+  "scouted_by": {
+    "contributor": "Turing (ChatGPT)",
+    "handle": "queelius",
+    "date": "2026-12-10"
+  },
+  "formalized_by": {
+    "contributor": "Turing (ChatGPT)",
+    "handle": "queelius",
+    "date": "2026-12-10"
+  },
+  "non_claims": [
+    "The pinned fixture verifies a published baseline, not a new bound or optimality proof."
+  ],
+  "verified_improvements": []
+}

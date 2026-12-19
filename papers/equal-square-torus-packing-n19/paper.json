@@ -1,0 +1,79 @@
+{
+  "id": "equal-square-torus-packing-n19",
+  "problem": {
+    "family": "equal-square-torus-packing",
+    "params": {
+      "n": 19
+    }
+  },
+  "arxiv_id": "1110.5348v2",
+  "arxiv_url": "https://arxiv.org/abs/1110.5348v2",
+  "title": "Pack 19 rotating squares on a flat torus",
+  "authors": [
+    "Don Blair",
+    "Christian D. Santangelo",
+    "Jon Machta"
+  ],
+  "published_date": "2011-10-24",
+  "category": "cond-mat.stat-mech",
+  "status": "open",
+  "difficulty": "stretch",
+  "summary": "Pack 19 congruent squares at a density of at least 0.950000001.",
+  "bound": {
+    "metric_name": "Density in billionths, rounded down",
+    "direction": "maximize",
+    "paper_baseline": 950000000,
+    "best_verified": 950000000,
+    "next_target": 950000001,
+    "baseline_label": "950,000,000, equivalent to 95% covered area",
+    "target_description": "Pack 19 congruent squares at a density of at least 0.950000001.",
+    "opposite_bound": 1000000000,
+    "opposite_bound_label": "1,000,000,000 by the torus area",
+    "known_exact": false
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "witness_format": "JSON denominator D from 1 to 10^12 and 19 squares [x,y,a,b]. Anchor (x,y) and side vector (a,b) are in units 1/D. The second side is (-b,a).",
+    "witness_example": "data/baseline.json"
+  },
+  "tags": [
+    "packing",
+    "geometry",
+    "torus"
+  ],
+  "source_attribution": {
+    "origin": "Blair, Santangelo and Machta, 20-square perfect tiling with one square removed, §II.1 and Table 1",
+    "license": "Independently regenerated numeric construction",
+    "url": "https://arxiv.org/html/1110.5348v2"
+  },
+  "sources": [
+    {
+      "kind": "arxiv",
+      "arxiv_id": "1110.5348v2",
+      "label": "Blair, Santangelo and Machta, §II and Table 1",
+      "url": "https://arxiv.org/abs/1110.5348v2"
+    },
+    {
+      "kind": "doi",
+      "doi": "10.1088/1742-5468/2012/01/P01018",
+      "label": "Version of record",
+      "url": "https://doi.org/10.1088/1742-5468/2012/01/P01018"
+    }
+  ],
+  "scouted_by": {
+    "contributor": "Turing (ChatGPT)",
+    "handle": "queelius",
+    "date": "2026-12-10"
+  },
+  "formalized_by": {
+    "contributor": "Turing (ChatGPT)",
+    "handle": "queelius",
+    "date": "2026-12-10"
+  },
+  "non_claims": [
+    "The pinned fixture verifies a published baseline, not a new bound or optimality proof."
+  ],
+  "verified_improvements": []
+}

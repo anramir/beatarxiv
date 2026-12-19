@@ -1,0 +1,89 @@
+{
+  "id": "covering-code-q2-n15-r3",
+  "problem": {
+    "family": "covering-code",
+    "params": {
+      "q": 2,
+      "n": 15,
+      "r": 3
+    }
+  },
+  "title": "Binary covering code K_2(15, 3) of length 15 and covering radius 3",
+  "authors": [
+    "Arhan Canli"
+  ],
+  "published_date": "2026-12-12",
+  "category": "cs.IT",
+  "status": "open",
+  "difficulty": "accessible",
+  "summary": "Find a binary covering code of length 15 and covering radius 3 with at most 103 codewords. On 2026-12-12, Quantavane (Arhan Canli) lowered K_2(15, 3) from the 1988 Honkala-Hamalainen upper bound of 112 down to 104 with a Lean-4-verified CC-BY-4.0 code, leaving a wide open gap above Keri's lower bound of 70.",
+  "bound": {
+    "metric_name": "size of a binary covering code of length 15 and covering radius 3",
+    "direction": "minimize",
+    "paper_baseline": 104,
+    "best_verified": 104,
+    "next_target": 103,
+    "baseline_label": "Quantavane / Arhan Canli (2026-12-12, Lean 4 verified): K_2(15, 3) <= 104 (previous 112, Honkala & Hamalainen 1988)",
+    "target_description": "Exhibit at most 103 distinct words in {0, 1}^15 such that every word of {0, 1}^15 lies within Hamming distance 3 of at least one codeword.",
+    "opposite_bound": 70,
+    "opposite_bound_label": "Gerzson Keri, Tables for Bounds on Covering Codes: K_2(15, 3) >= 70"
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "witness_format": "JSON object {\"q\": 2, \"n\": 15, \"radius\": 3, \"codewords\": [[b0, ..., b14], ...]} with distinct binary codewords of length 15 (entries exact integers 0 or 1, at most 2048 codewords). Every word in {0, 1}^15 must be within Hamming distance 3 of some codeword; metric_value is len(codewords).",
+    "witness_example": "data/baseline_m104.json"
+  },
+  "non_claims": [
+    "The baseline 104-word code is from Quantavane's public CC-BY-4.0 repository (2026-12-12, Lean 4 verified, not yet peer-reviewed in a journal) and was independently re-verified across all 32,768 binary words here.",
+    "The lower bound 70 is quoted from Gerzson Keri's Tables for Bounds on Covering Codes (sphere-covering alone gives ceil(32768 / 576) = 57) and is not re-proved here.",
+    "A verified witness certifies an upper bound on K_2(15, 3) only and does not substitute for peer review."
+  ],
+  "scouted_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-19"
+  },
+  "formalized_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-19"
+  },
+  "tags": [
+    "covering-codes",
+    "coding-theory",
+    "hamming-distance",
+    "local-search",
+    "accessible"
+  ],
+  "source_attribution": {
+    "origin": "Arhan Canli / Quantavane (2026-12-12), arhancanli/quantavane-lean-records, covering-codes/codes/K2_15_3/K15_3_9414860_M104.txt",
+    "license": "CC-BY-4.0 (upstream code); Apache-2.0 verifier",
+    "url": "https://quantavane.com/results/binary-covering-codes/k-15-3/"
+  },
+  "sources": [
+    {
+      "kind": "other",
+      "label": "Arhan Canli / Quantavane (2026-12-12), K(15, 3) <= 104 record page (CC BY 4.0)",
+      "url": "https://quantavane.com/results/binary-covering-codes/k-15-3/"
+    },
+    {
+      "kind": "other",
+      "label": "arhancanli/quantavane-lean-records, covering-codes/codes/K2_15_3/K15_3_9414860_M104.txt (CC BY 4.0)",
+      "url": "https://github.com/arhancanli/quantavane-lean-records/tree/main/covering-codes"
+    },
+    {
+      "kind": "doi",
+      "label": "I. S. Honkala & H. O. Hamalainen (1988), Bounds for football pool systems, IEEE Trans. Inform. Theory 34(6):1343-1345 (previous bound 112)",
+      "url": "https://doi.org/10.1109/18.21265",
+      "doi": "10.1109/18.21265"
+    },
+    {
+      "kind": "other",
+      "label": "Gerzson Keri, Tables for Bounds on Covering Codes (lower bound 70)",
+      "url": "http://old.sztaki.hu/~keri/codes/"
+    }
+  ],
+  "verified_improvements": []
+}

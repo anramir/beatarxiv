@@ -17,19 +17,20 @@
   ],
   "published_date": "2026-08-27",
   "category": "math.CO",
-  "status": "beaten",
+  "status": "closed",
   "difficulty": "accessible",
-  "summary": "Beat the current verified 13-by-19 K_{3,3}-free binary matrix with 120 ones (Fedorenko, Oct 2026, DOI 10.5281/zenodo.23637633; paper baseline 118 in arXiv:2608.26603) by exhibiting a verified matrix with at least 121 ones.",
+  "summary": "Closed at exact z(13, 19; 3, 3) = 120: Fedorenko (Oct 2026, DOI 10.5281/zenodo.23637633) provides both the verified 13-by-19 K_{3,3}-free binary matrix with 120 ones (beating arXiv:2608.26603 baseline 118) and the matching Farkas/DRAT/LRAT upper-bound proof that 121 ones is impossible.",
   "bound": {
     "metric_name": "z(13, 19; 3, 3) lower bound",
     "direction": "maximize",
     "paper_baseline": 118,
     "best_verified": 120,
-    "next_target": 121,
+    "next_target": 120,
     "baseline_label": "arXiv:2608.26603: z(13, 19; 3, 3) >= 118",
-    "target_description": "Exhibit an explicit 13-by-19 binary matrix with no 3-by-3 all-ones submatrix and at least 121 ones accepted by verify.py.",
-    "opposite_bound": 125,
-    "opposite_bound_label": "arXiv:2605.01120 upper bound: z(13, 19; 3, 3) <= 125"
+    "target_description": "Closed at exact z(13, 19; 3, 3) = 120: BeatArXiv verifies Fedorenko's 120-ones lower-bound matrix locally, and Fedorenko (DOI 10.5281/zenodo.23637633) certifies the matching upper bound z(13, 19; 3, 3) <= 120.",
+    "opposite_bound": 120,
+    "opposite_bound_label": "Oleg Fedorenko (DOI 10.5281/zenodo.23637633): Farkas + DRAT/LRAT proof z(13,19;3,3) <= 120; partially audited by Alan Fuller in CakeML cake_lpr",
+    "known_exact": true
   },
   "verification": {
     "kind": "executable-verifier",
@@ -41,7 +42,8 @@
   "non_claims": [
     "Only the (13, 19; 3, 3) cell from arXiv:2608.26603 is tracked here; the other cells in that note are separate parameter instances.",
     "A verified K_{3,3}-free matrix proves a lower bound only and is not journal peer review.",
-    "Fedorenko (aiXiv:2610.02726, DOI 10.5281/zenodo.23637633) also claims z(13,19;3,3) = 120 via SAT/Farkas proofs (577 GB sub-cube proofs not replayed here); Afrasyab (arXiv:2608.08154) gives 119 by column deletion."
+    "Closed at 120: BeatArXiv's stdlib verifier replays the 120-ones lower-bound matrix locally; Fedorenko's 577 GB Farkas/DRAT/LRAT upper-bound certificate (DOI 10.5281/zenodo.23637633) is externally certified and not replayed by verify.py.",
+    "Alan Fuller independently verified the Collins et al. foundation bounds in CakeML (cake_lpr) and audited 2,000 Farkas certificates (Issue #121). Afrasyab (arXiv:2608.08154) earlier gave 119 by column deletion."
   ],
   "scouted_by": {
     "contributor": "Alexander Richard Towell",

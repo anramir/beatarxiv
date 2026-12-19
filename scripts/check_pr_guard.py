@@ -60,6 +60,8 @@ PROTECTED_PAPER_FIELDS = (
     "bound.opposite_bound",
     "bound.opposite_bound_label",
     "bound.known_exact",
+    # Maintainer-vetted author commentary.
+    "author_note",
 )
 # Record lists on an existing paper.json that outside PRs may only append to verbatim.
 APPEND_ONLY_RECORD_FIELDS = (

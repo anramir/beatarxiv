@@ -1,0 +1,74 @@
+{
+  "id": "binary-cyclic-covering-sequence-n11-r2",
+  "problem": {
+    "family": "binary-cyclic-covering-sequence",
+    "params": {
+      "n": 11,
+      "r": 2
+    }
+  },
+  "arxiv_id": "2505.23881v1",
+  "arxiv_url": "https://arxiv.org/abs/2505.23881v1",
+  "title": "Using Reasoning Models to Generate Search Heuristics that Solve Open Instances of Combinatorial Design Problems",
+  "authors": [
+    "Christopher D. Rosin"
+  ],
+  "published_date": "2025-05-29",
+  "category": "math.CO",
+  "status": "open",
+  "difficulty": "accessible",
+  "summary": "Find a cyclic word of at most 63 bits that comes within Hamming distance two of every 11-bit word.",
+  "bound": {
+    "metric_name": "Length of a binary cyclic (11,2) covering sequence",
+    "direction": "minimize",
+    "paper_baseline": 64,
+    "best_verified": 64,
+    "next_target": 63,
+    "baseline_label": "Christopher D. Rosin, Table 1 and the CPro1 author witness",
+    "target_description": "Find a cyclic word of at most 63 bits that comes within Hamming distance two of every 11-bit word.",
+    "opposite_bound": 31,
+    "opposite_bound_label": "Sphere counting: ceil(2^11/(1+11+binom(11,2))) = 31"
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "witness_format": "Object with one key word, holding a binary string. Read n-bit windows cyclically. Score is the number of bits in the string.",
+    "witness_example": "data/baseline.json"
+  },
+  "non_claims": [
+    "This is a cyclic word, not an unrestricted covering code or a two-dimensional covering array. The existence witness does not prove optimality."
+  ],
+  "scouted_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-10"
+  },
+  "formalized_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-10"
+  },
+  "tags": [
+    "certificates"
+  ],
+  "source_attribution": {
+    "origin": "Christopher D. Rosin, Table 1 and the CPro1 author witness",
+    "license": "Apache-2.0",
+    "url": "https://github.com/Constructive-Codes/CPro1/blob/827f02b4048fc96a6b79f0970c87ca5a54f31f40/designs/covering-sequence/result-11-2-64-seed1000.txt"
+  },
+  "sources": [
+    {
+      "kind": "arxiv",
+      "label": "Versioned primary paper: 2505.23881v1",
+      "url": "https://arxiv.org/abs/2505.23881v1",
+      "arxiv_id": "2505.23881v1"
+    },
+    {
+      "kind": "other",
+      "label": "CPro1 author witness, Git blob eeba52fb54dbc3a70ce101a5e5067ac893082c67",
+      "url": "https://github.com/Constructive-Codes/CPro1/blob/827f02b4048fc96a6b79f0970c87ca5a54f31f40/designs/covering-sequence/result-11-2-64-seed1000.txt"
+    }
+  ],
+  "verified_improvements": []
+}

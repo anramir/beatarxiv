@@ -1,0 +1,16 @@
+{
+  "family": "convex-equilateral-small-polygon",
+  "title": "Perimeter of convex equilateral small polygons",
+  "definition": "Maximize the perimeter of a strictly convex equilateral planar n-gon of Euclidean diameter at most one.",
+  "params": [
+    {
+      "name": "n",
+      "description": "number of vertices",
+      "minimum": 3
+    }
+  ],
+  "msc": [
+    "52B60",
+    "52A40"
+  ]
+}
