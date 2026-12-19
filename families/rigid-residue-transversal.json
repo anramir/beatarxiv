@@ -1,0 +1,7 @@
+{
+  "family": "rigid-residue-transversal",
+  "title": "Minimum modulus for a rigid residue transversal in three dimensions",
+  "definition": "Minimize the integer m >= 2 admitting a set T of integer triples with exactly one representative of each nonzero residue modulo m. For every integer triple d in [-m,m]^3 with at least one coordinate indivisible by m, require d in T - T.",
+  "params": [],
+  "msc": ["05B10", "52C22"]
+}

@@ -1,0 +1,6 @@
+{
+  "description": "Decoded integer lifts from the published Family 155 modulus-four witness.",
+  "files": {
+    "data/towell_m4.json": "14c31faafb66517e78f6b30cbba219d3bbf3debe317465c8808b71091005a3b9"
+  }
+}

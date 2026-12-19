@@ -1,0 +1,55 @@
+{
+  "id": "rigid-residue-transversal",
+  "problem": {"family": "rigid-residue-transversal", "params": {}},
+  "title": "Explicit rigid residue transversals for the dimension-three tiling construction",
+  "authors": ["Alexander Richard Towell"],
+  "published_date": "2026-11-29",
+  "category": "math.CO",
+  "status": "open",
+  "difficulty": "stretch",
+  "summary": "Find a modulus-three rigid residue transversal, improving the published explicit modulus-four witness for the finite gadget in OpenAI's dimension-three tiling construction.",
+  "bound": {
+    "metric_name": "Minimum modulus",
+    "direction": "minimize",
+    "paper_baseline": 4,
+    "best_verified": 4,
+    "next_target": 3,
+    "baseline_label": "Towell, Family 155 public supplement, PR #63, explicit modulus-four witness",
+    "target_description": "Supply 26 integer triples representing the nonzero residues modulo three whose differences contain all 316 required triples.",
+    "opposite_bound": 3,
+    "opposite_bound_label": "At modulus two there are at most 42 nonzero ordered differences and 98 required triples."
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "witness_format": "JSON object with integer modulus and a lifts list of integer triples. Each nonzero residue must occur once and all required integer differences must occur. See the README for the coordinate normalization bound.",
+    "witness_example": "data/towell_m4.json"
+  },
+  "non_claims": [
+    "This benchmark verifies only the finite residue gadget. Construction of the full tiling and exclusion of periodic tilings are outside its scope.",
+    "The baseline replays a published witness and carries its original attribution.",
+    "The verifier accepts constructive witnesses. Settling impossibility at modulus three would require a separate proof."
+  ],
+  "scouted_by": {"contributor": "Alexander Richard Towell", "handle": "queelius", "date": "2026-12-11"},
+  "formalized_by": {"contributor": "Alexander Richard Towell", "handle": "queelius", "date": "2026-12-11"},
+  "tags": ["tiling", "modular-arithmetic", "difference-sets", "finite-witness"],
+  "source_attribution": {
+    "origin": "Alexander Richard Towell with Anthropic Claude Code assistance, merged Family 155 supplement",
+    "license": "MIT",
+    "url": "https://github.com/piiiico/openai-math-counterexamples/pull/63"
+  },
+  "sources": [
+    {
+      "kind": "other",
+      "label": "Towell, explicit rigid residue transversals (published witness and checker)",
+      "url": "https://github.com/piiiico/openai-math-counterexamples/tree/9ed7824d15ab52ea4da17001130acd720861240e/rows/155/transversal"
+    },
+    {
+      "kind": "preprint",
+      "label": "OpenAI, A translational tile with no fully periodic tiling in dimension three, rigid representatives lemma",
+      "url": "https://github.com/openai/math/blob/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb/preprints/A-translational-tile-with-no-fully-periodic-tiling-in-dimension-three-September-23-2026/build/sections/07-three-dimensions.tex#L33-L47"
+    }
+  ],
+  "verified_improvements": []
+}
