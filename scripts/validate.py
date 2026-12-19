@@ -586,7 +586,11 @@ def check_frontier(data: dict[str, Any]) -> list[str]:
     """Check that the published frontier equals the one derived from the records.
 
     See derive_frontier. Also, each verified improvement must strictly beat every
-    result recorded on or before its date. `scripts/sync_frontier.py` fixes the
+    verified improvement recorded before it and every literature record already
+    known on the board on or before its date (using reported_by.date when present,
+    falling back to date). Backfilling an older published record raises
+    best_verified and next_target without retroactively invalidating historical
+    append-only verified improvements. `scripts/sync_frontier.py` fixes the
     derived fields in place.
     """
     b = data["bound"]
@@ -616,7 +620,8 @@ def check_frontier(data: dict[str, Any]) -> list[str]:
     for idx, imp in enumerate(imps):
         prior = base
         for rec in lit:
-            if rec["date"] <= imp["date"] and _better(direction, rec["metric_value"], prior):
+            intake_date = (rec.get("reported_by") or {}).get("date") or rec["date"]
+            if intake_date <= imp["date"] and _better(direction, rec["metric_value"], prior):
                 prior = rec["metric_value"]
         for j, other in enumerate(imps):
             if j == idx:
