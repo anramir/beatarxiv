@@ -14,7 +14,7 @@
   "category": "math.CO",
   "status": "closed",
   "difficulty": "frontier",
-  "summary": "Closed at exact L^2/d = 1 (465,064,427,520): exact rational Terwilliger-RLT dual certificates (Towell 2026, DOI 10.5281/zenodo.25431297) prove A(12, 5) <= 35/16 < sqrt(5), showing the dictator baseline is strictly optimal for all n <= 12.",
+  "summary": "Closed at L²/d = 1. Yonezu (October 2026) proved the inequality through twelve variables. Towell subsequently proved that only signed dictators attain equality and that the sharp degree-five cap is 17/8.",
   "bound": {
     "metric_name": "Scaled squared singleton Fourier sum / degree",
     "direction": "maximize",
@@ -24,7 +24,7 @@
     "target_step": 5813305344,
     "opposite_bound": 465064427520,
     "baseline_label": "Towell, Family 192 finite audit, dictator ratio 1",
-    "target_description": "Closed at exact L^2/d = 1 (465,064,427,520): Towell (DOI 10.5281/zenodo.25431297) certifies A(12, 5) <= 35/16 < sqrt(5) and strict dictator uniqueness for n <= 12 via exact Terwilliger-RLT duals.",
+    "target_description": "Closed at the dictator baseline of 465,064,427,520. Yonezu proved the upper bound L²/d ≤ 1. Towell established strictness for nondictators and the exact value A(12,5) = 17/8.",
     "opposite_bound_label": "Towell (2026, DOI 10.5281/zenodo.25431297): exact rational Terwilliger-RLT dual certificates prove A(12, 5) <= 35/16 < sqrt(5) and L^2/d <= 1 for all n <= 12",
     "known_exact": true
   },
@@ -82,6 +82,18 @@
       "label": "Towell (2026), Family 192 n <= 12 exact Terwilliger-RLT closure (Zenodo v1.1.0, concept 10.5281/zenodo.25093494)",
       "url": "https://doi.org/10.5281/zenodo.25431297",
       "doi": "10.5281/zenodo.25431297"
+    },
+    {
+      "kind": "doi",
+      "label": "Ryutaro Yonezu (31 October 2026), The Gopalan–Servedio Square-Root Bound Holds Through Twelve Boolean Variables",
+      "url": "https://doi.org/10.5281/zenodo.23825016",
+      "doi": "10.5281/zenodo.23825016"
+    },
+    {
+      "kind": "doi",
+      "label": "Alexander Richard Towell (2026), sharp bounds through degree five and the square-root inequality through fifteen variables (v1.2.0)",
+      "url": "https://doi.org/10.5281/zenodo.25433070",
+      "doi": "10.5281/zenodo.25433070"
     }
   ],
   "verified_improvements": []

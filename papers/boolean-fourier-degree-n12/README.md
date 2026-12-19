@@ -1,37 +1,40 @@
 # The twelve-variable square-root degree challenge
 
-Let f take values −1 and +1 on the twelve-dimensional sign cube. Write d
-for its real multilinear degree and L for the sum of the absolute values
-of its singleton Fourier coefficients. Find a nonconstant f with
-L²/d > 1. Flipping the signs of input coordinates can make each singleton
-coefficient nonnegative, so this is also a search for a signed violation.
+**Closed at $L^2/d=1$** with exact score `465064427520`.
+Here $f$ maps the twelve-dimensional sign cube to $\{-1,1\}$, $d$ is its
+positive real multilinear degree and $L$ is the sum of the absolute values
+of its singleton Fourier coefficients. Reflecting coordinates makes all
+singletons nonnegative without changing the degree. The dictator $x_1$
+has $L=d=1$.
 
-The baseline is the dictator x₁, with d = 1 and L = 1. It is the equality
-witness used by Towell's published finite audit. That audit proves there
-is no violation through eleven variables. In twelve variables its exact
-certificate, together with the written bounds on Boolean functions,
-leaves only d = 5 and L = 9/4. The Boolean granularity at degree five
-is 1/16, and the next lower value, 35/16, is below √5. A witness with
-L = 9/4 and d = 5 reaches squared ratio 81/80 and settles the maximum
-under that published upper bound. Absence of such a truth table would
-require a separate proof.
+## Evidence for the optimum
 
-## Closure (2026-12-19)
+[Ryutaro Yonezu (31 October 2026)](https://doi.org/10.5281/zenodo.23825016)
+proved the square-root inequality through twelve variables. His preprint
+predates the audit on which this benchmark was based. It rules out a strict
+improvement over the dictator.
 
-**Closed at exact `L²/d = 1` (`465,064,427,520`).** Exact rational
-$S_n$-isotypic Terwilliger sum-of-squares + pairwise Boolean RLT-cut dual
-certificates archived at [Zenodo v1.1.0 (`10.5281/zenodo.25431297`)](https://doi.org/10.5281/zenodo.25431297)
-(concept [`10.5281/zenodo.25093494`](https://doi.org/10.5281/zenodo.25093494))
-certify `A(12, 5) <= 1114193/500000 = 2.228386 < √5`, which floors by
-Boolean granularity (`1/16`) to `A(12, 5) <= 35/16 < √5`, ruling out
-`L = 9/4` at `n = 12, d = 5`. Together with `A(13, 4) <= 15/8 < 2` and
-`A(7, 3) = 3/2`, this establishes strict dictator optimality (`L²/d = 1`
-only for dictators) for all `1 <= n <= 12`, and reduces `n = 13` to the
-single remaining case `(d = 5, L = 9/4, L²/d = 81/80)`. The standalone
-zero-solver-trust stdlib verifier (`check.py`, exact `Fraction`/`int`
-$LDL^T$) and independent Schur-free full-cube check are archived in the
-Zenodo v1.1.0 deposit; BeatArXiv's `verify.py` verifies truth-table
-witnesses only.
+[Towell's original audit](https://doi.org/10.5281/zenodo.25093495) excluded
+a violation through eleven inputs. At twelve it left one candidate,
+$d=5$ and $L=9/4$. The [closure recorded on 19 December](https://github.com/beatarxiv/beatarxiv/pull/140)
+uses [Towell's version 1.1.0](https://doi.org/10.5281/zenodo.25431297),
+which gives $A(12,5)\le 35/16$ and proves that only signed dictators
+attain the maximum. Here $A(n,d)$ is the largest $L$ in dimension $n$
+at degree at most $d$.
+
+[Version 1.2.0](https://doi.org/10.5281/zenodo.25433070) gives the sharp
+value $A(12,5)=17/8$ and strictness for nondictators through fifteen
+variables. Its ten-input degree-five example extends to twelve by ignoring
+the last two inputs. The verifier scores this example `420011311104`,
+which is $289/320$ of the baseline. The degree-five result sharpens an
+upper bound without changing the board score.
+
+The upper bounds use written arguments and separate exact calculations.
+These preprints and deposits do not imply journal review. Towell used
+Antigravity (Shannon, Gemini 4 Neon) for version 1.1.0 and OpenAI Codex
+(Shannon) for version 1.2.0.
+
+## Checking a truth table
 
 The verifier checks only an explicit truth table. It computes the full
 unnormalized integer Walsh spectrum, takes d from the largest nonzero
