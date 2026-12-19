@@ -1,0 +1,6 @@
+{
+  "description": "SHA-256 pinned depth-12 sorting network on 21 channels (100 comparators, 12 parallel layers; Bert Dobbelaere's SorterHunter catalogue, MIT license).",
+  "files": {
+    "data/baseline_depth12.json": "405d1d90a9bb0dcd601449b1a0636a2721da9d959a03036af00d35a9fc791d5a"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "description": "Adapted exact state list from Shi et al. Table 1 and Eq. (4), CC BY 4.0.",
+  "files": {
+    "data/baseline.json": "6ad6411115afb99a9c4b75c3241c57c843d861b600d1fe6e03408182c9fe77be"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "family": "sidon-ramsey",
+  "title": "Sidon–Ramsey numbers",
+  "definition": "SR(k) is the least positive n such that [1,n] cannot be partitioned into at most k sets, each having distinct unordered pair sums including repeated summands. A partition of [1,N] certifies SR(k) ≥ N+1.",
+  "params": [
+    {
+      "name": "k",
+      "description": "maximum number of Sidon classes",
+      "minimum": 2
+    }
+  ],
+  "msc": [
+    "05D10",
+    "11B83"
+  ]
+}

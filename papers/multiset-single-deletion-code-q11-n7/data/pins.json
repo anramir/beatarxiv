@@ -1,0 +1,6 @@
+{
+  "description": "Deterministically regenerated the zero-checksum residue class of Proposition 2.3.",
+  "files": {
+    "data/baseline.json": "8182a7768ea4f904a82b30414213d30090652e770e15ec922e8ac3c2421b6d45"
+  }
+}

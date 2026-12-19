@@ -1,0 +1,16 @@
+{
+  "family": "burnt-pancake-negative-stack",
+  "title": "Burnt pancakes: the all-negative ordered stack",
+  "definition": "Minimize signed prefix reversals from (-1,-2,…,-n) to (1,2,…,n). A move reverses the first k positions and negates all signs in that prefix; this is not the diameter over all stacks.",
+  "params": [
+    {
+      "name": "n",
+      "description": "number of pancakes",
+      "minimum": 1
+    }
+  ],
+  "msc": [
+    "05C12",
+    "05A05"
+  ]
+}

@@ -25,8 +25,8 @@
     "metric_name": "HJ(8, 3) lower bound",
     "direction": "maximize",
     "paper_baseline": 62402,
-    "best_verified": 144074,
-    "next_target": 144080,
+    "best_verified": 146318,
+    "next_target": 146324,
     "target_step": 6,
     "baseline_label": "arXiv:2611.22205 Table 1: HJ(8,3) >= 62402 (p=62401)",
     "target_description": "Exhibit a valid generalized Rabung certificate (p, g, S) for row (8, 3) with prime p >= 118303 (p == 1 mod 6) pushing HJ(8, 3) >= p + 1 >= 118304."
@@ -95,6 +95,17 @@
       "metric_value": 144074,
       "summary": "Constructed symmetric 4-coset Rabung certificate (p=144073, g=5, S={+-1, +-8101, +-26153, +-68719}) verified across all 144,073 translates in F_p, raising HJ(8, 3) >= 144,074 (+5,580 over 138,494 and +81,672 over baseline 62,402).",
       "artifact": "submissions/queelius_2026_hj_8_3_144074.json",
+      "doi": null,
+      "pr_url": null
+    },
+    {
+      "contributor": "Alexander Richard Towell",
+      "handle": "queelius",
+      "model": "Antigravity + C++ sharded exhaustive 4-coset bitset sweep",
+      "date": "2026-12-11",
+      "metric_value": 146318,
+      "summary": "Constructed symmetric 4-coset Rabung certificate (p=146317, g=2, S={+-1, +-16713, +-43247, +-58829}) verified across all 146,317 translates in F_p, raising HJ(8, 3) >= 146,318 (+2,244 over 144,074 and +83,916 over baseline 62,402).",
+      "artifact": "submissions/queelius_2026_hj_8_3_146318.json",
       "doi": null,
       "pr_url": null
     }

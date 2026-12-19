@@ -1,0 +1,92 @@
+{
+  "id": "matmul-rank-z-m3-n3-p4",
+  "problem": {
+    "family": "matmul-rank-z",
+    "params": {
+      "m": 3,
+      "n": 3,
+      "p": 4
+    }
+  },
+  "title": "Noncommutative bilinear rank of 3x3 by 3x4 matrix multiplication over Z",
+  "authors": [
+    "A. V. Smirnov",
+    "Andrey Perminov"
+  ],
+  "published_date": "2013-07-01",
+  "category": "cs.SC",
+  "status": "open",
+  "difficulty": "frontier",
+  "summary": "Beat the rank-29 exact integer bilinear decomposition of <3, 3, 4> matrix multiplication (Smirnov 2013; confirmed still the best known over ZT, Z, and Q in Perminov's live 2026 FastMatrixMultiplication catalogue) against the sharp lower bound R_Z(<3, 3, 4>) >= R_{F_2}(<3, 3, 4>) >= 27 (Tomar, Nov 2026).",
+  "bound": {
+    "metric_name": "3x3 by 3x4 matrix multiplication bilinear rank over Z",
+    "direction": "minimize",
+    "paper_baseline": 29,
+    "best_verified": 29,
+    "next_target": 28,
+    "baseline_label": "Smirnov (2013) / Perminov FastMatrixMultiplication live catalogue (2026): R_Z(<3, 3, 4>) <= 29",
+    "target_description": "Exhibit an exact integer bilinear decomposition of the product of a 3x3 and a 3x4 matrix using at most 28 scalar multiplications.",
+    "opposite_bound": 27,
+    "opposite_bound_label": "T. S. Tomar (hexagon:2611.00372v2, Nov 2026, Lean 4): R_{F_2}(<3,3,4>) >= 27 (implies R_Z >= 27); classically >= 24 (Blaser 2003)"
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "witness_format": "JSON object {\"format\": [3, 3, 4], \"ring\": \"Z\", \"rank\": <optional int>, \"terms\": [{\"u\": [9 ints], \"v\": [12 ints], \"w\": [12 ints]}, ...]} with A[i][j] at u[3i+j], B[k][l] at v[4k+l], and C[i][l] at w[4i+l]. metric_value is len(terms).",
+    "witness_example": "data/baseline_rank29.json"
+  },
+  "non_claims": [
+    "This benchmark tests exact noncommutative bilinear rank over Z; schemes requiring denominators (Q, C), finite-field-only schemes over F_2, or approximate border-rank schemes do not qualify.",
+    "The pinned rank-29 witness was normalized from Perminov's MIT catalogue (where W uses the transposed C^T index order) to row-major C[i][l] = w[4i+l] and verified across all 1,296 tensor entries.",
+    "The lower bound 27 is quoted from T. S. Tomar's Lean-4-verified preprint (hexagon:2611.00372v2, Nov 2026) via reduction modulo 2 and is not re-proved here; a verified scheme certifies an upper bound only."
+  ],
+  "scouted_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-19"
+  },
+  "formalized_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-19"
+  },
+  "tags": [
+    "matrix-multiplication",
+    "tensor-rank",
+    "bilinear-complexity",
+    "flip-graph",
+    "symbolic-computation",
+    "frontier"
+  ],
+  "source_attribution": {
+    "origin": "A. V. Smirnov (2013); MIT-licensed integer scheme in A. Perminov's FastMatrixMultiplication catalogue (schemes/known/alpha_tensor/3x3x4_m29_Z.json)",
+    "license": "MIT (catalogue copy); Apache-2.0 verifier",
+    "url": "https://github.com/dronperminov/FastMatrixMultiplication"
+  },
+  "sources": [
+    {
+      "kind": "doi",
+      "label": "A. V. Smirnov (2013), The bilinear complexity and practical algorithms for matrix multiplication, Comp. Math. Math. Phys. 53(12):1781-1795",
+      "url": "https://doi.org/10.1134/S0965542513120129",
+      "doi": "10.1134/S0965542513120129"
+    },
+    {
+      "kind": "other",
+      "label": "A. Perminov, FastMatrixMultiplication live rank catalogue (MIT, updated Nov 2026), schemes/known/alpha_tensor/3x3x4_m29_Z.json",
+      "url": "https://github.com/dronperminov/FastMatrixMultiplication"
+    },
+    {
+      "kind": "preprint",
+      "label": "T. S. Tomar (Nov 2026), The rank of 4x4 matrix multiplication over F2 is at least 35 (proving R_{F_2}(<3,3,4>) >= 27 in Lean 4)",
+      "url": "https://hexagonmath.org/2611.00372v2"
+    },
+    {
+      "kind": "doi",
+      "label": "M. Blaser (2003), On the complexity of the multiplication of matrices of small formats, J. Complexity 19(1):43-60 (classical lower bound >= 24)",
+      "url": "https://doi.org/10.1016/S0885-064X(02)00007-9",
+      "doi": "10.1016/S0885-064X(02)00007-9"
+    }
+  ],
+  "verified_improvements": []
+}

@@ -1,0 +1,6 @@
+{
+  "description": "Exact polynomial coordinates independently regenerated from the published A16 trigonometric construction.",
+  "files": {
+    "data/baseline.json": "f200d63e3828f94776d5f565e98279d696286a349fa177f1c32b6a23add536c2"
+  }
+}

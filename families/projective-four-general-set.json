@@ -1,0 +1,21 @@
+{
+  "family": "projective-four-general-set",
+  "title": "Four-general sets in finite projective space",
+  "definition": "Maximize the number of points in PG(d,q) for which every four distinct points are linearly independent as homogeneous representatives over GF(q).",
+  "params": [
+    {
+      "name": "d",
+      "description": "projective dimension",
+      "minimum": 1
+    },
+    {
+      "name": "q",
+      "description": "field order",
+      "minimum": 1
+    }
+  ],
+  "msc": [
+    "51E22",
+    "94B05"
+  ]
+}

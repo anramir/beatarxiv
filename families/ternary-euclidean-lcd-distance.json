@@ -1,0 +1,21 @@
+{
+  "family": "ternary-euclidean-lcd-distance",
+  "title": "Minimum distance of a ternary Euclidean LCD code",
+  "definition": "For fixed length n and dimension k, maximize the minimum nonzero Hamming weight of a subspace of GF(3)^n having trivial intersection with its Euclidean dual.",
+  "params": [
+    {
+      "name": "n",
+      "description": "code length",
+      "minimum": 1
+    },
+    {
+      "name": "k",
+      "description": "code dimension",
+      "minimum": 1
+    }
+  ],
+  "msc": [
+    "94B05",
+    "94B65"
+  ]
+}

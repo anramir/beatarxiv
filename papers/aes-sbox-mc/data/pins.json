@@ -1,0 +1,6 @@
+{
+  "description": "SHA-256 pinned 28-AND Boolean circuit for the FIPS 197 AES 8-bit forward S-box (NIST Circuit Complexity Repository, aes-sbox-a28-ad5-g124-gd27-xx96-26.circ.txt, derived from Milad Nasr's 2026-09-24 contribution; US Government Public Domain).",
+  "files": {
+    "data/baseline_and28.json": "afd731ab629f14a25a0191ccb7ffd314e8a8c1803d1e734d5779594bdcae129f"
+  }
+}

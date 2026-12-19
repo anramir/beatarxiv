@@ -1,0 +1,6 @@
+{
+  "description": "SHA-256 pinned 23 x 22 binary torus (area 506) covering all 16,384 oriented 2 x 7 binary windows within Hamming distance 2 (Construction 5, Example 26 of Chee, Etzion, Ta, Vu, arXiv:2502.08424v2).",
+  "files": {
+    "data/baseline.json": "e693454869fdd500aee47ea25e4e7cdab8a035af51a95c0abfe0bfa81765fbb1"
+  }
+}
