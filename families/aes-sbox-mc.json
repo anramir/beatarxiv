@@ -1,0 +1,22 @@
+{
+  "family": "aes-sbox-mc",
+  "title": "Multiplicative complexity (AND-gate count) of the AES 8-bit S-box",
+  "definition": "The minimum number of 2-input AND gates in an unrestricted Boolean circuit over the basis {XOR, XNOR, AND, NOT} (equivalently {XOR, AND, NOT}) that computes the standard FIPS 197 AES 8-bit forward S-box on all 256 byte inputs.",
+  "params": [],
+  "msc": [
+    "94A60",
+    "06E30",
+    "68Q17"
+  ],
+  "first_stated_in": {
+    "citation": "J. Boyar and R. Peralta, A New Combinational Logic Minimization Technique with Applications to Cryptology, SEA 2010, LNCS 6049, pp. 178-189 (2010)",
+    "year": 2010,
+    "doi": "10.1007/978-3-642-13193-6_16",
+    "note": "First systematic minimization of the multiplicative complexity (AND-gate count) of the FIPS 197 AES S-box, establishing 32 AND gates.",
+    "reported_by": {
+      "contributor": "Alexander Richard Towell",
+      "handle": "queelius",
+      "date": "2026-12-19"
+    }
+  }
+}

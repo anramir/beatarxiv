@@ -501,3 +501,153 @@ def test_p1_20_verifier_stream_separation_and_strict_json(tmp_path: Path) -> Non
     rc, stdout, stderr, timed_out = validate.run_verifier(v_good, tmp_path, [], timeout=10)
     assert rc == 0 and not timed_out and stderr == "debug note"
     assert validate.parse_verifier_metric(stdout) == (42, "")
+
+
+# --- Issue #68: Backfilled earlier-dated literature record chronology --------
+
+
+def test_issue_68_backfilled_literature_record_preserves_historical_beats() -> None:
+    doc = _base_paper()
+    doc["status"] = "beaten"
+    doc["bound"].update(paper_baseline=3621, best_verified=3920, next_target=3921)
+    doc["literature_records"] = [
+        {
+            "author": "Scott Schubr",
+            "date": "2026-12-05",
+            "metric_value": 3920,
+            "summary": "Earlier published coloring backfilled after historical beats.",
+            "source_url": "https://example.org/schubr-3920",
+            "artifact": "submissions/schubr_3920.json",
+            "reported_by": {"contributor": "Alice", "handle": "alice", "date": "2026-12-19"},
+        }
+    ]
+    doc["verified_improvements"] = [
+        {
+            "contributor": "Bob",
+            "handle": "bob",
+            "date": "2026-12-10",
+            "metric_value": 3683,
+            "summary": "Historical beat submitted before the literature backfill.",
+            "artifact": "submissions/bob_3683.json",
+        },
+        {
+            "contributor": "Bob",
+            "handle": "bob",
+            "date": "2026-12-11",
+            "metric_value": 3732,
+            "summary": "Second historical beat submitted before the literature backfill.",
+            "artifact": "submissions/bob_3732.json",
+        },
+    ]
+    # Backfilled literature record updates best_verified cleanly without rejecting historical beats.
+    assert validate.derive_frontier(doc) == {"best_verified": 3920, "next_target": 3921, "status": "beaten"}
+    assert validate.validate_paper_data(doc, doc["id"]) == []
+
+    # A new beat submitted on or after reported_by.date that fails to beat 3920 is rejected.
+    for sub_date in ("2026-12-19", "2026-12-20"):
+        doc_stale = copy.deepcopy(doc)
+        doc_stale["verified_improvements"].append(
+            {
+                "contributor": "Carol",
+                "handle": "carol",
+                "date": sub_date,
+                "metric_value": 3800,
+                "summary": "Beat submitted after backfill that fails to beat 3920.",
+                "artifact": "submissions/carol_3800.json",
+            }
+        )
+        errs = validate.check_frontier(doc_stale)
+        assert any("does not strictly beat" in e and "3920" in e for e in errs), (sub_date, errs)
+
+    # A new beat submitted after reported_by.date that strictly beats 3920 is accepted.
+    doc_new = copy.deepcopy(doc)
+    doc_new["bound"].update(best_verified=3921, next_target=3922)
+    doc_new["verified_improvements"].append(
+        {
+            "contributor": "Carol",
+            "handle": "carol",
+            "date": "2026-12-20",
+            "metric_value": 3921,
+            "summary": "Strictly beats the backfilled literature record.",
+            "artifact": "submissions/carol_3921.json",
+        }
+    )
+    assert validate.validate_paper_data(doc_new, doc_new["id"]) == []
+
+
+# --- Optional maintainer-vetted author_note ----------------------------------
+
+
+def test_author_note_validation_guard_and_safe_rendering(tmp_path: Path) -> None:
+    import build_site
+    import problem_pages
+
+    # 1. Valid minimal and full author_note pass validation.
+    doc = _base_paper()
+    doc["author_note"] = {
+        "author": "Oleg Fedorenko",
+        "date": "2026-12-19",
+        "text": "See our repository for the full certified upper-bound proof and <exact> verification logs.",
+    }
+    assert validate.validate_paper_data(doc, doc["id"]) == []
+
+    doc["author_note"]["handle"] = "Oleg-Fedorenko"
+    doc["author_note"]["url"] = "https://github.com/Oleg-Fedorenko/zarankiewicz-13x19"
+    assert validate.validate_paper_data(doc, doc["id"]) == []
+
+    # 2. Invalid author_note fields are rejected.
+    bad_long = copy.deepcopy(doc)
+    bad_long["author_note"]["text"] = "x" * 501
+    assert any("500" in e for e in validate.validate_paper_data(bad_long, bad_long["id"]))
+
+    bad_blank = copy.deepcopy(doc)
+    bad_blank["author_note"]["text"] = "     "
+    assert any("author_note.text" in e for e in validate.validate_paper_data(bad_blank, bad_blank["id"]))
+
+    bad_date = copy.deepcopy(doc)
+    bad_date["author_note"]["date"] = "2026-02-30"
+    assert any("author_note.date" in e for e in validate.validate_paper_data(bad_date, bad_date["id"]))
+
+    for bad_url in ("http://example.org/note", "javascript:alert(1)"):
+        bad = copy.deepcopy(doc)
+        bad["author_note"]["url"] = bad_url
+        assert any("url" in e for e in validate.validate_paper_data(bad, bad["id"])), bad_url
+
+    bad_handle = copy.deepcopy(doc)
+    bad_handle["author_note"]["handle"] = "../evil"
+    assert any("handle" in e for e in validate.validate_paper_data(bad_handle, bad_handle["id"]))
+
+    bad_extra = copy.deepcopy(doc)
+    bad_extra["author_note"]["extra"] = "nope"
+    assert any("unexpected key" in e for e in validate.validate_paper_data(bad_extra, bad_extra["id"]))
+
+    # 3. PR guard locks author_note against outside PR additions/modifications.
+    assert "author_note" in check_pr_guard.PROTECTED_PAPER_FIELDS
+    repo = _GitFixture(tmp_path / "author-note-guard")
+    base_doc = _base_paper()
+    repo.write("papers/demo-bound-n5/paper.json", json.dumps(base_doc, indent=2) + "\n")
+    base_sha = repo.commit("base")
+
+    repo.git("checkout", "-qb", "inject-author-note", base_sha)
+    repo.write("papers/demo-bound-n5/paper.json", json.dumps(doc, indent=2) + "\n")
+    errs = check_pr_guard.check_protected_paths(repo.root, base_sha, repo.commit("add author_note"))
+    assert any("protected fields" in e for e in errs), errs
+
+    # 4. Rendering escapes HTML on problem pages & scoreboard, includes footer CTA, and omits from llms.txt.
+    xss_doc = copy.deepcopy(doc)
+    xss_doc["author_note"]["text"] = 'Note <script>alert("xss")</script> & details.'
+    page_html = problem_pages.render_problem_page(xss_doc)
+    assert "Author&#x27;s Note" in page_html
+    assert "&lt;script&gt;alert(&quot;xss&quot;)&lt;/script&gt;" in page_html
+    assert "<script>alert(" not in page_html
+    assert "Author of this paper?" in page_html
+    assert "https://github.com/Oleg-Fedorenko" in page_html
+    assert "https://github.com/Oleg-Fedorenko/zarankiewicz-13x19" in page_html
+
+    index_html = build_site.render_site_html([xss_doc])
+    assert "&lt;script&gt;alert(&quot;xss&quot;)&lt;/script&gt;" in index_html
+    assert "<script>alert(" not in index_html
+
+    llms_txt = build_site.render_llms_txt([xss_doc])
+    assert "alert(" not in llms_txt
+    assert "Oleg-Fedorenko/zarankiewicz-13x19" not in llms_txt

@@ -1,0 +1,88 @@
+{
+  "id": "aes-sbox-mc",
+  "problem": {
+    "family": "aes-sbox-mc",
+    "params": {}
+  },
+  "title": "Multiplicative complexity of the FIPS 197 AES 8-bit S-box",
+  "authors": [
+    "Milad Nasr",
+    "NIST Circuit Complexity Team"
+  ],
+  "published_date": "2026-09-24",
+  "category": "cs.CR",
+  "status": "open",
+  "difficulty": "frontier",
+  "summary": "Find an unrestricted {XOR, XNOR, AND, NOT} Boolean circuit computing the FIPS 197 AES 8-bit forward S-box with at most 27 two-input AND gates. The live NIST Circuit Complexity repository pins 28 AND gates (contributed by Milad Nasr on 2026-09-24, superseding the long-standing 32-AND Boyar-Peralta construction and umizame's 29-AND circuit).",
+  "bound": {
+    "metric_name": "AND gates for the FIPS 197 AES 8-bit S-box",
+    "direction": "minimize",
+    "paper_baseline": 28,
+    "best_verified": 28,
+    "next_target": 27,
+    "baseline_label": "NIST Circuit Complexity Repository (Milad Nasr, 2026-09-24): 28 AND gates",
+    "target_description": "Exhibit a Boolean circuit over {XOR, XNOR, AND, NOT} computing the FIPS 197 AES 8-bit forward S-box with at most 27 two-input AND gates.",
+    "opposite_bound": 13,
+    "opposite_bound_label": "Degree-7 algebraic normal form rank bound: MC >= (deg - 1) + rank_7 - 1 = 13 (Boyar-Peralta-Pochon 2000)"
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "witness_format": "JSON object {\"inputs\": 8, \"gates\": [{\"op\": \"XOR\"|\"XNOR\"|\"AND\"|\"NOT\", \"in\": [wire_indices]}, ...], \"outputs\": [8 wire_indices]} where wires 0..7 are MSB-first input bits U0..U7 and outputs are MSB-first S0..S7 of the FIPS 197 AES forward S-box. metric_value is the count of AND gates.",
+    "witness_example": "data/baseline_and28.json"
+  },
+  "non_claims": [
+    "Allowing XNOR alongside XOR and NOT does not change multiplicative complexity because XNOR(a, b) = NOT(XOR(a, b)) adds zero AND gates.",
+    "The verifier checks exact truth-table equivalence across all 256 byte inputs and counts 2-input AND gates only; it does not enforce AND depth, total gate count, or side-channel masking security.",
+    "The lower bound 13 follows from deg(f) <= MC(f) + 1 (so the first 5 AND gates span degree <= 6) combined with GF(2) rank 8 of the degree-7 part of the FIPS 197 S-box; a verified circuit certifies an upper bound only and is not peer review."
+  ],
+  "scouted_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-19"
+  },
+  "formalized_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-19"
+  },
+  "tags": [
+    "aes",
+    "s-box",
+    "multiplicative-complexity",
+    "boolean-circuits",
+    "cryptography",
+    "frontier"
+  ],
+  "source_attribution": {
+    "origin": "NIST Circuit Complexity Repository (usnistgov/Circuits), aes-sbox-a28-ad5-g124-gd27-xx96-26.circ.txt, derived from Milad Nasr's 2026-09-24 28-AND contribution",
+    "license": "US Government Public Domain (NIST); Apache-2.0 verifier",
+    "url": "https://github.com/usnistgov/Circuits/tree/master/data/slp/aes"
+  },
+  "sources": [
+    {
+      "kind": "other",
+      "label": "NIST Circuit Complexity Repository (usnistgov/Circuits), AES S-box 28-AND circuits (Milad Nasr, 2026-09-24)",
+      "url": "https://github.com/usnistgov/Circuits/tree/master/data/slp/aes"
+    },
+    {
+      "kind": "other",
+      "label": "NIST Circuit Complexity Project homepage",
+      "url": "https://csrc.nist.gov/projects/circuit-complexity"
+    },
+    {
+      "kind": "doi",
+      "label": "J. Boyar & R. Peralta (2010), A New Combinational Logic Minimization Technique with Applications to Cryptology (32-AND baseline)",
+      "url": "https://doi.org/10.1007/978-3-642-13193-6_16",
+      "doi": "10.1007/978-3-642-13193-6_16"
+    },
+    {
+      "kind": "doi",
+      "label": "NIST FIPS 197 (2001/2023), Advanced Encryption Standard (AES) S-box specification",
+      "url": "https://doi.org/10.6028/NIST.FIPS.197-upd1",
+      "doi": "10.6028/NIST.FIPS.197-upd1"
+    }
+  ],
+  "verified_improvements": []
+}

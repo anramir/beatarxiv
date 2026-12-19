@@ -1,0 +1,84 @@
+{
+  "id": "sorting-network-depth-n21",
+  "problem": {
+    "family": "sorting-network-depth",
+    "params": {
+      "n": 21
+    }
+  },
+  "title": "Minimum parallel depth of a 21-channel sorting network",
+  "authors": [
+    "Bert Dobbelaere",
+    "Sherenaz W. Al-Haj Baddar",
+    "Kenneth E. Batcher"
+  ],
+  "published_date": "2026-12-12",
+  "category": "cs.DS",
+  "status": "open",
+  "difficulty": "frontier",
+  "summary": "Find a 21-channel sorting network with parallel depth at most 11. The live sorting-network catalogue (Bert Dobbelaere, updated 2026-12-12, matching Baddar 2009) pins depth 12 (100 comparators), while D(17) = 10 forces depth >= 10. Improving D(21) from 12 to 11 is independent of whether D(18..20) = 10.",
+  "bound": {
+    "metric_name": "parallel depth of a 21-channel sorting network",
+    "direction": "minimize",
+    "paper_baseline": 12,
+    "best_verified": 12,
+    "next_target": 11,
+    "baseline_label": "Bert Dobbelaere Sorting Networks Table (updated 2026-12-12; Baddar 2009): D(21) <= 12",
+    "target_description": "Exhibit a valid 21-channel sorting network using at most 11 parallel comparator layers.",
+    "opposite_bound": 10,
+    "opposite_bound_label": "Codish, Cruz-Filipe, Ehlers, Mueller & Schneider-Kamp (2016): D(17) = 10 implies D(21) >= 10"
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "witness_format": "JSON object {\"n\": 21, \"layers\": [[[u, v], ...], ...]} where each layer lists pairwise disjoint comparators with 0 <= u < v < 21. Exhaustively verified on all 2^21 binary inputs via the 0-1 principle; metric_value is len(layers).",
+    "witness_example": "data/baseline_depth12.json"
+  },
+  "non_claims": [
+    "The verifier checks parallel depth and exact 0-1 sorting correctness across all 2^21 binary inputs; it does not constrain total comparator count (size).",
+    "The lower bound 10 is quoted from the computer-assisted proof of D(17) = 10 (Codish et al., 2016) together with monotonicity D(21) >= D(17) and is not re-proved here.",
+    "A verified sorting network certifies an upper bound on D(21) only and does not substitute for peer review."
+  ],
+  "scouted_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-19"
+  },
+  "formalized_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-19"
+  },
+  "tags": [
+    "sorting-networks",
+    "parallel-depth",
+    "combinatorial-search",
+    "sat",
+    "frontier"
+  ],
+  "source_attribution": {
+    "origin": "Bert Dobbelaere, List of Sorting Networks / SorterHunter (MIT, updated 2026-12-12); depth-12 upper bound first established by S. W. Al-Haj Baddar (2009)",
+    "license": "MIT (SorterHunter catalogue); Apache-2.0 verifier",
+    "url": "https://bertdobbelaere.github.io/sorting_networks.html"
+  },
+  "sources": [
+    {
+      "kind": "other",
+      "label": "Bert Dobbelaere, List of Sorting Networks (live table updated 2026-12-12; 21-input depth-12 network)",
+      "url": "https://bertdobbelaere.github.io/sorting_networks.html"
+    },
+    {
+      "kind": "other",
+      "label": "Bert Dobbelaere, SorterHunter repository (MIT license)",
+      "url": "https://github.com/bertdobbelaere/SorterHunter"
+    },
+    {
+      "kind": "arxiv",
+      "label": "M. Codish, L. Cruz-Filipe, T. Ehlers, M. Mueller & P. Schneider-Kamp (2016), Sorting Networks: to the End and Back Again (proving D(17) = 10)",
+      "url": "https://arxiv.org/abs/1507.01428",
+      "arxiv_id": "1507.01428"
+    }
+  ],
+  "verified_improvements": []
+}
