@@ -22,8 +22,8 @@
     "metric_name": "HJ(9, 2) lower bound",
     "direction": "maximize",
     "paper_baseline": 7284,
-    "best_verified": 11822,
-    "next_target": 11824,
+    "best_verified": 11888,
+    "next_target": 11890,
     "target_step": 2,
     "baseline_label": "arXiv:2611.22205v1 Table 1: HJ(9,2) >= 7284 (p=7283)",
     "target_description": "Exhibit a valid generalized Rabung certificate (p, g, S) for row (9, 2) with odd prime p pushing HJ(9, 2) >= p + 1 strictly above best_verified."
@@ -91,6 +91,17 @@
       "artifact": "submissions/queelius_2026_hj_9_2_11822.json",
       "doi": null,
       "pr_url": "https://github.com/beatarxiv/beatarxiv/pull/14"
+    },
+    {
+      "contributor": "Svyatoslav Shmidt",
+      "handle": "ShmidtS",
+      "model": "Gemini",
+      "date": "2026-12-19",
+      "metric_value": 11888,
+      "summary": "Constructed 3-coset H_3 U b H_3 U c H_3 generalized Rabung certificate (p=11887, g=3) verified across all 11,887 translates in F_p, raising HJ(9, 2) >= 11,888 (+66 over 11,822; Issue #137).",
+      "artifact": "submissions/shmidts_2026_hj_9_2_11888.json",
+      "doi": null,
+      "pr_url": "https://github.com/beatarxiv/beatarxiv/issues/137"
     }
   ],
   "scouted_by": {

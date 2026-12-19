@@ -83,5 +83,12 @@
       }
     }
   ],
-  "verified_improvements": []
+  "verified_improvements": [],
+  "author_note": {
+    "author": "Oleg Fedorenko",
+    "handle": "Oleg-Fedorenko",
+    "date": "2026-12-19",
+    "text": "Settled by AperioBot, an AI-agent workflow directed by Oleg Fedorenko (lawyer, Kyiv, Ukraine). Instead of brute force, the agents combined Cube-and-Conquer with 32,602 exact rational Farkas certificates (HiGHS) and strict DRAT/LRAT checks on an Apple M2 (16 GB) over ~440 hours. Grateful to Prof. M. Heule (lrat-check feedback), Dr. K. Afrasyab, and Alan Fuller for the independent CakeML reproduction of the foundation bounds.",
+    "url": "https://github.com/Oleg-Fedorenko/zarankiewicz-13x19"
+  }
 }

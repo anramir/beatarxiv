@@ -13,7 +13,7 @@ $$\mathrm{HJ}(7, 2) \ge p + 1 \qquad\text{and}\qquad \kappa_{\mathrm{ow}}(7, 2) 
 
 - **Pinned paper baseline (`arXiv:2611.22205v1` Table 1):** `p = 1361`, `g = 3` -> `HJ(7, 2) >= 1,362`.
 - **Step size:** Primes $p > 2$ with $2 \mid (p - 1)$ satisfy $p \equiv 1 \pmod{2}$, so `target_step = 2`.
-- **Context:** As of 2026-12-19, `ysmouhib/hj-vdw-reproducibility` still lists the Table 1 baseline `HJ(7, 2) >= 1,362` (`p = 1361`), and `queelius`'s 2026-12-08 BeatArXiv improvement (`p = 1367`, `HJ(7, 2) >= 1,368`) is the live frontier.
+- **Current frontier:** `p = 1747`, `g = 2` -> `HJ(7, 2) >= 1,748` (`@ShmidtS`, 2026-12-19, Issue #137, 3-coset `{0} U H_2 U b H_2 U c H_2`; beats `queelius`'s 2026-12-08 `p = 1367` -> `1,368` and `arXiv:2611.22205v1` Table 1 `p = 1361` -> `1,362`). Next target: `>= 1,750`.
 
 ## Verification Contract (`executable-verifier`, `tier1-machine`)
 

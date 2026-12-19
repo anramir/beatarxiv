@@ -13,7 +13,7 @@ $$\mathrm{HJ}(6, 4) \ge p + 1 \qquad\text{and}\qquad \kappa_{\mathrm{ow}}(6, 4) 
 
 - **Pinned paper baseline (`arXiv:2611.22205v1` Table 1):** `p = 31469`, `g = 2` -> `HJ(6, 4) >= 31,470`.
 - **Step size:** Primes $p > 4$ with $4 \mid (p - 1)$ satisfy $p \equiv 1 \pmod{4}$, so `target_step = 4`.
-- **Context:** **Scope note:** This benchmark scores single-prime Generalized Rabung certificates (`p + 1`) only. Y. Mouhib's repository (`ysmouhib/hj-vdw-reproducibility`, commit `e1d6ce3c`) separately reports a non-Rabung polychromatic blow-up lower bound `HJ(6, 4) >= 253,512` (block `R6_503`), which is outside the Generalized Rabung certificate format verified here. Within Generalized Rabung certificates, the prior record is `p = 36277` (`HJ(6, 4) >= 36,278`, found by Mouhib on 2026-12-07 and independently reproduced by `queelius` on 2026-12-10).
+- **Current frontier:** `p = 38833`, `g = 5` -> `HJ(6, 4) >= 38,834` (`@ShmidtS`, 2026-12-19, Issue #137, 3-coset `H_2 U b H_2 U c H_2`; beats the prior Generalized Rabung record `p = 36277` -> `36,278` by Mouhib on 2026-12-07 and `queelius` on 2026-12-10). Next target: `>= 38,838`. **Scope note:** This benchmark scores single-prime Generalized Rabung certificates (`p + 1`) only. Y. Mouhib's repository (`ysmouhib/hj-vdw-reproducibility`, commit `e1d6ce3c`) separately reports a non-Rabung polychromatic blow-up lower bound `HJ(6, 4) >= 253,512` (block `R6_503`), which is outside the Generalized Rabung certificate format verified here.
 
 ## Verification Contract (`executable-verifier`, `tier1-machine`)
 
