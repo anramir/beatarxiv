@@ -419,13 +419,20 @@ def _render_bound_strip(p: dict[str, Any], delta_badge: str) -> str:
     is_closed = p["status"] == "closed"
     is_beaten = p["status"] == "beaten"
 
+    base_str = _format_num(base_val)
+    best_str = _format_num(best_val)
+    target_str = _format_num(target_val)
+    opp_str = _format_num(opp_val) if opp_val is not None else ""
+    wide_vals = any(len(s) >= 9 for s in (base_str, best_str, target_str, opp_str))
+    cells_cls = "metric-cells metric-cells-wide" if wide_vals else "metric-cells"
+
     target_cell = (
-        '<div class="metric-cell metric-target"><span class="metric-k">Status</span>'
-        '<span class="metric-v metric-closed">Closed (exact)</span></div>'
+        '<div class="metric-cell metric-status-closed"><span class="metric-k">Status</span>'
+        '<span class="metric-v">Closed (exact)</span></div>'
         if is_closed
         else (
             '<div class="metric-cell metric-target"><span class="metric-k">Next Target</span>'
-            f'<span class="metric-v">{html.escape(_format_num(target_val))}</span></div>'
+            f'<span class="metric-v">{html.escape(target_str)}</span></div>'
         )
     )
 
@@ -435,7 +442,7 @@ def _render_bound_strip(p: dict[str, Any], delta_badge: str) -> str:
         opp_title = "Exact Bound" if b.get("known_exact") else ("Known Upper" if b["direction"] == "maximize" else "Known Lower")
         opp_cell = (
             f'<div class="metric-cell metric-opp"><span class="metric-k">{opp_title}</span>'
-            f'<span class="metric-v">{html.escape(_format_num(opp_val))}</span></div>'
+            f'<span class="metric-v">{html.escape(opp_str)}</span></div>'
         )
         base_f, best_f, opp_f = float(base_val), float(best_val), float(opp_val)
         total_gap = abs(opp_f - base_f)
@@ -460,9 +467,9 @@ def _render_bound_strip(p: dict[str, Any], delta_badge: str) -> str:
     best_cls = "metric-cell metric-best is-beaten" if is_beaten else "metric-cell metric-best"
     return (
         '<div class="bound-strip">'
-        '<div class="metric-cells">'
-        f'<div class="metric-cell"><span class="metric-k">Baseline</span><span class="metric-v">{html.escape(_format_num(base_val))}</span></div>'
-        f'<div class="{best_cls}"><span class="metric-k">Best Verified</span><span class="metric-v">{html.escape(_format_num(best_val))}{delta_badge}</span></div>'
+        f'<div class="{cells_cls}">'
+        f'<div class="metric-cell"><span class="metric-k">Baseline</span><span class="metric-v">{html.escape(base_str)}</span></div>'
+        f'<div class="{best_cls}"><span class="metric-k">Best Verified</span><span class="metric-v">{html.escape(best_str)}{delta_badge}</span></div>'
         f"{target_cell}{opp_cell}"
         "</div>"
         f"{corridor_html}"
@@ -1224,9 +1231,13 @@ def render_site_html(
       display: flex; flex-direction: column; gap: 0.55rem;
     }}
     .metric-cells {{
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 96px), 1fr));
       gap: 0.55rem 0.85rem;
     }}
+    .metric-cells-wide {{
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr));
+    }}
+    .metric-cells-wide .metric-v {{ font-size: 0.92rem; }}
     .metric-cell {{ display: flex; flex-direction: column; gap: 0.12rem; min-width: 0; }}
     .metric-k {{
       font-family: var(--mono); font-size: 0.66rem; font-weight: 650;
@@ -1236,12 +1247,13 @@ def render_site_html(
       font-family: var(--mono); font-size: 0.98rem; font-weight: 700;
       font-variant-numeric: tabular-nums; color: var(--text);
       display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.22rem 0.4rem;
+      overflow-wrap: anywhere;
     }}
     .metric-v .delta-pill {{ margin-left: 0; }}
     .metric-best.is-beaten .metric-v {{ color: var(--accent-2); }}
     .metric-target .metric-v {{ color: var(--warn); }}
     .metric-opp .metric-v {{ color: var(--accent); }}
-    .metric-closed {{ font-size: 0.82rem; color: var(--muted); }}
+    .metric-status-closed .metric-v {{ font-size: 0.84rem; color: var(--muted); }}
     .corridor {{ display: flex; align-items: center; gap: 0.65rem; padding-top: 0.45rem; border-top: 1px solid var(--border); }}
     .corridor-track {{
       flex: 1 1 auto; height: 5px; border-radius: 999px; overflow: hidden;

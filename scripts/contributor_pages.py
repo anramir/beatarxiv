@@ -279,8 +279,9 @@ a:hover { text-decoration-thickness: 1.5px; }
   display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1.1rem;
   margin-bottom: 1.25rem; font-size: .9rem; font-weight: 600;
 }
-.back a { text-decoration: none; color: var(--muted); }
-.back a:hover { color: var(--accent); text-decoration: underline; }
+a.back { display: inline-flex; }
+a.back, .back a { text-decoration: none; color: var(--muted); }
+a.back:hover, .back a:hover { color: var(--accent); text-decoration: underline; }
 .hero {
   padding: clamp(1.4rem, 4vw, 2.5rem); border: 1px solid var(--border);
   border-top: 3px solid var(--accent); border-radius: 12px;

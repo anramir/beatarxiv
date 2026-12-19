@@ -52,7 +52,7 @@ THEMES: list[dict[str, str]] = [
         "bg": "#2e3440", "bg_grad": "#3b4252", "panel": "#272c36", "panel_alt": "#343b48",
         "border": "#4c566a", "text": "#eceff4", "muted": "#c5cddb", "accent": "#88c0d0",
         "accent_2": "#a3be8c", "warn": "#ebcb8b", "code_bg": "#21262e", "code_fg": "#8fbcbb",
-        "btn_primary": "#5e81ac", "btn_primary_hover": "#4c6d96", "btn_primary_fg": "#ffffff",
+        "btn_primary": "#486891", "btn_primary_hover": "#3c597d", "btn_primary_fg": "#ffffff",
     },
     {
         "id": "gruvbox-dark", "scheme": "dark",
@@ -60,7 +60,7 @@ THEMES: list[dict[str, str]] = [
         "bg": "#1d2021", "bg_grad": "#282828", "panel": "#282828", "panel_alt": "#32302f",
         "border": "#504945", "text": "#ebdbb2", "muted": "#bdae93", "accent": "#83a598",
         "accent_2": "#b8bb26", "warn": "#fabd2f", "code_bg": "#141617", "code_fg": "#8ec07c",
-        "btn_primary": "#458588", "btn_primary_hover": "#549c9f", "btn_primary_fg": "#ffffff",
+        "btn_primary": "#366c6f", "btn_primary_hover": "#2d5b5e", "btn_primary_fg": "#ffffff",
     },
     {
         "id": "dracula", "scheme": "dark",
@@ -75,7 +75,7 @@ THEMES: list[dict[str, str]] = [
         "label": "Solarized Light",
         "bg": "#fdf6e3", "bg_grad": "#eee8d5", "panel": "#fffcf2", "panel_alt": "#f3ecd8",
         "border": "#d6ceb9", "text": "#073642", "muted": "#586e75", "accent": "#1e6fa8",
-        "accent_2": "#1f7a73", "warn": "#9c6d00", "code_bg": "#eee8d5", "code_fg": "#073642",
+        "accent_2": "#166862", "warn": "#805500", "code_bg": "#eee8d5", "code_fg": "#073642",
         "btn_primary": "#1e6fa8", "btn_primary_hover": "#165785", "btn_primary_fg": "#ffffff",
     },
 ]

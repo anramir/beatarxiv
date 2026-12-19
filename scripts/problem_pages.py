@@ -66,17 +66,17 @@ def _frontier(paper: dict[str, Any]) -> str:
     bound = paper["bound"]
     maximize = bound["direction"] == "maximize"
     values = [
-        ("Paper baseline", bound["paper_baseline"]),
-        ("Verified lower bound" if maximize else "Verified upper bound", bound["best_verified"]),
+        ("stat-baseline", "Paper baseline", bound["paper_baseline"]),
+        ("stat-best", "Verified lower bound" if maximize else "Verified upper bound", bound["best_verified"]),
     ]
     if paper["status"] != "closed":
         qualifier = "or more" if maximize else "or fewer"
-        values.append(("Next target", f'{bound["next_target"]} {qualifier}'))
+        values.append(("stat-target", "Next target", f'{bound["next_target"]} {qualifier}'))
     if bound.get("opposite_bound") is not None:
         label = "Published upper bound" if maximize else "Published lower bound"
-        values.append((label, bound["opposite_bound"]))
+        values.append(("stat-opp", label, bound["opposite_bound"]))
     return '<dl class="stats">' + "".join(
-        f"<div><dt>{label}</dt><dd>{escape(str(value))}</dd></div>" for label, value in values
+        f'<div class="{cls}"><dt>{label}</dt><dd>{escape(str(value))}</dd></div>' for cls, label, value in values
     ) + "</dl>"
 
 
@@ -241,8 +241,9 @@ def render_problem_page(
   border-color:color-mix(in srgb, var(--muted) 32%, transparent);
   color:var(--muted);
 }}
-.hero .stats div:nth-child(2) dd {{ color:var(--accent-2); }}
-.hero .stats div:nth-child(3) dd {{ color:var(--warn); }}
+.hero .stats .stat-best dd {{ color:var(--accent-2); }}
+.hero .stats .stat-target dd {{ color:var(--warn); }}
+.hero .stats .stat-opp dd {{ color:var(--accent); }}
 .history > p {{ margin-top:.55rem; }}
 .entry h3 {{ font-family:var(--mono); font-size:1.35rem; font-weight:700; color:var(--text); }}
 .entry-beat h3 {{ color:var(--accent-2); }}
