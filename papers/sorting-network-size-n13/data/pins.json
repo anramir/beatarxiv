@@ -1,0 +1,6 @@
+{
+  "description": "SHA-256 pin for the 45-comparator 13-channel sorting network from Bert Dobbelaere's MIT-licensed SorterHunter repository (Networks/Sorters/Sort_13_45_10.json).",
+  "files": {
+    "data/baseline_size45.json": "1154877340cd8dea6e480d5ab731756002fcc60ae9b791dafed34a220d67130f"
+  }
+}

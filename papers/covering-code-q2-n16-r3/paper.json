@@ -1,0 +1,89 @@
+{
+  "id": "covering-code-q2-n16-r3",
+  "problem": {
+    "family": "covering-code",
+    "params": {
+      "q": 2,
+      "n": 16,
+      "r": 3
+    }
+  },
+  "title": "Binary covering code of length 16 and covering radius 3: K_2(16, 3) <= 180",
+  "authors": [
+    "Arhan Canli"
+  ],
+  "published_date": "2026-12-12",
+  "category": "cs.IT",
+  "status": "open",
+  "difficulty": "accessible",
+  "summary": "Find a binary covering code of length 16 and covering radius 3 with at most 179 codewords, beating the December 2026 Lean-verified 180-word Quantavane record (which improved the 1995 upper bound of 192 in Keri's table; lower bound 115).",
+  "bound": {
+    "metric_name": "K_2(16, 3) covering code size",
+    "direction": "minimize",
+    "paper_baseline": 180,
+    "best_verified": 180,
+    "next_target": 179,
+    "baseline_label": "Arhan Canli / Quantavane (Dec 2026, Lean 4 verified): K_2(16, 3) <= 180 (previous 192)",
+    "target_description": "Exhibit at most 179 binary strings of length 16 such that every word in {0, 1}^16 lies within Hamming distance 3 of at least one codeword.",
+    "opposite_bound": 115,
+    "opposite_bound_label": "Gerzson Keri, Tables for Bounds on Covering Codes: K_2(16, 3) >= 115"
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "witness_format": "JSON object {\"q\": 2, \"n\": 16, \"r\": 3, \"codewords\": [...]} where each codeword is a 16-character 0/1 string or an exact integer in 0..65535. metric_value is the number of codewords.",
+    "witness_example": "data/baseline_m180.json"
+  },
+  "non_claims": [
+    "K_2(16, 3) <= 180 is the best published upper bound found on 2026-12-19, not a proven optimum; the known lower bound in Keri's table is 115.",
+    "The code need not be linear; any subset of {0, 1}^16 with covering radius at most 3 is scored.",
+    "A verified covering code certifies an upper bound on K_2(16, 3) only and is not journal peer review."
+  ],
+  "scouted_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-19"
+  },
+  "formalized_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-19"
+  },
+  "tags": [
+    "covering-codes",
+    "coding-theory",
+    "hamming-space",
+    "combinatorial-search",
+    "accessible"
+  ],
+  "source_attribution": {
+    "origin": "Arhan Canli / Quantavane, arhancanli/quantavane-lean-records (covering-codes/codes/K2_16_3/K16_3X_1030084787_M180.txt, CC BY 4.0)",
+    "license": "CC BY 4.0; Apache-2.0 verifier",
+    "url": "https://github.com/arhancanli/quantavane-lean-records/tree/main/covering-codes"
+  },
+  "sources": [
+    {
+      "kind": "other",
+      "label": "Arhan Canli / Quantavane (Dec 2026), K(16, 3) <= 180 record page (CC BY 4.0, Lean 4 verified)",
+      "url": "https://quantavane.com/results/binary-covering-codes/k-16-3/"
+    },
+    {
+      "kind": "other",
+      "label": "arhancanli/quantavane-lean-records: K16_3X_1030084787_M180.txt (CC BY 4.0)",
+      "url": "https://github.com/arhancanli/quantavane-lean-records/tree/main/covering-codes"
+    },
+    {
+      "kind": "doi",
+      "label": "H. Hamalainen, I. Honkala, S. Litsyn & P. R. J. Ostergard (1995), Football Pools - A Game for Mathematicians / SIAM J. Discrete Math. 8 (previous bound 192)",
+      "url": "https://doi.org/10.1137/S0895480193243850",
+      "doi": "10.1137/S0895480193243850"
+    },
+    {
+      "kind": "other",
+      "label": "Gerzson Keri, Tables for Bounds on Covering Codes (lower bound 115)",
+      "url": "http://old.sztaki.hu/~keri/codes/"
+    }
+  ],
+  "verified_improvements": []
+}

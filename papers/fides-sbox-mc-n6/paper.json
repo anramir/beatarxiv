@@ -1,0 +1,88 @@
+{
+  "id": "fides-sbox-mc-n6",
+  "problem": {
+    "family": "fides-sbox-mc",
+    "params": {
+      "n": 6
+    }
+  },
+  "primary_doi": "10.5281/zenodo.25317709",
+  "title": "Multiplicative complexity of the Fides-96 6-bit APN S-box",
+  "authors": [
+    "Ivan Besevic"
+  ],
+  "published_date": "2026-12-17",
+  "category": "cs.CR",
+  "status": "open",
+  "difficulty": "accessible",
+  "summary": "Find an unrestricted {XOR, XNOR, AND, NOT} Boolean circuit computing the Fides-96 (CHES 2013) 6-bit APN S-box with at most 10 two-input AND gates. Ivan Besevic (Dec 2026, Zenodo 10.5281/zenodo.25317709) formally certified an 11-AND circuit for Dillon's 6-bit APN permutation and its input-affine equivalence to Fides-96 in Lean 4.",
+  "bound": {
+    "metric_name": "AND gates for the Fides-96 6-bit APN S-box",
+    "direction": "minimize",
+    "paper_baseline": 11,
+    "best_verified": 11,
+    "next_target": 10,
+    "baseline_label": "Ivan Besevic (Dec 2026, Zenodo 10.5281/zenodo.25317709, Lean 4 verified): 11 AND gates",
+    "target_description": "Exhibit a Boolean circuit over {XOR, XNOR, AND, NOT} computing the Fides-96 6-bit APN S-box using at most 10 two-input AND gates.",
+    "opposite_bound": 6,
+    "opposite_bound_label": "GF(2) linear independence of the 6 output bits modulo affine functions (nonlinear rank = 6)"
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "witness_format": "JSON object {\"inputs\": 6, \"gates\": [{\"op\": \"XOR\"|\"XNOR\"|\"AND\"|\"NOT\", \"in\": [wire_indices]}, ...], \"outputs\": [6 wire_indices]} where wires 0..5 are LSB-first input bits and outputs are LSB-first bits of the Fides-96 CHES 2013 6-bit S-box. metric_value is the count of AND gates.",
+    "witness_example": "data/baseline_and11.json"
+  },
+  "non_claims": [
+    "Allowing XNOR alongside XOR and NOT does not change multiplicative complexity because XNOR(a, b) = NOT(XOR(a, b)) adds zero AND gates.",
+    "The 11-AND baseline is converted from Besevic's MIT Gidney-AND Dillon (2010) circuit composed with the Lean-certified affine map to Fides CHES 2013 (uncomputation gates dropped in the classical DAG model).",
+    "The verifier checks exact truth-table equivalence across all 64 inputs and counts 2-input AND gates only; it does not enforce AND depth, total gate count, or side-channel masking security.",
+    "A verified circuit establishes an upper bound on multiplicative complexity only and is not journal peer review."
+  ],
+  "scouted_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-19"
+  },
+  "formalized_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-19"
+  },
+  "tags": [
+    "s-box",
+    "apn",
+    "fides",
+    "dillon",
+    "multiplicative-complexity",
+    "boolean-circuits",
+    "cryptography",
+    "accessible"
+  ],
+  "source_attribution": {
+    "origin": "Ivan Besevic, ivan-fr/crypto-quantum-aes-lean4 (dillon_2010_gidney_td3_11and_c1.json, MIT / Zenodo CC BY 4.0) composed with affine map to Fides CHES 2013",
+    "license": "MIT / CC BY 4.0; Apache-2.0 verifier",
+    "url": "https://github.com/ivan-fr/crypto-quantum-aes-lean4"
+  },
+  "sources": [
+    {
+      "kind": "doi",
+      "label": "Ivan Besevic (Dec 2026), Formally Verified Reversible Quantum Circuits for AES and Dillon 6-Bit APN S-Boxes in Lean 4 (11-AND circuit)",
+      "url": "https://doi.org/10.5281/zenodo.25317709",
+      "doi": "10.5281/zenodo.25317709"
+    },
+    {
+      "kind": "other",
+      "label": "ivan-fr/crypto-quantum-aes-lean4 (MIT): dillon_2010_gidney_td3_11and_c1.json and Lean affine equivalence proof",
+      "url": "https://github.com/ivan-fr/crypto-quantum-aes-lean4"
+    },
+    {
+      "kind": "doi",
+      "label": "B. Bilgin et al. (CHES 2013), Fides: Lightweight Authenticated Cipher with Side-Channel Resistance for Constrained Hardware",
+      "url": "https://doi.org/10.1007/978-3-642-40349-1_9",
+      "doi": "10.1007/978-3-642-40349-1_9"
+    }
+  ],
+  "verified_improvements": []
+}

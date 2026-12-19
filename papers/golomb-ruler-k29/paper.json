@@ -1,0 +1,86 @@
+{
+  "id": "golomb-ruler-k29",
+  "problem": {
+    "family": "golomb-ruler",
+    "params": {
+      "k": 29
+    }
+  },
+  "primary_doi": "10.1090/S0002-9947-1938-1501951-4",
+  "title": "Shortest 29-mark Golomb ruler: G(29) <= 623",
+  "authors": [
+    "James Singer",
+    "Tomas Rokicki",
+    "Gil Dogon"
+  ],
+  "published_date": "1938-05-01",
+  "category": "math.NT",
+  "status": "open",
+  "difficulty": "frontier",
+  "summary": "Find a 29-mark Golomb ruler (29 strictly increasing integers starting at 0 with all 406 pairwise differences distinct) of length at most 622. Optimal Golomb rulers are exhaustively proven through 28 marks (G(28) = 585, distributed.net OGR-28, Nov 2022), making k = 29 the first open order; the live best known length is 623 from Singer's projective plane construction over GF(29).",
+  "bound": {
+    "metric_name": "length of a 29-mark Golomb ruler",
+    "direction": "minimize",
+    "paper_baseline": 623,
+    "best_verified": 623,
+    "next_target": 622,
+    "baseline_label": "Singer (1938) projective plane construction over GF(29), confirmed live in Rokicki & Dogon's Golomb table: G(29) <= 623",
+    "target_description": "Exhibit 29 strictly increasing integers 0 = a_1 < a_2 < ... < a_29 <= 622 such that all 406 pairwise differences a_j - a_i are distinct.",
+    "opposite_bound": 586,
+    "opposite_bound_label": "Monotonicity G(29) >= G(28) + 1 = 586, where G(28) = 585 was proved optimal by distributed.net OGR-28 (Nov 2022)"
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "witness_format": "JSON object {\"k\": 29, \"marks\": [0, a_2, ..., a_29]} with exact keys 'k' and 'marks', 29 strictly increasing integers starting at 0 with all 406 pairwise differences distinct. metric_value is the length a_29.",
+    "witness_example": "data/baseline_len623.json"
+  },
+  "non_claims": [
+    "623 is the best known upper bound verified in Rokicki & Dogon's live table (cube20.org/golomb) on 2026-12-19, not a proven optimum.",
+    "The lower bound 586 is the elementary monotonicity consequence of distributed.net's OGR-28 optimality proof (G(28) = 585); sharper branch-and-bound lower bounds are not claimed here.",
+    "A verified 29-mark ruler certifies an upper bound on G(29) only and is not journal peer review."
+  ],
+  "scouted_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-19"
+  },
+  "formalized_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-19"
+  },
+  "tags": [
+    "golomb-rulers",
+    "sidon-sets",
+    "additive-combinatorics",
+    "number-theory",
+    "difference-sets",
+    "frontier"
+  ],
+  "source_attribution": {
+    "origin": "James Singer (1938), PG(2, 29) difference set over GF(29)[x]/(x^3 + x + 11), matching Rokicki & Dogon live table (29 -> 623)",
+    "license": "Public Domain (Singer 1938); Apache-2.0 verifier",
+    "url": "https://cube20.org/golomb/"
+  },
+  "sources": [
+    {
+      "kind": "doi",
+      "label": "J. Singer (1938), A theorem in finite projective geometry and some applications to number theory, Trans. Amer. Math. Soc. 43:377-385",
+      "url": "https://doi.org/10.1090/S0002-9947-1938-1501951-4",
+      "doi": "10.1090/S0002-9947-1938-1501951-4"
+    },
+    {
+      "kind": "other",
+      "label": "Tomas Rokicki & Gil Dogon, Golomb rulers live table (golomb-all-00 row 29: length 623, checked 2026-12-19)",
+      "url": "https://cube20.org/golomb/"
+    },
+    {
+      "kind": "oeis",
+      "label": "OEIS A003022: Length of shortest (optimal) Golomb ruler with n marks (exact through n = 28: 585)",
+      "url": "https://oeis.org/A003022"
+    }
+  ],
+  "verified_improvements": []
+}

@@ -1,0 +1,6 @@
+{
+  "description": "SHA-256 pin for the 11-AND FIDES-96 6-bit APN S-box circuit converted from Ivan Besevic's MIT-licensed dillon_2010_gidney_td3_11and_c1.json (Zenodo 10.5281/zenodo.25317709, CC BY 4.0) composed with the Lean-certified affine input map to FIDES CHES 2013.",
+  "files": {
+    "data/baseline_and11.json": "851673b7d1ba4d421c654425c7c49c0820c5892334a126747106f2fdcec04b26"
+  }
+}

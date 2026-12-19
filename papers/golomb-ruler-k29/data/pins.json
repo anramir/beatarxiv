@@ -1,0 +1,6 @@
+{
+  "description": "SHA-256 pin for the 29-mark Golomb ruler of length 623 from Singer's 1938 projective plane construction over GF(29) (Public Domain; matches Rokicki-Dogon live table entry 29 -> 623).",
+  "files": {
+    "data/baseline_len623.json": "82cb856be213b2e531269245d484881cb482fafe7d9aa1618307d7d49903c12a"
+  }
+}

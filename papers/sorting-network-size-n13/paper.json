@@ -1,0 +1,88 @@
+{
+  "id": "sorting-network-size-n13",
+  "problem": {
+    "family": "sorting-network-size",
+    "params": {
+      "n": 13
+    }
+  },
+  "title": "Minimum comparator count for a 13-channel sorting network: S(13) <= 45",
+  "authors": [
+    "Donald E. Knuth",
+    "Bert Dobbelaere"
+  ],
+  "published_date": "1998-05-04",
+  "category": "cs.DS",
+  "status": "open",
+  "difficulty": "frontier",
+  "summary": "Find a 13-channel sorting network using at most 44 compare-exchange gates (any depth), beating the long-standing upper bound S(13) <= 45 listed in Knuth's TAOCP Vol. 3 and Bert Dobbelaere's live sorting-network tables. Optimal size is proven through n = 12 (Harder 2020); for n = 13 the live bracket is 43 <= S(13) <= 45.",
+  "bound": {
+    "metric_name": "13-channel sorting network comparator count (size)",
+    "direction": "minimize",
+    "paper_baseline": 45,
+    "best_verified": 45,
+    "next_target": 44,
+    "baseline_label": "Knuth TAOCPv3 & Bert Dobbelaere SorterHunter live table: S(13) <= 45",
+    "target_description": "Exhibit a 13-channel comparator sequence of length at most 44 that sorts all 2^13 = 8,192 binary inputs.",
+    "opposite_bound": 43,
+    "opposite_bound_label": "Lower bound S(13) >= 43 from S(12) = 39 (Harder 2020) and incremental size bounds listed in Dobbelaere's live table"
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "witness_format": "JSON object {\"n\": 13, \"comparators\": [[u, v], ...]} with exact keys 'n' and 'comparators', where each comparator satisfies 0 <= u < v < 13. metric_value is the number of comparators.",
+    "witness_example": "data/baseline_size45.json"
+  },
+  "non_claims": [
+    "The verifier scores total comparator count (size) only, with no constraint on parallel depth.",
+    "S(13) <= 45 is the live best known upper bound as of 2026-12-19, not a proven optimum; S(13) is currently bracketed in [43, 45].",
+    "The verifier proves correctness across all permutations via the 0-1 principle by exhaustively checking all 2^13 = 8,192 binary inputs; it is not journal peer review."
+  ],
+  "scouted_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-19"
+  },
+  "formalized_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-19"
+  },
+  "tags": [
+    "sorting-networks",
+    "comparator-networks",
+    "algorithms",
+    "circuit-size",
+    "frontier"
+  ],
+  "source_attribution": {
+    "origin": "Bert Dobbelaere, bertdobbelaere/SorterHunter (Networks/Sorters/Sort_13_45_10.json, MIT License); upper bound 45 from Knuth TAOCP Vol. 3",
+    "license": "MIT; Apache-2.0 verifier",
+    "url": "https://github.com/bertdobbelaere/SorterHunter/blob/master/Networks/Sorters/Sort_13_45_10.json"
+  },
+  "sources": [
+    {
+      "kind": "other",
+      "label": "Bert Dobbelaere, Sorting Networks live table (n = 13: size range 43..45, checked 2026-12-19)",
+      "url": "https://bertdobbelaere.github.io/sorting_networks.html"
+    },
+    {
+      "kind": "other",
+      "label": "Bert Dobbelaere, SorterHunter repository (MIT): Networks/Sorters/Sort_13_45_10.json",
+      "url": "https://github.com/bertdobbelaere/SorterHunter"
+    },
+    {
+      "kind": "arxiv",
+      "label": "J. Harder (2020), Improving SAT-based Sorting Network Lower Bounds (proving S(11)=35, S(12)=39)",
+      "url": "https://arxiv.org/abs/2003.05966",
+      "arxiv_id": "2003.05966"
+    },
+    {
+      "kind": "oeis",
+      "label": "OEIS A003075: Minimal number of comparators for sorting n elements",
+      "url": "https://oeis.org/A003075"
+    }
+  ],
+  "verified_improvements": []
+}
