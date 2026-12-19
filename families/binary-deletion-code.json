@@ -1,0 +1,40 @@
+{
+  "family": "binary-deletion-code",
+  "title": "Maximum size of a binary t-deletion-correcting code",
+  "definition": "The maximum cardinality of a binary code C subset of {0, 1}^n capable of correcting up to t symbol deletions, equivalently a subset of {0, 1}^n such that no two distinct codewords share a common subsequence of length n - t.",
+  "params": [
+    {
+      "name": "n",
+      "description": "binary codeword length",
+      "minimum": 2
+    },
+    {
+      "name": "t",
+      "description": "number of deletions corrected",
+      "minimum": 1
+    }
+  ],
+  "constraints": [
+    {
+      "kind": "lt",
+      "param": "t",
+      "of": "n",
+      "note": "the number of corrected deletions t must be strictly smaller than the codeword length n"
+    }
+  ],
+  "msc": [
+    "94B25",
+    "94B65",
+    "05B40"
+  ],
+  "first_stated_in": {
+    "citation": "V. I. Levenshtein, Binary codes capable of correcting deletions, insertions, and reversals, Soviet Physics Doklady 10(8), pp. 707-710 (1966)",
+    "year": 1966,
+    "note": "Established the equivalence between t-deletion correction and disjoint length-(n-t) subsequence sets and derived asymptotic bounds for binary deletion codes.",
+    "reported_by": {
+      "contributor": "Alexander Richard Towell",
+      "handle": "queelius",
+      "date": "2026-12-19"
+    }
+  }
+}
