@@ -16,20 +16,20 @@
   ],
   "published_date": "2026-11-30",
   "category": "math.CO",
-  "status": "open",
+  "status": "closed",
   "difficulty": "stretch",
-  "summary": "Partition [1,82] into at most eight Sidon sets to certify SR(8) ≥ 83.",
+  "summary": "Closed at exact SR(8) = 83: Scott Stevens and Maksim Rakhmanov (Dec 2026, merged into authors' mraggi/sidon-ramsey-verification sr8/) provide both explicit 8-Sidon partitions of [1, 82] (SR(8) >= 83, beating baseline 82) and a dual-implementation C++ exact-cover proof of SR(8) <= 83.",
   "bound": {
     "metric_name": "Sidon–Ramsey lower bound",
     "direction": "maximize",
     "paper_baseline": 82,
-    "best_verified": 82,
+    "best_verified": 83,
     "next_target": 83,
     "baseline_label": "82, from a partition of [1,81]",
-    "target_description": "Partition [1,82] into at most eight Sidon sets to certify SR(8) ≥ 83.",
-    "opposite_bound": 86,
-    "opposite_bound_label": "86, Espinosa-García and Pellicer, Theorem 4.1",
-    "known_exact": false
+    "target_description": "Closed at exact SR(8) = 83: BeatArXiv verifies the 82-point partition locally (SR(8) >= 83), and mraggi/sidon-ramsey-verification sr8/ certifies SR(8) <= 83.",
+    "opposite_bound": 83,
+    "opposite_bound_label": "83, Scott Stevens & Maksim Rakhmanov (mraggi/sidon-ramsey-verification sr8/, dual C++ exact-cover proof merged 2026-12-16)",
+    "known_exact": true
   },
   "verification": {
     "kind": "executable-verifier",
@@ -65,6 +65,11 @@
       "kind": "other",
       "label": "Authors’ certificate 8.parts at pinned commit",
       "url": "https://github.com/mraggi/sidon-ramsey-verification/blob/6f2607208a3315d1db6bd29762575250f7f7c230/lower_partitions.json"
+    },
+    {
+      "kind": "other",
+      "label": "Scott Stevens & Maksim Rakhmanov, SR(8) = 83 supplement (mraggi/sidon-ramsey-verification PR #1, MIT, commit 7149da04)",
+      "url": "https://github.com/mraggi/sidon-ramsey-verification/tree/7149da04e11fa32d560aa5ab83647e19097e22d1/sr8"
     }
   ],
   "scouted_by": {
@@ -78,7 +83,23 @@
     "date": "2026-12-10"
   },
   "non_claims": [
-    "The pinned fixture verifies a published baseline, not a new bound or optimality proof."
+    "Closed at 83: verify.py replays the 82-point Sidon partition locally (SR(8) >= 83); the matching upper-bound proof SR(8) <= 83 in mraggi/sidon-ramsey-verification sr8/ is externally certified and not replayed here.",
+    "Independent confirmation: Maksim Rakhmanov communicated SR(8) = 83 on 2026-12-11, and Scott Stevens contributed the dual C++ exact-cover proof merged by Miguel Raggi on 2026-12-16."
+  ],
+  "literature_records": [
+    {
+      "author": "Scott Stevens and Maksim Rakhmanov",
+      "date": "2026-12-14",
+      "metric_value": 83,
+      "summary": "Explicit partition of [1, 82] into 8 Sidon sets (partition A in mraggi/sidon-ramsey-verification sr8/partitions.json, MIT license, merged 2026-12-16; independently found by M. Rakhmanov on 2026-12-11), proving SR(8) >= 83.",
+      "source_url": "https://github.com/mraggi/sidon-ramsey-verification/tree/7149da04e11fa32d560aa5ab83647e19097e22d1/sr8",
+      "artifact": "submissions/stevens_rakhmanov_83.json",
+      "reported_by": {
+        "contributor": "Alexander Richard Towell",
+        "handle": "queelius",
+        "date": "2026-12-19"
+      }
+    }
   ],
   "verified_improvements": []
 }

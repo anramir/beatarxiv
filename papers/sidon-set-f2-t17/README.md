@@ -1,4 +1,4 @@
-# Sidon sets in F_2^17: more than 279 points
+# Sidon sets in F_2^17: more than 288 points
 
 ## Problem
 
@@ -12,9 +12,14 @@ Small example in F_2^4: {0, 1, 2, 4, 8, 15} is a Sidon set (its 15 pairwise XORs
 - **Value:** with n = 9 the formula gives 256 + 22 + 1 = **279** in dimension 17. The paper states the formula, not this number.
 - **Context:** I. Czerwinski and A. Pott, *On large Sidon sets*, [arXiv:2411.12911v3](https://arxiv.org/abs/2411.12911v3), Table 2, lists 278 for dimension 17 (inverse-function row) and the upper bound 510.
 
+## Current verified record (Lane 2)
+
+- **Source:** Yassir Essai, *New Binary Sidon Set Lower Bounds (OEIS A394031), Exact [N, K, 5]_2 Linear Codes, and an Infinite Family in GF(2)^(4k+1)*, [PALOMAR-2026-12-07-000049-v1](https://data.palomar-registry.org/entries/PALOMAR-2026-12-07-000049-v1.json) (2026-12-07, MIT license; archived at [`PalomarArchive/axiom-archivist--sidon-a394031--721c4db02dd1`](https://github.com/PalomarArchive/axiom-archivist--sidon-a394031--721c4db02dd1/tree/97a2ce34611f7177ca19861ee8d165759ea84054)).
+- **Witness:** [`submissions/essai_288.json`](submissions/essai_288.json) holds **288** points in F_2^17 (`a394031_n17_m288_x3.txt`, also Lean 4 verified in Palomar Registry).
+
 ## Target
 
-Any Sidon set in F_2^17 with **280 or more** points.
+Any Sidon set in F_2^17 with **289 or more** points.
 
 ## What is pinned
 

@@ -17,15 +17,15 @@
   "category": "math.CO",
   "status": "beaten",
   "difficulty": "accessible",
-  "summary": "Beat the current verified 8-coloring of {1, ..., 534} avoiding monochromatic 3-term arithmetic progressions (W(8, 3) >= 535, Amaru Nov 2026; paper baseline 523 in arXiv:2611.22205) by exhibiting a valid 8-coloring of {1, ..., n} for n >= 535.",
+  "summary": "Beat the current verified 8-coloring of {1, ..., 567} avoiding monochromatic 3-term arithmetic progressions (W(8, 3) >= 568, Gusanidas Dec 2026; Amaru 535; paper baseline 523 in arXiv:2611.22205) by exhibiting a valid 8-coloring of {1, ..., n} for n >= 568.",
   "bound": {
     "metric_name": "W(8, 3) lower bound",
     "direction": "maximize",
     "paper_baseline": 523,
-    "best_verified": 535,
-    "next_target": 536,
+    "best_verified": 568,
+    "next_target": 569,
     "baseline_label": "arXiv:2611.22205: W(8, 3) >= 523 (coloring of length 522)",
-    "target_description": "Exhibit an explicit 8-coloring of {1, ..., n} with n >= 535 containing no monochromatic 3-term arithmetic progression, certifying W(8, 3) >= n + 1 >= 536."
+    "target_description": "Exhibit an explicit 8-coloring of {1, ..., n} with n >= 568 containing no monochromatic 3-term arithmetic progression, certifying W(8, 3) >= n + 1 >= 569."
   },
   "verification": {
     "kind": "executable-verifier",
@@ -73,6 +73,19 @@
         "contributor": "Alexander Richard Towell",
         "handle": "queelius",
         "date": "2026-12-10"
+      }
+    },
+    {
+      "author": "Gusanidas",
+      "date": "2026-12-10",
+      "metric_value": 568,
+      "summary": "Explicit 8-coloring of {1, ..., 567} with no monochromatic 3-term AP (van-der-waerden-8-3-lower-568 on Leaps in Bounds, MIT license), built in three layers mod 273 with CaDiCaL repair, proving W(8, 3) >= 568.",
+      "source_url": "https://github.com/daniel-munro/leaps-in-bounds/blob/2c31a220eb37ba71a8dc1e6a85135c487e6c778a/certificates/van-der-waerden/van-der-waerden-8-3-lower-568.yml",
+      "artifact": "submissions/gusanidas_568.json",
+      "reported_by": {
+        "contributor": "Alexander Richard Towell",
+        "handle": "queelius",
+        "date": "2026-12-19"
       }
     }
   ],
