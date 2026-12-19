@@ -254,8 +254,9 @@ def _render_contribution(
     details = "".join(f"<p>{escape(detail)}</p>" for detail in credit.details)
     links = "".join(f'<a href="{escape(url)}">{label}</a>' for label, url in credit.links)
     evidence = f'<div class="links">{links}</div>' if links else ""
+    kind_cls = " entry-beat" if credit.kind == Kind.BEAT else ""
     return (
-        '<li class="entry">'
+        f'<li class="entry{kind_cls}">'
         f'<div class="entry-meta"><span>{credit.kind.value[0]}</span>'
         f'<time datetime="{escape(credit.date)}">{escape(credit.date)}</time></div>'
         f'<h3>{heading}</h3><p class="record-id">{escape(identifier)}</p>'
@@ -267,38 +268,91 @@ PAGE_CSS = """
 * { box-sizing: border-box; }
 body {
   margin: 0; background: var(--bg); color: var(--text);
-  font: 1rem/1.6 system-ui, sans-serif;
+  border-top: 3px solid var(--accent);
+  font: 1rem/1.62 var(--sans);
+  -webkit-font-smoothing: antialiased;
 }
-main { margin: 0 auto; max-width: 54rem; padding: 2rem 1rem 4rem; overflow-wrap: anywhere; }
-a { color: var(--accent); text-underline-offset: .18em; }
-.back { display: flex; flex-wrap: wrap; gap: .35rem 1rem; margin-bottom: 1rem; font-weight: 650; }
+main { margin: 0 auto; max-width: 56rem; padding: 2rem 1.25rem 4.5rem; overflow-wrap: anywhere; }
+a { color: var(--accent); text-underline-offset: .2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 1.5px; }
+.back {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .35rem 1.1rem;
+  margin-bottom: 1.25rem; font-size: .9rem; font-weight: 600;
+}
+a.back { display: inline-flex; }
+a.back, .back a { text-decoration: none; color: var(--muted); }
+a.back:hover, .back a:hover { color: var(--accent); text-decoration: underline; }
 .hero {
-  padding: clamp(1.25rem, 5vw, 3rem); border: 1px solid var(--border);
-  border-radius: 1.25rem; background: linear-gradient(145deg, var(--bg-grad), var(--panel) 70%);
+  padding: clamp(1.4rem, 4vw, 2.5rem); border: 1px solid var(--border);
+  border-top: 3px solid var(--accent); border-radius: 12px;
+  background: var(--panel);
 }
 h1, h2, h3, p { margin: 0; }
-h1 { font-size: clamp(2rem, 6vw, 3.75rem); line-height: 1.1; letter-spacing: -.035em; }
-.handle, .record-id { color: var(--muted); font-family: ui-monospace, monospace; }
-.handle { margin-top: .35rem; }
-.affiliation, .bio { margin-top: .65rem; }
-.bio { max-width: 56ch; }
-.links { display: flex; flex-wrap: wrap; gap: .35rem 1rem; margin-top: .75rem; }
-.stats {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
-  gap: .75rem; margin: 1.5rem 0 0; padding-top: 1rem; border-top: 1px solid var(--border);
+h1, h2 { font-family: var(--serif); letter-spacing: -.018em; }
+h1 { font-size: clamp(2rem, 5vw, 3.1rem); line-height: 1.12; font-weight: 700; }
+h2 { font-size: 1.35rem; line-height: 1.25; font-weight: 700; }
+.handle, .record-id, time {
+  color: var(--muted); font-family: var(--mono); font-variant-numeric: tabular-nums;
 }
-.stats div { display: flex; flex-direction: column-reverse; justify-content: start; }
-.stats dt { color: var(--muted); font-size: .88rem; }
-.stats dd { margin: 0; font-size: 1.5rem; line-height: 1.25; font-weight: 700; }
-.history { margin-top: 2rem; }
-.record-list { display: grid; gap: .75rem; list-style: none; padding: 0; margin: .75rem 0 0; }
-.entry { background: var(--panel); border: 1px solid var(--border); border-radius: .75rem; padding: 1rem 1.25rem; }
-.entry-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .35rem 1rem; color: var(--muted); font-size: .85rem; }
-.entry-meta span { color: var(--accent); font-weight: 650; }
-.entry h3 { font-size: 1.1rem; margin-top: .25rem; }
-.entry p { margin-top: .25rem; }
-.record-id { font-size: .82rem; }
-.directory .stats { border: 0; padding-top: 0; margin-top: .75rem; }
+.handle { margin-top: .35rem; font-size: .92rem; }
+.affiliation, .bio { margin-top: .65rem; }
+.affiliation { color: var(--muted); font-size: .95rem; }
+.bio { max-width: 60ch; }
+.links { display: flex; flex-wrap: wrap; gap: .45rem .6rem; margin-top: .95rem; }
+.links a {
+  display: inline-flex; align-items: center; padding: .3rem .72rem;
+  border: 1px solid var(--border); border-radius: 6px;
+  background: var(--panel-alt); color: var(--text);
+  font-size: .84rem; font-weight: 550; text-decoration: none;
+  transition: border-color .15s, color .15s, background .15s;
+}
+.links a:hover { border-color: var(--accent); color: var(--accent); background: var(--panel); }
+.stats {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.1rem), 1fr));
+  gap: .8rem .9rem; margin: 1.45rem 0 0; padding-top: 1.15rem; border-top: 1px solid var(--border);
+}
+.stats div { display: flex; flex-direction: column-reverse; justify-content: start; gap: .18rem; }
+.stats dt {
+  color: var(--muted); font-size: .74rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .045em;
+}
+.stats dd {
+  margin: 0; font-size: 1.45rem; line-height: 1.2; font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.history { margin-top: 2.25rem; }
+.history ol, .record-list {
+  display: grid; gap: .8rem; list-style: none; padding: 0; margin: .85rem 0 0;
+}
+.entry {
+  background: var(--panel); border: 1px solid var(--border);
+  border-left: 3px solid var(--border); border-radius: 10px;
+  padding: 1.05rem 1.25rem;
+}
+.entry-beat { border-left-color: var(--accent-2); }
+.entry-lit { border-left-color: var(--accent); }
+.entry-meta {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: .35rem 1rem; color: var(--muted); font-size: .8rem;
+}
+.entry-meta span {
+  color: var(--accent); font-family: var(--mono); font-size: .74rem;
+  font-weight: 650; text-transform: uppercase; letter-spacing: .04em;
+}
+.entry-beat .entry-meta span { color: var(--accent-2); }
+.entry h3 {
+  font-size: 1.12rem; line-height: 1.3; margin-top: .32rem;
+  font-variant-numeric: tabular-nums;
+}
+.entry h3 a { color: var(--text); text-decoration: none; }
+.entry h3 a:hover { color: var(--accent); text-decoration: underline; }
+.entry p { margin-top: .35rem; font-size: .95rem; }
+.record-id { font-size: .8rem; margin-top: .2rem; }
+.directory h1 { margin-bottom: 1rem; }
+.directory .entry h2 { font-size: 1.25rem; }
+.directory .entry h2 a { color: var(--text); text-decoration: none; }
+.directory .entry h2 a:hover { color: var(--accent); text-decoration: underline; }
+.directory .stats { border: 0; padding-top: .25rem; margin-top: .65rem; }
 """
 
 
