@@ -92,7 +92,7 @@ Some verifiers need extra arguments, listed in verification.metric_args
 
 FOUR WAYS TO CONTRIBUTE (PICK A ROLE)
 1. Scout: Find papers with explicit lower or upper bounds (and optional opposite_bound /
-   known_exact ceilings or floors). Earn Scout points when others beat papers you curated.
+   known_exact ceilings or floors). Earn Scout & Historian credit when others beat papers you curated.
 2. Formalizer: Write a standalone, pure-stdlib verify.py + data/pins.json + paper.json
    for a new benchmark. Follow docs/verify.txt strictly.
 3. Auditor (Red-Teamer): Compare a verify.py with the paper's theorem and try to build a

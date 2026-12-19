@@ -17,13 +17,18 @@ from __future__ import annotations
 import argparse
 import html
 import json
-import math
 import sys
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from contributor_pages import contributor_handle, render_contributor_site
+from contributor_pages import (
+    active_record_index,
+    contributor_handle,
+    first_blood_index,
+    http_url,
+    render_contributor_site,
+)
 from fetch_research_notes import load_threads
 from problem_pages import render_problem_page
 from research_notes_ui import discussion_url, render_research_notes
@@ -209,80 +214,146 @@ def _source_ref(p: dict[str, Any]) -> tuple[str, str, str]:
     return p["id"], p["id"], p["source_attribution"]["url"]
 
 
-def compute_beat_points(baseline: float, metric_val: float, is_first_blood: bool) -> int:
-    """Normalized score: 100 base + 50 first-blood + up to 200 for relative log gain."""
-    pts = 100 + (50 if is_first_blood else 0)
-    if baseline > 0 and metric_val > 0 and metric_val != baseline:
-        rel = abs(math.log(metric_val / baseline))
-        pts += int(round(200.0 * min(1.0, rel)))
-    return pts
-
-
 def compute_leaderboards(papers: list[dict[str, Any]]) -> dict[str, list[dict[str, Any]]]:
     breakers: dict[str, dict[str, Any]] = {}
-    models: dict[str, dict[str, Any]] = {}
+    breaker_papers: dict[str, set[str]] = {}
+    recent_beats: list[tuple[str, bool, int, str, dict[str, Any]]] = []
+
     scouts: dict[str, dict[str, Any]] = {}
+    scout_curated_papers: dict[str, set[str]] = {}
+    scout_beaten_papers: dict[str, set[str]] = {}
+    scout_audited_papers: dict[str, set[str]] = {}
+
+    def ensure_scout(credit: dict[str, Any]) -> tuple[str, dict[str, Any]]:
+        key = credit["handle"].casefold()
+        row = scouts.setdefault(
+            key,
+            {
+                "contributor": credit["contributor"],
+                "handle": credit["handle"],
+                "beaten_by_others": 0,
+                "papers": 0,
+                "literature_recoveries": 0,
+                "audits": 0,
+            },
+        )
+        return key, row
 
     for p in papers:
-        sb = p.get("scouted_by")
-        scout_handle = sb["handle"] if isinstance(sb, dict) else None
-        if isinstance(sb, dict):
-            row = scouts.setdefault(
-                sb["handle"],
-                {"contributor": sb["contributor"], "handle": sb["handle"], "papers": 0, "beaten": 0, "points": 0},
-            )
-            row["papers"] += 1
-            row["points"] += 50  # base curation score
+        pid = p["id"]
+        b = p["bound"]
+        base = b["paper_baseline"]
+        direction = b.get("direction", "maximize")
+        imps = p.get("verified_improvements", [])
+        imp_handles = {imp["handle"].casefold() for imp in imps}
 
+        # Curators: scouted_by and/or formalized_by (count each distinct benchmark once per handle).
+        for role in ("scouted_by", "formalized_by"):
+            credit = p.get(role)
+            if isinstance(credit, dict):
+                key, _ = ensure_scout(credit)
+                scout_curated_papers.setdefault(key, set()).add(pid)
+                # Anti-gaming: only count beaten_by_others if beaten by a different handle.
+                if any(h != key for h in imp_handles):
+                    scout_beaten_papers.setdefault(key, set()).add(pid)
+
+        # Auditors: audited_by (count each distinct benchmark once per handle).
+        aud = p.get("audited_by")
+        if isinstance(aud, dict):
+            key, _ = ensure_scout(aud)
+            scout_audited_papers.setdefault(key, set()).add(pid)
+
+        # Literature recoveries: Lane 2 literature_records reported via reported_by.
         for rec in p.get("literature_records", []):
             rb = rec.get("reported_by")
             if isinstance(rb, dict):
-                rrow = scouts.setdefault(
-                    rb["handle"],
-                    {"contributor": rb["contributor"], "handle": rb["handle"], "papers": 0, "beaten": 0, "points": 0},
-                )
-                rrow["points"] += 75  # literature catch-up credit (does not inflate Breaker score)
+                _, rrow = ensure_scout(rb)
+                rrow["literature_recoveries"] += 1
 
-        base = p["bound"]["paper_baseline"]
-        imps = p.get("verified_improvements", [])
-        if imps and scout_handle and scout_handle in scouts:
-            # Anti-gaming: only award beaten-scout bonus if beaten by a different handle
-            if any(imp["handle"] != scout_handle for imp in imps):
-                scouts[scout_handle]["beaten"] += 1
-                scouts[scout_handle]["points"] += 100
+        fb_idx = first_blood_index(imps)
+        rec_idx = active_record_index(p)
 
-        first_blood_idx = (
-            min(range(len(imps)), key=lambda i: (str(imps[i].get("date") or "9999-99-99"), i))
-            if imps
-            else None
-        )
         for idx, imp in enumerate(imps):
-            is_fb = idx == first_blood_idx
-            pts = compute_beat_points(base, imp["metric_value"], is_fb)
             h = imp["handle"]
+            h_key = h.casefold()
+            is_fb = idx == fb_idx
+            is_rec = idx == rec_idx
             brow = breakers.setdefault(
-                h,
-                {"contributor": imp["contributor"], "handle": h, "beats": 0, "first_bloods": 0, "points": 0},
+                h_key,
+                {
+                    "contributor": imp["contributor"],
+                    "handle": h,
+                    "records_held": 0,
+                    "benchmarks_beaten": 0,
+                    "first_bloods": 0,
+                    "beats": 0,
+                },
             )
             brow["beats"] += 1
             if is_fb:
                 brow["first_bloods"] += 1
-            brow["points"] += pts
+            if is_rec:
+                brow["records_held"] += 1
+            breaker_papers.setdefault(h_key, set()).add(pid)
 
-            mname = imp.get("model") or "Human / Unspecified"
-            mrow = models.setdefault(
-                mname,
-                {"model": mname, "beats": 0, "first_bloods": 0, "points": 0},
-            )
-            mrow["beats"] += 1
-            if is_fb:
-                mrow["first_bloods"] += 1
-            mrow["points"] += pts
+            val = imp["metric_value"]
+            diff = val - base
+            delta_pct = (diff / abs(base) * 100.0) if base else None
+            recent_beats.append((
+                str(imp.get("date") or ""),
+                is_rec,
+                idx,
+                pid,
+                {
+                    "date": imp.get("date", ""),
+                    "paper_id": pid,
+                    "paper_title": p.get("title", pid),
+                    "contributor": imp["contributor"],
+                    "handle": h,
+                    "baseline": base,
+                    "metric_value": val,
+                    "direction": direction,
+                    "delta": diff,
+                    "delta_pct": delta_pct,
+                    "model": imp.get("model") or "Human / Unspecified",
+                    "code_url": http_url(imp.get("code_url")),
+                    "is_current_record": is_rec,
+                    "is_first_blood": is_fb,
+                },
+            ))
+
+    for h_key, brow in breakers.items():
+        brow["benchmarks_beaten"] = len(breaker_papers.get(h_key, set()))
+
+    for s_key, srow in scouts.items():
+        srow["papers"] = len(scout_curated_papers.get(s_key, set()))
+        srow["beaten_by_others"] = len(scout_beaten_papers.get(s_key, set()))
+        srow["audits"] = len(scout_audited_papers.get(s_key, set()))
+
+    recent_beats.sort(key=lambda item: (item[0], item[1], item[2], item[3]), reverse=True)
 
     return {
-        "breakers": sorted(breakers.values(), key=lambda r: (-r["points"], -r["beats"], r["handle"])),
-        "models": sorted(models.values(), key=lambda r: (-r["points"], -r["beats"], r["model"])),
-        "scouts": sorted(scouts.values(), key=lambda r: (-r["points"], -r["papers"], r["handle"])),
+        "breakers": sorted(
+            breakers.values(),
+            key=lambda r: (
+                -r["records_held"],
+                -r["benchmarks_beaten"],
+                -r["first_bloods"],
+                -r["beats"],
+                r["handle"].casefold(),
+            ),
+        ),
+        "recent_beats": [item[4] for item in recent_beats],
+        "scouts": sorted(
+            scouts.values(),
+            key=lambda r: (
+                -r["beaten_by_others"],
+                -r["papers"],
+                -r["literature_recoveries"],
+                -r["audits"],
+                r["handle"].casefold(),
+            ),
+        ),
     }
 
 
@@ -313,20 +384,25 @@ def update_readme_content(readme_text: str, table_md: str) -> str:
     return f"{before}{BEGIN_MARKER}\n\n{table_md}\n\n{END_MARKER}{after}"
 
 
-def _format_delta_badge(bound: dict[str, Any]) -> str:
-    base = bound["paper_baseline"]
-    best = bound["best_verified"]
-    direction = bound["direction"]
-    if best == base:
+def _format_num(v: int | float) -> str:
+    return f"{v:,}" if isinstance(v, int) and not isinstance(v, bool) else f"{v:g}"
+
+
+def _format_value_delta_badge(base: int | float, val: int | float, direction: str) -> str:
+    if val == base:
         return ""
-    diff = best - base
+    diff = val - base
     if direction == "maximize" and diff > 0:
         pct = (diff / abs(base) * 100.0) if base else 0.0
-        return f'<span class="delta-pill">+{diff:,} ({pct:.1f}%)</span>'
+        return f'<span class="delta-pill">+{_format_num(diff)} ({pct:.1f}%)</span>'
     if direction == "minimize" and diff < 0:
         pct = (abs(diff) / abs(base) * 100.0) if base else 0.0
-        return f'<span class="delta-pill">{diff:,} (-{pct:.1f}%)</span>'
+        return f'<span class="delta-pill">{_format_num(diff)} (-{pct:.1f}%)</span>'
     return ""
+
+
+def _format_delta_badge(bound: dict[str, Any]) -> str:
+    return _format_value_delta_badge(bound["paper_baseline"], bound["best_verified"], bound["direction"])
 
 
 def _mark_frontier_points(points: list[dict[str, Any]], direction: str, baseline: float) -> list[dict[str, Any]]:
@@ -642,29 +718,47 @@ def render_site_html(
         else '<div class="empty-board">No verified improvements recorded yet. Pick any paper below and open a PR.</div>'
     )
 
-    def _lb_bar(pts: int, max_pts: int) -> str:
-        pct = max(6, int(round(100.0 * pts / max_pts))) if max_pts > 0 and pts > 0 else 0
+    def _lb_bar(val: int, max_val: int) -> str:
+        pct = max(6, int(round(100.0 * val / max_val))) if max_val > 0 and val > 0 else 0
         return f'<div class="lb-bar-wrap"><div class="lb-bar" style="width:{pct}%"></div></div>'
 
-    max_b = max((r["points"] for r in lbs["breakers"]), default=1)
-    max_m = max((r["points"] for r in lbs["models"]), default=1)
-    max_s = max((r["points"] for r in lbs["scouts"]), default=1)
+    max_b = max((r["records_held"] for r in lbs["breakers"]), default=1)
+    max_s = max((r["beaten_by_others"] for r in lbs["scouts"]), default=1)
 
     breakers_rows = "".join(
         f"<tr><td>#{i}</td><td>{html.escape(r['contributor'])} ({_contributor_link(r['handle'])})</td>"
-        f"<td><strong>{r['points']}</strong>{_lb_bar(r['points'], max_b)}</td><td>{r['beats']}</td><td>{r['first_bloods']}</td></tr>"
+        f"<td><strong>{r['records_held']}</strong>{_lb_bar(r['records_held'], max_b)}</td>"
+        f"<td>{r['benchmarks_beaten']}</td><td>{r['first_bloods']}</td><td>{r['beats']}</td></tr>"
         for i, r in enumerate(lbs["breakers"], 1)
-    ) or '<tr><td colspan="5">No verified beats yet.</td></tr>'
-    models_rows = "".join(
-        f"<tr><td>#{i}</td><td>{html.escape(r['model'])}</td><td><strong>{r['points']}</strong>{_lb_bar(r['points'], max_m)}</td>"
-        f"<td>{r['beats']}</td><td>{r['first_bloods']}</td></tr>"
-        for i, r in enumerate(lbs["models"], 1)
-    ) or '<tr><td colspan="5">No model-attributed beats yet.</td></tr>'
+    ) or '<tr><td colspan="6">No verified beats yet.</td></tr>'
+
+    recent_rows_list: list[str] = []
+    for r in lbs["recent_beats"]:
+        pid = html.escape(r["paper_id"])
+        rec_badge = ' <span class="badge status-beaten">record</span>' if r["is_current_record"] else ""
+        delta_pill = _format_value_delta_badge(r["baseline"], r["metric_value"], r["direction"])
+        code_link = (
+            f' <a class="action-link" href="{html.escape(r["code_url"])}" target="_blank" rel="noopener noreferrer">Code</a>'
+            if r["code_url"]
+            else ""
+        )
+        recent_rows_list.append(
+            "<tr>"
+            f"<td><code>{html.escape(r['date'])}</code></td>"
+            f"<td>{html.escape(r['contributor'])} ({_contributor_link(r['handle'])})</td>"
+            f'<td><a href="problems/{pid}/"><code>{pid}</code></a>{rec_badge}</td>'
+            f"<td>{html.escape(str(r['baseline']))} &rarr; <strong>{html.escape(str(r['metric_value']))}</strong>{delta_pill}</td>"
+            f"<td>{html.escape(r['model'])}{code_link}</td>"
+            "</tr>"
+        )
+    recent_rows = "".join(recent_rows_list) or '<tr><td colspan="5">No verified beats yet.</td></tr>'
+
     scouts_rows = "".join(
         f"<tr><td>#{i}</td><td>{html.escape(r['contributor'])} ({_contributor_link(r['handle'])})</td>"
-        f"<td><strong>{r['points']}</strong>{_lb_bar(r['points'], max_s)}</td><td>{r['papers']}</td><td>{r['beaten']}</td></tr>"
+        f"<td><strong>{r['beaten_by_others']}</strong>{_lb_bar(r['beaten_by_others'], max_s)}</td>"
+        f"<td>{r['papers']}</td><td>{r['literature_recoveries']}</td><td>{r['audits']}</td></tr>"
         for i, r in enumerate(lbs["scouts"], 1)
-    ) or '<tr><td colspan="5">No scout attributions yet.</td></tr>'
+    ) or '<tr><td colspan="6">No scout or historian attributions yet.</td></tr>'
 
     cat_buttons = ['<button class="filter-btn active" data-filter-group="cat" data-value="all">All Categories</button>']
     for c in cats:
@@ -1094,17 +1188,17 @@ def render_site_html(
         <h2>Leaderboards</h2>
         <div class="filters" style="margin-bottom:0.85rem;">
           <button class="tab-btn active" data-tab="breakers">Breakers</button>
-          <button class="tab-btn" data-tab="models">Models &amp; Toolchains</button>
-          <button class="tab-btn" data-tab="scouts">Scouts</button>
+          <button class="tab-btn" data-tab="recent">Recent Verified Beats</button>
+          <button class="tab-btn" data-tab="scouts">Scouts &amp; Historians</button>
         </div>
         <div class="lb-panel" id="lb-breakers">
-          <div class="table-wrap"><table><thead><tr><th>Rank</th><th>Contributor</th><th>Points</th><th>Beats</th><th>First Bloods</th></tr></thead><tbody>{breakers_rows}</tbody></table></div>
+          <div class="table-wrap"><table><thead><tr><th>Rank</th><th>Contributor</th><th>Records Held</th><th>Benchmarks Beaten</th><th>First Bloods</th><th>Total Beats</th></tr></thead><tbody>{breakers_rows}</tbody></table></div>
         </div>
-        <div class="lb-panel hidden" id="lb-models">
-          <div class="table-wrap"><table><thead><tr><th>Rank</th><th>Model / Toolchain</th><th>Points</th><th>Beats</th><th>First Bloods</th></tr></thead><tbody>{models_rows}</tbody></table></div>
+        <div class="lb-panel hidden" id="lb-recent">
+          <div class="table-wrap"><table><thead><tr><th>Date</th><th>Contributor</th><th>Benchmark</th><th>Delta (Baseline &rarr; Value)</th><th>Method / Toolchain</th></tr></thead><tbody>{recent_rows}</tbody></table></div>
         </div>
         <div class="lb-panel hidden" id="lb-scouts">
-          <div class="table-wrap"><table><thead><tr><th>Rank</th><th>Scout</th><th>Points</th><th>Papers Curated</th><th>Beaten by Others</th></tr></thead><tbody>{scouts_rows}</tbody></table></div>
+          <div class="table-wrap"><table><thead><tr><th>Rank</th><th>Scout / Historian</th><th>Beaten by Others</th><th>Papers Curated</th><th>Literature Recoveries</th><th>Audits</th></tr></thead><tbody>{scouts_rows}</tbody></table></div>
         </div>
       </section>
 
