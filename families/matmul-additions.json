@@ -1,0 +1,32 @@
+{
+  "family": "matmul-additions",
+  "title": "Minimum additions in an exact rank-r matrix multiplication scheme",
+  "definition": "Minimize the total number of binary additions and subtractions in a straight-line bilinear algorithm over Z (standard basis, valid over every non-commutative ring) that multiplies an m x n matrix A by an n x p matrix B using exactly r bilinear products M_k = P_k * Q_k.",
+  "params": [
+    {
+      "name": "m",
+      "description": "rows of A and C",
+      "minimum": 1
+    },
+    {
+      "name": "n",
+      "description": "columns of A and rows of B",
+      "minimum": 1
+    },
+    {
+      "name": "p",
+      "description": "columns of B and C",
+      "minimum": 1
+    },
+    {
+      "name": "r",
+      "description": "number of bilinear products (rank)",
+      "minimum": 1
+    }
+  ],
+  "msc": [
+    "68Q25",
+    "15A69",
+    "65Y20"
+  ]
+}

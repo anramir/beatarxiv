@@ -1,0 +1,6 @@
+{
+  "description": "SHA-256 pin for Greg Sidebottom's Apache-2.0 55-addition rank-23 3x3 matrix multiplication straight-line program (arXiv:2610.27451, Zenodo 10.5281/zenodo.21240904, i19-55adds-slp.txt).",
+  "files": {
+    "data/baseline_adds55.json": "728d2aa75a3f2b946526653e32d81282edec87103fd44a3c3f5341c67f193edb"
+  }
+}

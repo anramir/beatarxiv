@@ -1,0 +1,83 @@
+{
+  "id": "covering-design-v36-k6-t2",
+  "problem": {
+    "family": "covering-design",
+    "params": {
+      "v": 36,
+      "k": 6,
+      "t": 2
+    }
+  },
+  "title": "One-fold covering design C(36, 6, 2) <= 46",
+  "authors": [
+    "Arhan Canli"
+  ],
+  "published_date": "2026-11-05",
+  "category": "math.CO",
+  "status": "open",
+  "difficulty": "accessible",
+  "summary": "Find a (36, 6, 2) covering design using at most 45 blocks of size 6 on 36 points such that every one of the 630 pairs appears in at least one block. Arhan Canli (Quantavane, Nov 2026) improved the upper bound from 47 to 46 with a Lean-4 kernel-verified design; the Schonheim bound plus non-existence of an affine plane of order 6 forces C(36, 6, 2) >= 43.",
+  "bound": {
+    "metric_name": "C(36, 6, 2) covering design block count",
+    "direction": "minimize",
+    "paper_baseline": 46,
+    "best_verified": 46,
+    "next_target": 45,
+    "baseline_label": "Arhan Canli / Quantavane (Nov 2026, Lean 4 verified): C(36, 6, 2) <= 46 (previous 47)",
+    "target_description": "Exhibit at most 45 distinct 6-element subsets of {1, ..., 36} such that every 2-element subset lies in at least one block.",
+    "opposite_bound": 43,
+    "opposite_bound_label": "Schonheim bound ceil(36/6 * ceil(35/5)) = 42, plus non-existence of an affine plane of order 6 (Tarry 1900) rules out 42 blocks"
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "witness_format": "JSON object {\"v\": 36, \"k\": 6, \"t\": 2, \"blocks\": [[p1, ..., p6], ...]} with distinct 6-element subsets of {1, ..., 36}. metric_value is the number of blocks.",
+    "witness_example": "data/baseline_b46.json"
+  },
+  "non_claims": [
+    "46 is the best upper bound found on 2026-12-19, not a proven minimum. A 2026 SAT/DRAT study (Yildiz & Urgen) reports C(36, 6, 2) >= 44 (not replayed here); opposite_bound gives the classical bound 43.",
+    "Only exact one-fold pair coverings (t = 2, m = 2) on 36 points with block size 6 are scored here.",
+    "A verified covering design certifies an upper bound on C(36, 6, 2) only and is not journal peer review."
+  ],
+  "scouted_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-19"
+  },
+  "formalized_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-19"
+  },
+  "tags": [
+    "covering-designs",
+    "combinatorial-designs",
+    "set-cover",
+    "combinatorics",
+    "accessible"
+  ],
+  "source_attribution": {
+    "origin": "Arhan Canli / Quantavane, arhancanli/quantavane-lean-records (covering/cov/C_36_6_2_46.lean, CC BY 4.0)",
+    "license": "CC BY 4.0; Apache-2.0 verifier",
+    "url": "https://github.com/arhancanli/quantavane-lean-records/blob/main/covering/cov/C_36_6_2_46.lean"
+  },
+  "sources": [
+    {
+      "kind": "other",
+      "label": "Arhan Canli / Quantavane (Nov 2026), Lean-checked covering design C(36, 6, 2) <= 46 (CC BY 4.0)",
+      "url": "https://github.com/arhancanli/quantavane-lean-records/blob/main/covering/cov/C_36_6_2_46.lean"
+    },
+    {
+      "kind": "other",
+      "label": "Arhan Canli / Quantavane covering design records table (C(36, 6, 2): 47 -> 46, uploaded 2026-11-05)",
+      "url": "https://github.com/arhancanli/quantavane-covering-records"
+    },
+    {
+      "kind": "other",
+      "label": "Covering Repository (tracking updates beyond La Jolla Covering Repository)",
+      "url": "https://coveringrepository.com/"
+    }
+  ],
+  "verified_improvements": []
+}

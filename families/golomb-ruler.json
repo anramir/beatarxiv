@@ -1,0 +1,16 @@
+{
+  "family": "golomb-ruler",
+  "title": "Shortest Golomb ruler with k marks",
+  "definition": "Minimize the length a_k of a strictly increasing sequence of k non-negative integers 0 = a_1 < a_2 < ... < a_k (a Golomb ruler, or 1-row difference triangle set) such that all k(k-1)/2 pairwise differences a_j - a_i (i < j) are distinct.",
+  "params": [
+    {
+      "name": "k",
+      "description": "number of marks",
+      "minimum": 2
+    }
+  ],
+  "msc": [
+    "11B75",
+    "05B10"
+  ]
+}

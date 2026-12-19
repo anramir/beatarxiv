@@ -1,0 +1,83 @@
+{
+  "id": "matmul-additions-m3-n3-p3-r23",
+  "problem": {
+    "family": "matmul-additions",
+    "params": {
+      "m": 3,
+      "n": 3,
+      "p": 3,
+      "r": 23
+    }
+  },
+  "arxiv_id": "2610.27451",
+  "arxiv_url": "https://arxiv.org/abs/2610.27451",
+  "primary_doi": "10.5281/zenodo.21240904",
+  "title": "A 55-Addition Rank-23 Scheme for 3x3 Matrix Multiplication via Exact Two-Sided Minimization",
+  "authors": [
+    "Greg Sidebottom"
+  ],
+  "published_date": "2026-10-20",
+  "category": "cs.SC",
+  "status": "open",
+  "difficulty": "frontier",
+  "summary": "Find a standard-basis straight-line bilinear algorithm over Z (valid over every non-commutative ring) that multiplies two 3x3 matrices using at most 23 multiplications and at most 54 binary additions/subtractions, beating Greg Sidebottom's 55-addition scheme (arXiv:2610.27451, Oct 2026, improving Sun's 56-addition record).",
+  "bound": {
+    "metric_name": "additions in a rank-<=23 3x3 matrix multiplication scheme over Z",
+    "direction": "minimize",
+    "paper_baseline": 55,
+    "best_verified": 55,
+    "next_target": 54,
+    "baseline_label": "arXiv:2610.27451 (Greg Sidebottom, Oct 2026, Zenodo 10.5281/zenodo.21240904): 55 additions (13 A + 14 B + 28 C)",
+    "target_description": "Exhibit a straight-line bilinear program multiplying two 3x3 matrices over Z (non-commutative order preserved) with at most 23 multiplications and at most 54 binary add/sub operations."
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "witness_format": "JSON object {\"m\": 3, \"n\": 3, \"p\": 3, \"rank\": 23, \"instructions\": [...]} where each instruction has op in {\"add\", \"sub\", \"mul\", \"copy\", \"zero\"} defining symbols from inputs a11..a33, b11..b33 to outputs C11..C33. metric_value is the count of add/sub instructions.",
+    "witness_example": "data/baseline_adds55.json"
+  },
+  "non_claims": [
+    "Only standard-basis exact non-commutative 3x3 schemes over Z (no change of basis or commutativity) are scored here; alternative-basis schemes (e.g. 51 additions in arXiv:2611.12907) solve a different problem.",
+    "Free unary negation and wire copying (copy/zero) do not count as additions; scalar multiplication by integers other than +-1 must be built explicitly from additions.",
+    "55 additions is the best published standard-basis rank-23 count found on 2026-12-19, not a proven lower bound; a verified straight-line program establishes an upper bound only and is not journal peer review."
+  ],
+  "scouted_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-19"
+  },
+  "formalized_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-19"
+  },
+  "tags": [
+    "matrix-multiplication",
+    "bilinear-complexity",
+    "additive-complexity",
+    "symbolic-computation",
+    "straight-line-programs",
+    "frontier"
+  ],
+  "source_attribution": {
+    "origin": "Greg Sidebottom, arXiv:2610.27451 (Oct 2026) and Zenodo 10.5281/zenodo.21240904 (i19-55adds-slp.txt, Apache-2.0)",
+    "license": "Apache-2.0",
+    "url": "https://doi.org/10.5281/zenodo.21240904"
+  },
+  "sources": [
+    {
+      "kind": "arxiv",
+      "label": "Greg Sidebottom (Oct 2026), A 55-Addition Rank-23 Scheme for 3x3 Matrix Multiplication via Exact Two-Sided Minimization",
+      "url": "https://arxiv.org/abs/2610.27451",
+      "arxiv_id": "2610.27451"
+    },
+    {
+      "kind": "doi",
+      "label": "Zenodo artifact package (Apache-2.0): i19-55adds-slp.txt, verifier, and Lean 4 proof",
+      "url": "https://doi.org/10.5281/zenodo.21240904",
+      "doi": "10.5281/zenodo.21240904"
+    }
+  ],
+  "verified_improvements": []
+}

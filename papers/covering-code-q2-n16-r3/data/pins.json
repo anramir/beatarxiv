@@ -1,0 +1,6 @@
+{
+  "description": "SHA-256 pin for Arhan Canli / Quantavane's CC BY 4.0 Lean-verified 180-word binary covering code for K_2(16, 3) (K16_3X_1030084787_M180.txt, Dec 2026).",
+  "files": {
+    "data/baseline_m180.json": "9b0d7b2c061191a119d5d3534160786333ec9e907892da35d817bc3ac14056eb"
+  }
+}

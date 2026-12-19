@@ -1,0 +1,37 @@
+{
+  "family": "covering-design",
+  "title": "One-fold covering designs: minimum block count C(v,k,t)",
+  "definition": "A one-fold covering design is a collection of distinct k-element blocks on a v-point ground set such that every t-element subset lies in at least one block. C(v,k,t) is the least possible number of blocks. The benchmark scores explicit block lists, not packings or multiple coverings.",
+  "params": [
+    {
+      "name": "v",
+      "description": "ground set size",
+      "minimum": 1
+    },
+    {
+      "name": "k",
+      "description": "block size",
+      "minimum": 1
+    },
+    {
+      "name": "t",
+      "description": "size of each subset to cover",
+      "minimum": 1
+    }
+  ],
+  "constraints": [
+    {
+      "kind": "lte",
+      "param": "t",
+      "of": "k"
+    },
+    {
+      "kind": "lte",
+      "param": "k",
+      "of": "v"
+    }
+  ],
+  "msc": [
+    "05B40"
+  ]
+}

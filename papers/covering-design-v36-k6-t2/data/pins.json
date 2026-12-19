@@ -1,0 +1,6 @@
+{
+  "description": "SHA-256 pin for Arhan Canli / Quantavane's CC BY 4.0 Lean-verified 46-block (36, 6, 2) covering design (C_36_6_2_46.lean, Nov 2026).",
+  "files": {
+    "data/baseline_b46.json": "f1d8c531f929fd5b1ef8fa09f0d0b86c84fc2efdc8dea889798261e0fc66c686"
+  }
+}
