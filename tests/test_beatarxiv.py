@@ -138,7 +138,7 @@ def test_site_themes_leaderboards_and_og_tags(built_site: Path) -> None:
         'value="catppuccin-mocha"',
         'value="tokyo-night"',
         'id="lb-breakers"',
-        'id="lb-models"',
+        'id="lb-recent"',
         'id="lb-scouts"',
         'id="progression-svg"',
         'id="progression-select"',
@@ -223,12 +223,14 @@ def test_compute_leaderboards_scout_anti_gaming() -> None:
         {
             "id": "p-self",
             "status": "beaten",
-            "bound": {"direction": "maximize", "paper_baseline": 10},
+            "bound": {"direction": "maximize", "paper_baseline": 10, "best_verified": 20},
             "scouted_by": {"contributor": "Alice", "handle": "alice", "date": "2026-12-08"},
+            "formalized_by": {"contributor": "Alice", "handle": "alice", "date": "2026-12-08"},
+            "audited_by": {"contributor": "Carol", "handle": "carol", "date": "2026-12-08"},
             "verified_improvements": [
                 {
                     "contributor": "Alice",
-                    "handle": "alice",
+                    "handle": "Alice",
                     "model": "solver-a",
                     "metric_value": 20,
                     "date": "2026-12-09",
@@ -238,7 +240,7 @@ def test_compute_leaderboards_scout_anti_gaming() -> None:
         {
             "id": "p-other",
             "status": "beaten",
-            "bound": {"direction": "maximize", "paper_baseline": 10},
+            "bound": {"direction": "maximize", "paper_baseline": 10, "best_verified": 20},
             "scouted_by": {"contributor": "Alice", "handle": "alice", "date": "2026-12-08"},
             "verified_improvements": [
                 {
@@ -253,9 +255,135 @@ def test_compute_leaderboards_scout_anti_gaming() -> None:
     ]
     lb = build_site.compute_leaderboards(papers)
     scouts = {row["handle"]: row for row in lb["scouts"]}
-    assert scouts["alice"]["papers"] == 2
-    assert scouts["alice"]["beaten"] == 1
-    assert scouts["alice"]["points"] == 200  # 2 * 50 + 1 * 100
+    assert scouts["alice"]["papers"] == 2  # scouted + formalized on p-self counted once
+    assert scouts["alice"]["beaten_by_others"] == 1  # self-beating p-self ignored (case-insensitive)
+    assert scouts["alice"]["literature_recoveries"] == 0
+    assert scouts["alice"]["audits"] == 0
+    assert scouts["carol"]["audits"] == 1
+    assert scouts["carol"]["papers"] == 0
+
+
+def test_compute_leaderboards_record_first_beats_drip_feeding() -> None:
+    sys.path.insert(0, str(REPO_ROOT / "scripts"))
+    import build_site
+
+    assert not hasattr(build_site, "compute_beat_points")
+
+    papers = [
+        {
+            "id": "p-drip",
+            "title": "Drip Benchmark",
+            "status": "beaten",
+            "bound": {"direction": "maximize", "paper_baseline": 100, "best_verified": 106},
+            "verified_improvements": [
+                {
+                    "contributor": "Dripper",
+                    "handle": "dripper",
+                    "model": "tiny-step",
+                    "metric_value": 100 + step,
+                    "date": f"2026-12-0{step}",
+                }
+                for step in range(1, 7)
+            ],
+        },
+        {
+            "id": "p-rec-1",
+            "title": "Record Benchmark 1",
+            "status": "beaten",
+            "bound": {"direction": "minimize", "paper_baseline": 100, "best_verified": 62},
+            "verified_improvements": [
+                {
+                    "contributor": "Record Holder",
+                    "handle": "holder",
+                    "model": "sat-solver",
+                    "metric_value": 62,
+                    "date": "2026-12-10",
+                    "code_url": "https://github.com/example/solver",
+                }
+            ],
+        },
+        {
+            "id": "p-rec-2",
+            "title": "Record Benchmark 2",
+            "status": "beaten",
+            "bound": {"direction": "maximize", "paper_baseline": 50, "best_verified": 80},
+            "verified_improvements": [
+                {
+                    "contributor": "First",
+                    "handle": "first",
+                    "model": "greedy",
+                    "metric_value": 60,
+                    "date": "2026-12-08",
+                },
+                {
+                    "contributor": "Record Holder",
+                    "handle": "holder",
+                    "model": "exact-search",
+                    "metric_value": 80,
+                    "date": "2026-12-11",
+                    "code_url": "javascript:alert(1)",
+                },
+            ],
+        },
+        {
+            "id": "p-lit-held",
+            "title": "Literature Held Benchmark",
+            "status": "beaten",
+            "bound": {"direction": "minimize", "paper_baseline": 93, "best_verified": 71},
+            "literature_records": [
+                {
+                    "author": "Published Author",
+                    "date": "2025-05-01",
+                    "metric_value": 71,
+                    "summary": "Published bound",
+                    "reported_by": {"contributor": "Historian", "handle": "historian", "date": "2026-12-10"},
+                }
+            ],
+            "verified_improvements": [
+                {
+                    "contributor": "Dripper",
+                    "handle": "dripper",
+                    "model": "older-attempt",
+                    "metric_value": 77,
+                    "date": "2026-12-01",
+                }
+            ],
+        },
+    ]
+
+    lb = build_site.compute_leaderboards(papers)
+    breakers = lb["breakers"]
+    assert [r["handle"] for r in breakers] == ["holder", "dripper", "first"]
+
+    holder = breakers[0]
+    assert holder["records_held"] == 2
+    assert holder["benchmarks_beaten"] == 2
+    assert holder["first_bloods"] == 1
+    assert holder["beats"] == 2
+
+    dripper = breakers[1]
+    assert dripper["records_held"] == 1  # p-lit-held does NOT grant records_held
+    assert dripper["benchmarks_beaten"] == 2
+    assert dripper["first_bloods"] == 2
+    assert dripper["beats"] == 7
+
+    first = breakers[2]
+    assert first["records_held"] == 0
+    assert first["benchmarks_beaten"] == 1
+    assert first["first_bloods"] == 1
+    assert first["beats"] == 1
+
+    scouts = {r["handle"]: r for r in lb["scouts"]}
+    assert scouts["historian"]["literature_recoveries"] == 1
+
+    # Recent verified beats sorted latest-first with safe code_url filtering
+    recent = lb["recent_beats"]
+    assert recent[0]["paper_id"] == "p-rec-2"
+    assert recent[0]["metric_value"] == 80
+    assert recent[0]["is_current_record"] is True
+    assert recent[0]["code_url"] is None  # javascript: rejected
+    assert recent[1]["paper_id"] == "p-rec-1"
+    assert recent[1]["code_url"] == "https://github.com/example/solver"
 
 
 def test_validate_paper_rejects_invalid_scouted_by() -> None:
@@ -582,7 +710,9 @@ def test_problem_first_doi_sources_and_literature_lane() -> None:
 
     lb = build_site.compute_leaderboards([prob])
     scouts = {r["handle"]: r for r in lb["scouts"]}
-    assert scouts["alice"]["points"] == 75
+    assert scouts["alice"]["literature_recoveries"] == 1
+    assert scouts["bob"]["papers"] == 1
+    assert scouts["carol"]["audits"] == 1
     assert "alice" not in {r["handle"] for r in lb["breakers"]}
     html_out = build_site.render_site_html([prob])
     assert "DOI:10.5281/zenodo.1234567" in html_out
@@ -1249,3 +1379,52 @@ def test_difficulty_and_code_url_validation_and_rendering(built_site: Path) -> N
 
     # robots.txt generated for crawlers and agents
     assert (built_site / "robots.txt").read_text(encoding="utf-8") == "User-agent: *\nAllow: /\n"
+
+
+def test_verified_bound_improvements_board_sorted_newest_first(built_site: Path) -> None:
+    import re
+
+    html_text = (built_site / "index.html").read_text(encoding="utf-8")
+    board_section = html_text.split('id="board"', 1)[1].split("</section>", 1)[0]
+    row_dates = re.findall(r"<td><code>(\d{4}-\d{2}-\d{2})</code></td>", board_section)
+    assert len(row_dates) >= 2
+    assert row_dates == sorted(row_dates, reverse=True), f"board rows not newest-first: {row_dates}"
+
+    # Verify exact (date, paper_id) descending ordering on a synthetic multi-paper fixture
+    def _paper(pid: str, date: str, val: int) -> dict:
+        return {
+            "id": pid,
+            "arxiv_id": "2612.00001",
+            "title": pid,
+            "authors": ["Author"],
+            "published_date": "2026-12-01",
+            "category": "math.CO",
+            "status": "beaten",
+            "summary": "Demo.",
+            "bound": {
+                "metric_name": "n",
+                "direction": "maximize",
+                "paper_baseline": 1,
+                "best_verified": val,
+                "next_target": val + 1,
+                "baseline_label": "Baseline 1",
+                "target_description": "Beat baseline.",
+            },
+            "verification": {"kind": "executable-verifier", "verifier": "verify.py"},
+            "tags": ["demo"],
+            "source_attribution": {"origin": "x", "license": "MIT", "url": "https://example.org"},
+            "verified_improvements": [
+                {"contributor": "Tester", "handle": "tester", "date": date, "metric_value": val, "summary": f"Beat {val} on {pid}", "artifact": "submissions/a.json"}
+            ],
+        }
+
+    rendered = build_site.render_site_html(
+        [_paper("alpha-old", "2026-12-10", 10), _paper("beta-new", "2026-12-18", 96), _paper("zeta-new", "2026-12-18", 2403)]
+    )
+    syn_board = rendered.split('id="board"', 1)[1].split("</section>", 1)[0]
+    tbody = re.findall(r"<tbody>(.*?)</tbody>", syn_board, flags=re.S)[0]
+    tr_list = re.findall(r"<tr>(.*?)</tr>", tbody, flags=re.S)
+    assert len(tr_list) == 3
+    assert "Beat 2403 on zeta-new" in tr_list[0]
+    assert "Beat 96 on beta-new" in tr_list[1]
+    assert "Beat 10 on alpha-old" in tr_list[2]
