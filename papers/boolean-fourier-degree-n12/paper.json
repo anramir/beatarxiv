@@ -12,20 +12,21 @@
   ],
   "published_date": "2026-11-29",
   "category": "math.CO",
-  "status": "open",
+  "status": "closed",
   "difficulty": "frontier",
-  "summary": "Find a 12-variable Boolean function whose normalized singleton Fourier sum exceeds its square-root degree. The published finite audit leaves only degree five with singleton sum 9/4.",
+  "summary": "Closed at exact L^2/d = 1 (465,064,427,520): exact rational Terwilliger-RLT dual certificates (Towell 2026, DOI 10.5281/zenodo.25431297) prove A(12, 5) <= 35/16 < sqrt(5), showing the dictator baseline is strictly optimal for all n <= 12.",
   "bound": {
     "metric_name": "Scaled squared singleton Fourier sum / degree",
     "direction": "maximize",
     "paper_baseline": 465064427520,
     "best_verified": 465064427520,
-    "next_target": 470877732864,
+    "next_target": 465064427520,
     "target_step": 5813305344,
-    "opposite_bound": 470877732864,
+    "opposite_bound": 465064427520,
     "baseline_label": "Towell, Family 192 finite audit, dictator ratio 1",
-    "target_description": "Submit a twelve-variable Boolean truth table of degree five with singleton absolute sum 9/4 (squared ratio 81/80).",
-    "opposite_bound_label": "Towell’s exact dual certificates and Boolean granularity give the squared ratio upper bound 81/80."
+    "target_description": "Closed at exact L^2/d = 1 (465,064,427,520): Towell (DOI 10.5281/zenodo.25431297) certifies A(12, 5) <= 35/16 < sqrt(5) and strict dictator uniqueness for n <= 12 via exact Terwilliger-RLT duals.",
+    "opposite_bound_label": "Towell (2026, DOI 10.5281/zenodo.25431297): exact rational Terwilliger-RLT dual certificates prove A(12, 5) <= 35/16 < sqrt(5) and L^2/d <= 1 for all n <= 12",
+    "known_exact": true
   },
   "verification": {
     "kind": "executable-verifier",
@@ -36,7 +37,8 @@
   },
   "non_claims": [
     "The baseline is the classical dictator, independently re-encoded for this benchmark.",
-    "This verifies truth-table witnesses. The published reduction to degree five uses a separate exact certificate and written argument."
+    "This verifies truth-table witnesses. The published reduction to degree five uses a separate exact certificate and written argument.",
+    "Closed at ratio 1: exact rational Terwilliger-RLT upper-bound certificates (A(12,5) <= 35/16) are archived at Zenodo v1.1.0 (DOI 10.5281/zenodo.25431297), verified by a standalone checker rather than verify.py, and not journal peer review."
   ],
   "scouted_by": {
     "contributor": "Alexander Richard Towell",
@@ -74,6 +76,12 @@
       "kind": "preprint",
       "label": "OpenAI, Unbounded Violations of the Square-Root Degree Bound",
       "url": "https://github.com/openai/math/tree/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb/preprints/Unbounded-Violations-of-the-Square-Root-Degree-Bound-September-26-2026"
+    },
+    {
+      "kind": "doi",
+      "label": "Towell (2026), Family 192 n <= 12 exact Terwilliger-RLT closure (Zenodo v1.1.0, concept 10.5281/zenodo.25093494)",
+      "url": "https://doi.org/10.5281/zenodo.25431297",
+      "doi": "10.5281/zenodo.25431297"
     }
   ],
   "verified_improvements": []
