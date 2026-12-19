@@ -69,11 +69,29 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Static AST allow-list audit of verifiers
+        run: python3 -I -B scripts/ast_audit.py
+
+      - name: Validate papers, SHA-256 pins, verifier self-tests, and privacy rules (sandboxed)
+        run: |
+          docker run --rm \
+            --network=none \
+            --read-only \
+            --tmpfs /tmp:rw,noexec,nosuid,size=64m \
+            --cap-drop=ALL \
+            --security-opt=no-new-privileges \
+            --pids-limit=64 \
+            --memory=1g \
+            --user "$(id -u):$(id -g)" \
+            -e PYTHONDONTWRITEBYTECODE=1 \
+            -e HOME=/tmp \
+            -v "$PWD:/repo:ro" \
+            -w /repo \
+            python:3.12-slim \
+            python3 -B scripts/validate.py --verifiers
+
       - name: Install pytest
         run: python3 -m pip install --no-cache-dir pytest
-
-      - name: Validate papers, SHA-256 pins, verifier self-tests, and privacy rules
-        run: python3 scripts/validate.py --verifiers
 
       - name: Verify static site builds cleanly
         run: python3 scripts/build_site.py --no-readme --site-dir /tmp/beatarxiv-site
