@@ -573,3 +573,81 @@ def test_issue_68_backfilled_literature_record_preserves_historical_beats() -> N
         }
     )
     assert validate.validate_paper_data(doc_new, doc_new["id"]) == []
+
+
+# --- Optional maintainer-vetted author_note ----------------------------------
+
+
+def test_author_note_validation_guard_and_safe_rendering(tmp_path: Path) -> None:
+    import build_site
+    import problem_pages
+
+    # 1. Valid minimal and full author_note pass validation.
+    doc = _base_paper()
+    doc["author_note"] = {
+        "author": "Oleg Fedorenko",
+        "date": "2026-12-19",
+        "text": "See our repository for the full certified upper-bound proof and <exact> verification logs.",
+    }
+    assert validate.validate_paper_data(doc, doc["id"]) == []
+
+    doc["author_note"]["handle"] = "Oleg-Fedorenko"
+    doc["author_note"]["url"] = "https://github.com/Oleg-Fedorenko/zarankiewicz-13x19"
+    assert validate.validate_paper_data(doc, doc["id"]) == []
+
+    # 2. Invalid author_note fields are rejected.
+    bad_long = copy.deepcopy(doc)
+    bad_long["author_note"]["text"] = "x" * 501
+    assert any("500" in e for e in validate.validate_paper_data(bad_long, bad_long["id"]))
+
+    bad_blank = copy.deepcopy(doc)
+    bad_blank["author_note"]["text"] = "     "
+    assert any("author_note.text" in e for e in validate.validate_paper_data(bad_blank, bad_blank["id"]))
+
+    bad_date = copy.deepcopy(doc)
+    bad_date["author_note"]["date"] = "2026-02-30"
+    assert any("author_note.date" in e for e in validate.validate_paper_data(bad_date, bad_date["id"]))
+
+    for bad_url in ("http://example.org/note", "javascript:alert(1)"):
+        bad = copy.deepcopy(doc)
+        bad["author_note"]["url"] = bad_url
+        assert any("url" in e for e in validate.validate_paper_data(bad, bad["id"])), bad_url
+
+    bad_handle = copy.deepcopy(doc)
+    bad_handle["author_note"]["handle"] = "../evil"
+    assert any("handle" in e for e in validate.validate_paper_data(bad_handle, bad_handle["id"]))
+
+    bad_extra = copy.deepcopy(doc)
+    bad_extra["author_note"]["extra"] = "nope"
+    assert any("unexpected key" in e for e in validate.validate_paper_data(bad_extra, bad_extra["id"]))
+
+    # 3. PR guard locks author_note against outside PR additions/modifications.
+    assert "author_note" in check_pr_guard.PROTECTED_PAPER_FIELDS
+    repo = _GitFixture(tmp_path / "author-note-guard")
+    base_doc = _base_paper()
+    repo.write("papers/demo-bound-n5/paper.json", json.dumps(base_doc, indent=2) + "\n")
+    base_sha = repo.commit("base")
+
+    repo.git("checkout", "-qb", "inject-author-note", base_sha)
+    repo.write("papers/demo-bound-n5/paper.json", json.dumps(doc, indent=2) + "\n")
+    errs = check_pr_guard.check_protected_paths(repo.root, base_sha, repo.commit("add author_note"))
+    assert any("protected fields" in e for e in errs), errs
+
+    # 4. Rendering escapes HTML on problem pages & scoreboard, includes footer CTA, and omits from llms.txt.
+    xss_doc = copy.deepcopy(doc)
+    xss_doc["author_note"]["text"] = 'Note <script>alert("xss")</script> & details.'
+    page_html = problem_pages.render_problem_page(xss_doc)
+    assert "Author&#x27;s Note" in page_html
+    assert "&lt;script&gt;alert(&quot;xss&quot;)&lt;/script&gt;" in page_html
+    assert "<script>alert(" not in page_html
+    assert "Author of this paper?" in page_html
+    assert "https://github.com/Oleg-Fedorenko" in page_html
+    assert "https://github.com/Oleg-Fedorenko/zarankiewicz-13x19" in page_html
+
+    index_html = build_site.render_site_html([xss_doc])
+    assert "&lt;script&gt;alert(&quot;xss&quot;)&lt;/script&gt;" in index_html
+    assert "<script>alert(" not in index_html
+
+    llms_txt = build_site.render_llms_txt([xss_doc])
+    assert "alert(" not in llms_txt
+    assert "Oleg-Fedorenko/zarankiewicz-13x19" not in llms_txt

@@ -837,6 +837,21 @@ def render_site_html(
                 reporter = f", reported by {_contributor_link(r['reported_by']['handle'])}" if r.get("reported_by") else ""
                 lit_parts.append(f"{html.escape(r['author'])}: <strong>{html.escape(str(r['metric_value']))}</strong> ({html.escape(r['date'])}{reporter})")
             lit_row = f"<dt>Literature</dt><dd>{' · '.join(lit_parts)}</dd>"
+        author_note_row = ""
+        if isinstance(p.get("author_note"), dict):
+            an = p["author_note"]
+            an_by = html.escape(an["author"])
+            if an.get("handle"):
+                an_by += f" (@{html.escape(an['handle'])})"
+            an_link = ""
+            an_url = an.get("url")
+            if isinstance(an_url, str) and an_url.startswith("https://") and http_url(an_url):
+                an_link = f' · <a href="{html.escape(an_url)}" target="_blank" rel="noopener noreferrer">Link</a>'
+            author_note_row = (
+                f"<dt>Author&#x27;s Note</dt>"
+                f"<dd>{html.escape(an['text'])} "
+                f"<span class=\"muted\">&mdash; {an_by} ({html.escape(an['date'])}){an_link}</span></dd>"
+            )
         metric_args_attr = html.escape(json.dumps(p["verification"].get("metric_args") or []))
         best_next_html = (
             f'<strong>{html.escape(str(b["best_verified"]))}</strong> &middot; <span class="badge status-closed">closed (exact)</span>'
@@ -871,6 +886,7 @@ def render_site_html(
     <dd class="target-text">{html.escape(b['target_description'])}</dd>
     {opp_row}
     {lit_row}
+    {author_note_row}
   </dl>
   {_render_sparkline_svg(p)}
   <div class="tags">{tags_html}</div>
