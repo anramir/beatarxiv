@@ -18,19 +18,20 @@
   ],
   "published_date": "2026-10-02",
   "category": "math.CO",
-  "status": "open",
+  "status": "closed",
   "difficulty": "frontier",
-  "summary": "Find 22 or more projective points such that every four are independent over GF(4).",
+  "summary": "Closed at exact M_3(5, 4) = 21: Pavese (2025) / Lu et al. (arXiv:2610.03272v1) provide the verified 21-point 4-general set in PG(5, 4), and Thomas Feulner (DCC 2014, DOI 10.1007/s10623-012-9700-8; Bayreuth diss. 2013/2014, Table 6.2) proved no linear [22, 16, 5]_4 code exists, settling M_3(5, 4) <= 21.",
   "bound": {
     "metric_name": "Size of a four-general set in PG(5,4)",
     "direction": "maximize",
     "paper_baseline": 21,
     "best_verified": 21,
-    "next_target": 22,
+    "next_target": 21,
     "baseline_label": "Liangdong Lu et al., Sections 6–7 and Appendix A (reproduces Pavese’s construction)",
-    "target_description": "Find 22 or more projective points such that every four are independent over GF(4).",
-    "opposite_bound": 30,
-    "opposite_bound_label": "Published verified upper bound 30 (arXiv:2610.03272v1 §8), not the table-only upper bound 29"
+    "target_description": "Closed at exact M_3(5, 4) = 21: BeatArXiv verifies Pavese's 21-point set locally, and Feulner (DOI 10.1007/s10623-012-9700-8) proved nonexistence of any [22, 16, 5]_4 linear code.",
+    "opposite_bound": 21,
+    "opposite_bound_label": "T. Feulner (DCC 2014, DOI 10.1007/s10623-012-9700-8; Bayreuth diss., Table 6.2): no [22, 16, 5]_4 linear code exists",
+    "known_exact": true
   },
   "verification": {
     "kind": "executable-verifier",
@@ -40,7 +41,8 @@
     "witness_example": "data/baseline.json"
   },
   "non_claims": [
-    "The published set cannot be extended by one point. This does not prove nonexistence of all 22-point sets. No orbit or incumbent-point restriction is imposed."
+    "Closed at 21: verify.py replays Pavese's 21-point set locally; Feulner's nonexistence proof for [22, 16, 5]_4 codes (DOI 10.1007/s10623-012-9700-8) is externally published and not replayed here.",
+    "Grassl's online codetables.de entry for [22, 16]_4 had not yet incorporated Feulner (2012/2014) and still displays 4..5, which is why arXiv:2610.03272v1 treated M_3(5, 4) >= 22 as open."
   ],
   "scouted_by": {
     "contributor": "Alexander Richard Towell",
@@ -76,6 +78,17 @@
       "kind": "other",
       "label": "Current Grassl [22,16] code bounds, 4 to 5",
       "url": "https://www.codetables.de/BKLC/BKLC.php?k=16&n=22&q=4"
+    },
+    {
+      "kind": "doi",
+      "label": "T. Feulner, Classification and nonexistence results for linear codes with prescribed minimum distances, DCC 70 (2014), 127-138: no [22,16,5]_4 code",
+      "url": "https://doi.org/10.1007/s10623-012-9700-8",
+      "doi": "10.1007/s10623-012-9700-8"
+    },
+    {
+      "kind": "other",
+      "label": "T. Feulner, Bayreuth PhD dissertation (2013/2014, URN urn:nbn:de:bvb:703-epub-42-1), Table 6.2 (p. 140) and cd/results/ub4.html",
+      "url": "https://epub.uni-bayreuth.de/id/eprint/42/"
     }
   ],
   "verified_improvements": []

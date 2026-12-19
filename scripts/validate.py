@@ -253,6 +253,20 @@ def validate_paper_data(data: Any, expected_id: str, check_frontier_fields: bool
                 if isinstance(rb, dict) and not _is_valid_date(rb.get("date")):
                     errors.append(f"relations[{idx}].reported_by.date must be a valid YYYY-MM-DD calendar date")
 
+    anote = data.get("author_note")
+    if isinstance(anote, dict):
+        if not _is_valid_date(anote.get("date")):
+            errors.append("author_note.date must be a valid YYYY-MM-DD calendar date")
+        atext = anote.get("text")
+        if isinstance(atext, str) and (not atext.strip() or len(atext) > 500):
+            errors.append("author_note.text must be non-empty plain text (<= 500 chars)")
+        aurl = anote.get("url")
+        if aurl is not None and (not isinstance(aurl, str) or not HTTPS_URL_RE.match(aurl)):
+            errors.append("author_note.url must be an https:// URL")
+        ahandle = anote.get("handle")
+        if ahandle is not None and (not isinstance(ahandle, str) or not PROFILE_HANDLE_RE.match(ahandle)):
+            errors.append(f"author_note.handle invalid: {ahandle!r}")
+
     sources = data.get("sources")
     if isinstance(sources, list):
         valid_kinds = {"arxiv", "zenodo", "doi", "journal", "preprint", "oeis", "other"}
@@ -586,7 +600,11 @@ def check_frontier(data: dict[str, Any]) -> list[str]:
     """Check that the published frontier equals the one derived from the records.
 
     See derive_frontier. Also, each verified improvement must strictly beat every
-    result recorded on or before its date. `scripts/sync_frontier.py` fixes the
+    verified improvement recorded before it and every literature record already
+    known on the board on or before its date (using reported_by.date when present,
+    falling back to date). Backfilling an older published record raises
+    best_verified and next_target without retroactively invalidating historical
+    append-only verified improvements. `scripts/sync_frontier.py` fixes the
     derived fields in place.
     """
     b = data["bound"]
@@ -616,7 +634,8 @@ def check_frontier(data: dict[str, Any]) -> list[str]:
     for idx, imp in enumerate(imps):
         prior = base
         for rec in lit:
-            if rec["date"] <= imp["date"] and _better(direction, rec["metric_value"], prior):
+            intake_date = (rec.get("reported_by") or {}).get("date") or rec["date"]
+            if intake_date <= imp["date"] and _better(direction, rec["metric_value"], prior):
                 prior = rec["metric_value"]
         for j, other in enumerate(imps):
             if j == idx:
