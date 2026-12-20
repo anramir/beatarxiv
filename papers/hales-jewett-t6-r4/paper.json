@@ -22,8 +22,8 @@
     "metric_name": "HJ(6, 4) lower bound",
     "direction": "maximize",
     "paper_baseline": 31470,
-    "best_verified": 38834,
-    "next_target": 38838,
+    "best_verified": 46890,
+    "next_target": 46894,
     "target_step": 4,
     "baseline_label": "arXiv:2611.22205v1 Table 1: HJ(6,4) >= 31470 (p=31469)",
     "target_description": "Exhibit a valid generalized Rabung certificate (p, g, S) for row (6, 4) with prime p == 1 mod 4 pushing HJ(6, 4) >= p + 1 strictly above best_verified."
@@ -102,6 +102,17 @@
       "artifact": "submissions/shmidts_2026_hj_6_4_38834.json",
       "doi": null,
       "pr_url": "https://github.com/beatarxiv/beatarxiv/issues/137"
+    },
+    {
+      "contributor": "Alexander Richard Towell",
+      "handle": "queelius",
+      "model": "Shannon (OpenAI Codex) with C++20 and Python",
+      "date": "2026-12-20",
+      "metric_value": 46890,
+      "summary": "Three pairs of opposite residues modulo 46,889 raise the single-prime generalized Rabung bound for HJ(6, 4) to 46,890. Every translate meets at least two of the four nonzero power-residue classes.",
+      "artifact": "submissions/queelius_2026_hj_6_4_46890.json",
+      "doi": null,
+      "pr_url": null
     }
   ],
   "scouted_by": {

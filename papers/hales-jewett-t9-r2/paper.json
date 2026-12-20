@@ -22,8 +22,8 @@
     "metric_name": "HJ(9, 2) lower bound",
     "direction": "maximize",
     "paper_baseline": 7284,
-    "best_verified": 11888,
-    "next_target": 11890,
+    "best_verified": 12764,
+    "next_target": 12766,
     "target_step": 2,
     "baseline_label": "arXiv:2611.22205v1 Table 1: HJ(9,2) >= 7284 (p=7283)",
     "target_description": "Exhibit a valid generalized Rabung certificate (p, g, S) for row (9, 2) with odd prime p pushing HJ(9, 2) >= p + 1 strictly above best_verified."
@@ -102,6 +102,17 @@
       "artifact": "submissions/shmidts_2026_hj_9_2_11888.json",
       "doi": null,
       "pr_url": "https://github.com/beatarxiv/beatarxiv/issues/137"
+    },
+    {
+      "contributor": "Alexander Richard Towell",
+      "handle": "queelius",
+      "model": "Shannon (OpenAI Codex) with C++20 and Python",
+      "date": "2026-12-20",
+      "metric_value": 12764,
+      "summary": "Three cosets of the order-three subgroup modulo 12,763 give HJ(9, 2) >= 12,764. Every translate contains both a nonzero square and a nonsquare.",
+      "artifact": "submissions/queelius_2026_hj_9_2_12764.json",
+      "doi": null,
+      "pr_url": null
     }
   ],
   "scouted_by": {
