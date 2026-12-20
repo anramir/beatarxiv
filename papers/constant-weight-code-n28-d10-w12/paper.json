@@ -29,8 +29,8 @@
     "metric_name": "A(28, 10, 12) code size",
     "direction": "maximize",
     "paper_baseline": 390,
-    "best_verified": 392,
-    "next_target": 393,
+    "best_verified": 406,
+    "next_target": 407,
     "baseline_label": "Brouwer table (cwc/d10/i28.12): A(28, 10, 12) >= 390",
     "target_description": "Exhibit >= 393 distinct 28-bit weight-12 vectors with all-pairs Hamming distance >= 10 passing verify.py."
   },
@@ -63,6 +63,17 @@
       "artifact": "submissions/queelius_2026_a28_10_12_392.json",
       "doi": null,
       "pr_url": "https://github.com/beatarxiv/beatarxiv/pull/15"
+    },
+    {
+      "contributor": "Alexander Richard Towell",
+      "handle": "queelius",
+      "model": "Shannon (OpenAI Codex) with GAP TransGrp, C++ and Python",
+      "date": "2026-12-19",
+      "metric_value": 406,
+      "summary": "A clique search found six compatible orbits of GAP's TransitiveGroup(28,16), of sizes 84, 84, 84, 84, 42 and 28. All 406 words have weight 12 and the minimum Hamming distance over 82,215 pairs is 10.",
+      "artifact": "submissions/queelius_2026_a28_10_12_406.json",
+      "doi": null,
+      "pr_url": null
     }
   ],
   "scouted_by": {
