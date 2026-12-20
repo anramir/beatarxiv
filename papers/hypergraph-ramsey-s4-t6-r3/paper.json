@@ -1,0 +1,96 @@
+{
+  "id": "hypergraph-ramsey-s4-t6-r3",
+  "problem": {
+    "family": "hypergraph-ramsey",
+    "params": {
+      "s": 4,
+      "t": 6,
+      "r": 3
+    }
+  },
+  "arxiv_id": "2611.25143v1",
+  "arxiv_url": "https://arxiv.org/abs/2611.25143v1",
+  "title": "Two-color 3-uniform Ramsey number R(4,6;3)",
+  "authors": [
+    "Christian Lysenstøen"
+  ],
+  "published_date": "2026-11-18",
+  "category": "math.CO",
+  "status": "open",
+  "difficulty": "frontier",
+  "summary": "Color all triples on at least 71 vertices while avoiding a color-0 4-set and a color-1 6-set, improving on Christian Lysenstøen's pinned 70-vertex avoiding coloring C_70 from arXiv:2611.25143v1 (which proves R(4,6;3) >= 71; earlier values 63, Dybizbański, and 64, Yang). The verifier searches every vertex subset exactly and assumes no symmetry.",
+  "bound": {
+    "metric_name": "Vertices in an avoiding coloring",
+    "direction": "maximize",
+    "paper_baseline": 70,
+    "best_verified": 70,
+    "next_target": 71,
+    "baseline_label": "arXiv:2611.25143v1, Theorem 1 and Table 1 (row R(4,6;3)): coloring C_70 on 70 vertices (proves R(4,6;3) >= 71)",
+    "target_description": "Color all triples on at least 71 vertices while avoiding a color-0 4-set and a color-1 6-set (proving R(4,6;3) >= 72)."
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "witness_format": "JSON object {\"vertices\": <int 1..80>, \"colors\": \"<0/1 string of length C(n,3)>\"} ordering triples as itertools.combinations(range(n), 3), with no color-0 4-set and no color-1 6-set. metric_value is vertices (proving R(4,6;3) >= vertices + 1).",
+    "witness_example": "data/baseline.json"
+  },
+  "non_claims": [
+    "The pinned 70-vertex avoiding coloring (certifying R(4,6;3) >= 71) is a published baseline from arXiv:2611.25143v1, not a BeatArXiv improvement or optimality claim.",
+    "No upper bound on R(4,6;3) was read at a source, so none is recorded.",
+    "data/baseline.json was rebuilt from the 27 orbit representatives in Appendix A, not copied from the ancillary files (not fetched on 2026-12-20). Its color string has the SHA-256 digest that Section 8 of the paper prints for C_70.",
+    "The earlier values are quoted, not replayed: 63 (J. Dybizbański, 62-vertex coloring, Gdańsk Ramsey page; the paper cites a 2018 personal communication in Radziszowski's survey) and 64 (H. Yang, Zenodo deposit, 63-vertex coloring).",
+    "The hypergraph section of Radziszowski's survey DS1 (revision #18) was not reached on 2026-12-20 (the fetched text stopped earlier); its entry is taken as quoted by the paper and the Zenodo deposit. Searches that day found nothing above 71.",
+    "verify.py checks constructive avoiding colorings up to 80 vertices only (a resource cap; a larger valid coloring can be restricted to 80 vertices) and is not journal peer review."
+  ],
+  "scouted_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-10"
+  },
+  "formalized_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-20"
+  },
+  "tags": [
+    "ramsey-theory",
+    "hypergraphs"
+  ],
+  "source_attribution": {
+    "origin": "Christian Lysenstøen",
+    "license": "CC-BY-4.0",
+    "url": "https://arxiv.org/abs/2611.25143v1"
+  },
+  "sources": [
+    {
+      "kind": "arxiv",
+      "label": "Christian Lysenstøen, New lower bounds for six small hypergraph Ramsey numbers (arXiv:2611.25143v1), Theorem 1, Table 1, Appendix A",
+      "url": "https://arxiv.org/abs/2611.25143v1",
+      "arxiv_id": "2611.25143v1"
+    },
+    {
+      "kind": "zenodo",
+      "label": "Hanyu Yang, Three improved lower bounds for hypergraph Ramsey numbers (v1.1, 2026-11-17): R(4,6;3) >= 64 from 63 points",
+      "url": "https://doi.org/10.5281/zenodo.24301648",
+      "doi": "10.5281/zenodo.24301648"
+    },
+    {
+      "kind": "other",
+      "label": "Ramsey page at the University of Gdańsk (J. Dybizbański): R(4,6;3) >= 63, previous value 58, as read on 2026-12-20",
+      "url": "https://inf.ug.edu.pl/ramsey"
+    },
+    {
+      "kind": "arxiv",
+      "label": "Christian Lysenstøen, Improving the stepping-up lemma for hypergraph Ramsey numbers (arXiv:2612.00040v1): still quotes R(4,6;3) >= 71",
+      "url": "https://arxiv.org/abs/2612.00040v1",
+      "arxiv_id": "2612.00040v1"
+    },
+    {
+      "kind": "other",
+      "label": "S. P. Radziszowski, Small Ramsey Numbers, Electronic Journal of Combinatorics DS1, revision #18 (hypergraph section not reached)",
+      "url": "https://cs.rit.edu/~spr/ElJC/ejcram18.pdf"
+    }
+  ],
+  "verified_improvements": []
+}

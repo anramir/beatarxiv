@@ -1,0 +1,6 @@
+{
+  "description": "Published witness normalized as JSON; see README for source and credits.",
+  "files": {
+    "data/baseline.json": "ae0d63ade158da6b8564bc1ee418745e1adeb0b12b41eceae46a2c10f4b242a0"
+  }
+}
