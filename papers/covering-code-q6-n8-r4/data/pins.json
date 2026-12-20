@@ -1,0 +1,7 @@
+{
+  "description": "SHA-256 pins for the K_6(8, 4) covering code benchmark: the baseline record (value 166 and witness hash for the code of arXiv:2608.19872, which has no licence and is not copied) and a 1296-word format-example code built for this folder.",
+  "files": {
+    "data/baseline.json": "5c7dd3af9baf19ff5e98a46ef0c812a000d5b21723a73bad7ee3e0113d4bc02a",
+    "data/example_m1296.json": "3efb55b89390c0a803b6fdd151060e3f06f2dc1f025bad548304ecc8568b4703"
+  }
+}

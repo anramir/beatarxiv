@@ -1,0 +1,87 @@
+{
+  "id": "covering-code-q6-n8-r4",
+  "problem": {
+    "family": "covering-code",
+    "params": {
+      "q": 6,
+      "n": 8,
+      "r": 4
+    }
+  },
+  "arxiv_id": "2608.19872",
+  "arxiv_url": "https://arxiv.org/abs/2608.19872",
+  "title": "New upper and lower bounds on covering codes K_q(n,R) for alphabets of size 5 <= q <= 21",
+  "authors": [
+    "Mark Marosi"
+  ],
+  "published_date": "2026-08-20",
+  "category": "math.CO",
+  "status": "open",
+  "difficulty": "frontier",
+  "summary": "Find a 6-ary code of length 8 with covering radius 4 and fewer than 166 codewords. Table 1 of arXiv:2608.19872 lowers the upper bound on K_6(8, 4) from 216 to 166; the lower bound is 46. A witness lists the codewords and the verifier checks all 6^8 words exactly.",
+  "bound": {
+    "metric_name": "size of a 6-ary code of length 8 with covering radius 4",
+    "direction": "minimize",
+    "paper_baseline": 166,
+    "best_verified": 166,
+    "next_target": 165,
+    "baseline_label": "arXiv:2608.19872v3 Table 1, row K_6(8, 4): new upper bound 166 (previous bounds 46-216)",
+    "target_description": "Exhibit at most 165 words of {0..5}^8 such that every word of the space is within Hamming distance 4 of one of them.",
+    "opposite_bound": 46,
+    "opposite_bound_label": "arXiv:2608.19872v3 Table 1, row K_6(8, 4): lower bound 46, as in Keri's tables"
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "witness_format": "JSON object {\"q\": 6, \"n\": 8, \"radius\": 4, \"codewords\": [[s1, ..., s8], ...]} with distinct codewords and symbols 0..5 (at most 1296 codewords). Every word of {0..5}^8 must be within Hamming distance 4 of a codeword. metric_value is the number of codewords.",
+    "witness_example": "data/example_m1296.json"
+  },
+  "non_claims": [
+    "The published 166-word code sits in a repository with no licence, so it is not copied here; only a SHA-256 is pinned and data/example_m1296.json is a trivial 1296-word code made for this folder.",
+    "On 2026-12-20 arXiv was read through stored copies that show v3 as the latest version; a later version could not be ruled out, and the files of the author's repository could not be listed to look for a smaller code.",
+    "The published code was replayed from a copy saved from the author's repository on 2026-12-10, not downloaded again on 2026-12-20. A machine reading of Appendix C of the paper gave 164 codewords, all of them in that copy.",
+    "166 is the best published upper bound found on 2026-12-20, not a proven optimum. The lower bound 46 is quoted from the paper's Table 1 and from Keri's table and was not re-derived.",
+    "Removing any one of the 166 published codewords leaves some word uncovered, so an improvement needs a different code. A verified code certifies an upper bound only and is not peer review."
+  ],
+  "scouted_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-10"
+  },
+  "formalized_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-20"
+  },
+  "tags": [
+    "covering-codes",
+    "covering-radius",
+    "coding-theory",
+    "local-search"
+  ],
+  "source_attribution": {
+    "origin": "M. Marosi, arXiv:2608.19872v3 (Sep 2026), Table 1, row K_6(8, 4); code file in the author's repository",
+    "license": "No licence upstream (hash-only pin); Apache-2.0 verifier",
+    "url": "https://arxiv.org/abs/2608.19872"
+  },
+  "sources": [
+    {
+      "kind": "arxiv",
+      "label": "Marosi, New upper and lower bounds on covering codes K_q(n,R) for alphabets of size 5 <= q <= 21 (arXiv:2608.19872), Table 1",
+      "url": "https://arxiv.org/abs/2608.19872",
+      "arxiv_id": "2608.19872"
+    },
+    {
+      "kind": "other",
+      "label": "Author's repository Mapika/coldcase (no licence file), paper/covering/anc/K6_8_4_M166.txt",
+      "url": "https://github.com/Mapika/coldcase"
+    },
+    {
+      "kind": "other",
+      "label": "G. Keri, Tables for bounds on covering codes, table for 6 <= q <= 21: K_6(8, 4) listed as 46-216",
+      "url": "https://old.sztaki.hu/~keri/codes/6-21_tables.pdf"
+    }
+  ],
+  "verified_improvements": []
+}

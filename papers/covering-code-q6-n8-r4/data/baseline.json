@@ -1,0 +1,17 @@
+{
+  "problem": "covering code K_6(8, 4): smallest 6-ary code of length 8 with covering radius 4",
+  "value": 166,
+  "previous_bounds_quoted_by_paper": "46-216",
+  "witness_sha256": "46c6a41e910e8ddb281ecccfbab0cda3249ef45c061026d3b08a94a4696dc95a",
+  "witness_sha256_definition": "SHA-256 of the ASCII text made of the codewords written as 8-digit strings, sorted, joined by newlines (verify.py canonical_sha256)",
+  "upstream": {
+    "repository": "https://github.com/Mapika/coldcase",
+    "commit": "56a8cce68ec3f6f406c845f5cc3e51711e5b8294",
+    "path": "paper/covering/anc/K6_8_4_M166.txt",
+    "file_sha256": "011e3a9044511966b73a28ceee43aa3fe6637e67180ca857a71d5af156a94471",
+    "license": "none stated (no LICENSE file at this commit on 2026-12-10; the repository page read on 2026-12-20 shows no licence file and no licence line in the README)"
+  },
+  "source": "M. Marosi, arXiv:2608.19872v3, Table 1, row K_6(8, 4); the paper prints the code in Appendix C and names the file K6_8_4_M166.txt",
+  "pinned_as": "hash only: the upstream repository states no licence, so the code is not copied here",
+  "replayed": "2026-12-10: the upstream file was saved from a clone at the commit above. 2026-12-20: that saved copy (file_sha256 as above) was converted with the snippet in README.md, matched witness_sha256 and verified with this verifier and with two other exact checkers as a code of 166 distinct words with covering radius 4. The upstream file was not downloaded again on 2026-12-20."
+}
