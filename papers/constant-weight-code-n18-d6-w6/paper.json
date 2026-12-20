@@ -1,0 +1,122 @@
+{
+  "id": "constant-weight-code-n18-d6-w6",
+  "problem": {
+    "family": "constant-weight-code",
+    "params": {
+      "n": 18,
+      "d": 6,
+      "w": 6
+    }
+  },
+  "arxiv_id": "2603.00174",
+  "arxiv_url": "https://arxiv.org/abs/2603.00174",
+  "title": "Automated Discovery of Improved Constant Weight Binary Codes",
+  "authors": [
+    "Christopher D. Rosin"
+  ],
+  "published_date": "2026-02-26",
+  "category": "cs.IT",
+  "status": "open",
+  "difficulty": "frontier",
+  "summary": "Raise the lower bound A(18, 6, 6) >= 133 for binary constant-weight codes (length 18, distance 6, weight 6), equivalently a packing of 4-subsets of an 18-set by 6-subsets. The 133-word code is pinned and replayed. Brouwer's table lists the upper bound 183.",
+  "bound": {
+    "metric_name": "A(18, 6, 6) code size",
+    "direction": "maximize",
+    "paper_baseline": 133,
+    "best_verified": 133,
+    "next_target": 134,
+    "baseline_label": "arXiv:2603.00174v1 Table 1, row (n, d, w) = (18, 6, 6): Prior 132, New 133, Method Bit-Swap Tabu",
+    "target_description": "Exhibit >= 134 distinct 18-bit weight-6 vectors with all-pairs Hamming distance >= 6 passing verify.py.",
+    "opposite_bound": 183,
+    "opposite_bound_label": "A. E. Brouwer, Bounds for binary constant weight codes, cell A(18,6,6): upper bound 183 (copy of 2026-12-19)"
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "witness_format": "JSON object {\"n\": 18, \"d\": 6, \"w\": 6, \"size\": <optional int>, \"codewords\": [...]}. Each codeword is an 18-character 0/1 string or an integer in [0, 2^18). metric_value is the number of codewords.",
+    "witness_example": "data/rosin_a18_6_6_133.json"
+  },
+  "tags": [
+    "coding-theory",
+    "constant-weight-codes",
+    "packing-designs",
+    "tabu-search"
+  ],
+  "source_attribution": {
+    "origin": "C. D. Rosin, arXiv:2603.00174 (2026); pinned code: codes/code-18-6-6-133.txt in github.com/Constructive-Codes/CWBC, Copyright (c) 2026 Christopher Rosin",
+    "license": "MIT (pinned code); Apache-2.0 verifier",
+    "url": "https://github.com/Constructive-Codes/CWBC"
+  },
+  "sources": [
+    {
+      "kind": "arxiv",
+      "label": "C. D. Rosin, Automated Discovery of Improved Constant Weight Binary Codes, v1 of 2026-02-26; Table 1 row (18, 6, 6): Prior 132, New 133, Bit-Swap Tabu",
+      "url": "https://arxiv.org/abs/2603.00174",
+      "arxiv_id": "2603.00174"
+    },
+    {
+      "kind": "other",
+      "label": "Data and code for the paper (MIT License, Copyright (c) 2026 Christopher Rosin); codes/code-18-6-6-133.txt is the pinned code",
+      "url": "https://github.com/Constructive-Codes/CWBC"
+    },
+    {
+      "kind": "other",
+      "label": "A. E. Brouwer, Bounds for binary constant weight codes: cell A(18,6,6) reads 133 (key R, Rosin) and upper bound 183 (copy of 2026-12-19)",
+      "url": "https://aeb.win.tue.nl/codes/Andw.html"
+    },
+    {
+      "kind": "arxiv",
+      "label": "C. Dzoba, New lower bounds for binary constant-weight codes from prescribed-automorphism search (checked 2026-12-20: no n = 18 cell)",
+      "url": "https://arxiv.org/abs/2610.24025",
+      "arxiv_id": "2610.24025"
+    },
+    {
+      "kind": "arxiv",
+      "label": "W. Echols, New lower bounds for constant-weight codes via seeded bit-swap tabu search (checked 2026-12-20: Table 1 has no n = 18 cell)",
+      "url": "https://arxiv.org/abs/2608.13906",
+      "arxiv_id": "2608.13906"
+    },
+    {
+      "kind": "arxiv",
+      "label": "P. R. A. Iskandar, Thirteen Improved Binary Constant-Weight Codes with Explicit Cyclic Orbit Certificates (checked 2026-12-20: no n = 18 cell)",
+      "url": "https://arxiv.org/abs/2611.24958",
+      "arxiv_id": "2611.24958"
+    },
+    {
+      "kind": "arxiv",
+      "label": "J. Chang, A new upper bound for A(19,6,8) (abstract checked 2026-12-20: it does not mention A(18,6,6))",
+      "url": "https://arxiv.org/abs/2611.00173",
+      "arxiv_id": "2611.00173"
+    },
+    {
+      "kind": "arxiv",
+      "label": "Q. Lin, New lower bounds for kissing numbers in dimensions 32-35 and 37-39 (abstract checked 2026-12-20: weight-8 codes only, no n = 18 cell)",
+      "url": "https://arxiv.org/abs/2611.03682",
+      "arxiv_id": "2611.03682"
+    }
+  ],
+  "verified_improvements": [],
+  "scouted_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-10"
+  },
+  "formalized_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-20"
+  },
+  "non_claims": [
+    "The baseline 133 is arXiv:2603.00174v1, Table 1, row (18, 6, 6): Prior 132, New 133, Bit-Swap Tabu. The paper credits no one else for this code. The prior 132 is from Brouwer's table as the paper cites it.",
+    "The paper and Brouwer's table were read on 2026-12-20 through a web reader that served stored copies (paper HTML of 2026-10-14, abstract page of 2026-10-07, table of 2026-12-19). A later version of the paper, if any, was not seen.",
+    "Brouwer's page says a 1978 paper (Best, Brouwer, MacWilliams, Odlyzko, Sloane) claimed A(18,6,6) >= 144 but that no such code could be reconstructed. The page lists 133. No 144-word code is known here; the 1978 paper was not read.",
+    "No claim that 133 is the best published value. The table copy of 2026-12-19 lists 133, the 2026 papers in sources show no n = 18 lower bound (two were read as abstracts only), and web searches on 2026-12-20 found nothing larger.",
+    "The author's repository file list could not be opened on 2026-12-20. Its README (copy of 2026-09-25) shows no larger (18, 6, 6) code. It gives a sample search command whose target size is 134, which is not a result.",
+    "The pinned code is the copy of codes/code-18-6-6-133.txt taken by the scout on 2026-12-10 at commit 09e0d03 (file SHA-256 a5597501...8a19). It was not downloaded again on 2026-12-20.",
+    "Licence: the repository's LICENSE page was read on 2026-12-20 (MIT License, Copyright (c) 2026 Christopher Rosin). The README quotes the standard MIT text, which was not compared word for word with that file.",
+    "The upper bound 183 is quoted from Brouwer's table and is not checked by the verifier. The source key printed after 183 was read as Cha (J. Chang) and was not confirmed.",
+    "The category cs.IT is the first subject class listed on the abstract page; that it is the primary class was not confirmed.",
+    "A verified finite constant-weight code is not journal peer review and does not by itself rule out larger unpublished codes. A(18, 6, 6) is not known exactly."
+  ]
+}

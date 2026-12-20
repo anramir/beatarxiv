@@ -1,0 +1,6 @@
+{
+  "description": "SHA-256 pin of the 133-word A(18, 6, 6) code published with arXiv:2603.00174 (C. D. Rosin): codes/code-18-6-6-133.txt in github.com/Constructive-Codes/CWBC at commit 09e0d03a6ee5d2518e1656df86be631748588947, MIT License, converted to JSON with the upstream word order kept.",
+  "files": {
+    "data/rosin_a18_6_6_133.json": "fb3ca7fc1c8b7b025d7c236031fb58941987900508c4eaa3804d2b7728414286"
+  }
+}
