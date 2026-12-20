@@ -25,8 +25,8 @@
     "metric_name": "HJ(8, 3) lower bound",
     "direction": "maximize",
     "paper_baseline": 62402,
-    "best_verified": 146318,
-    "next_target": 146324,
+    "best_verified": 153734,
+    "next_target": 153740,
     "target_step": 6,
     "baseline_label": "arXiv:2611.22205 Table 1: HJ(8,3) >= 62402 (p=62401)",
     "target_description": "Exhibit a valid generalized Rabung certificate (p, g, S) for row (8, 3) with prime p >= 118303 (p == 1 mod 6) pushing HJ(8, 3) >= p + 1 >= 118304."
@@ -106,6 +106,17 @@
       "metric_value": 146318,
       "summary": "Constructed symmetric 4-coset Rabung certificate (p=146317, g=2, S={+-1, +-16713, +-43247, +-58829}) verified across all 146,317 translates in F_p, raising HJ(8, 3) >= 146,318 (+2,244 over 144,074 and +83,916 over baseline 62,402).",
       "artifact": "submissions/queelius_2026_hj_8_3_146318.json",
+      "doi": null,
+      "pr_url": null
+    },
+    {
+      "contributor": "Alexander Richard Towell",
+      "handle": "queelius",
+      "model": "Shannon (OpenAI Codex) with C++20, CUDA, cuBLAS and Python",
+      "date": "2026-12-20",
+      "metric_value": 153734,
+      "summary": "Four opposite pairs modulo 153,733 raise the single-prime generalized Rabung bound for HJ(8, 3) to 153,734. Each translate meets two or three nonzero cubic-residue classes.",
+      "artifact": "submissions/queelius_2026_hj_8_3_153734.json",
       "doi": null,
       "pr_url": null
     }
