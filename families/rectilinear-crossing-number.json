@@ -1,0 +1,20 @@
+{
+  "family": "rectilinear-crossing-number",
+  "title": "Rectilinear crossing number of the complete graph K_n",
+  "definition": "cr-bar(K_n) is the smallest number of crossings in a straight-line drawing of the complete graph K_n. Place n points in the plane with no three on one line, join every two of them by a straight segment, and count the pairs of segments that cross at a point interior to both. Four points in convex position give exactly one such pair and four points with one inside the triangle of the others give none, so the count equals the number of 4-point subsets in convex position. Explicit point sets give upper bounds; lower bounds come from counting (<= k)-edges. OEIS A014540 lists the exact values through n = 27.",
+  "params": [
+    {
+      "name": "n",
+      "description": "number of points (vertices of the complete graph)",
+      "minimum": 1
+    }
+  ],
+  "msc": [
+    "52C10",
+    "05C10",
+    "68R10"
+  ],
+  "xrefs": {
+    "oeis": "A014540"
+  }
+}

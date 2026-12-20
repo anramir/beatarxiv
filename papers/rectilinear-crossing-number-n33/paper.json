@@ -1,0 +1,115 @@
+{
+  "id": "rectilinear-crossing-number-n33",
+  "problem": {
+    "family": "rectilinear-crossing-number",
+    "params": {
+      "n": 33
+    }
+  },
+  "arxiv_id": "2601.09689",
+  "arxiv_url": "https://arxiv.org/abs/2601.09689",
+  "title": "The 3-symmetric Pseudolinear Crossing Number of K_{33}",
+  "authors": [
+    "Víctor H. Gómez Martínez",
+    "César Hernández-Vélez",
+    "Jesús Leaños"
+  ],
+  "published_date": "2026-01-14",
+  "category": "math.CO",
+  "status": "open",
+  "difficulty": "stretch",
+  "summary": "Place 33 points in the plane, no three on a line, so that the straight segments joining all pairs cross fewer than 14634 times. arXiv:2601.09689 states 14626 <= cr(K_33) <= 14634 for the rectilinear crossing number and credits the 14634 drawing to O. Aichholzer's web page. A witness lists the 33 integer points; the verifier counts the crossings exactly in two ways.",
+  "bound": {
+    "metric_name": "crossings in a straight-line drawing of K_33",
+    "direction": "minimize",
+    "paper_baseline": 14634,
+    "best_verified": 14634,
+    "next_target": 14632,
+    "target_step": 2,
+    "baseline_label": "arXiv:2601.09689v1 Section 1: 14626 <= cr(K_33) <= 14634, the 14634 configuration credited to O. Aichholzer's web page",
+    "target_description": "Exhibit 33 integer points, no three on a line, whose straight-line drawing of K_33 has at most 14632 crossings (the count is always even for 33 points), accepted by verify.py.",
+    "opposite_bound": 14626,
+    "opposite_bound_label": "arXiv:1102.5065v2 Section 6, list of lower bounds for the pseudolinear crossing number, n = 33: 14626"
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "witness_format": "JSON object {\"n\": 33, \"points\": [[x1, y1], ..., [x33, y33]]}: exactly 33 distinct points with integer coordinates of absolute value at most 10^18, no three on one line. metric_value is the number of pairs of segments between the points that cross at an interior point, which equals the number of 4-point subsets in convex position.",
+    "witness_example": "data/example_cr14652.json"
+  },
+  "non_claims": [
+    "The 14634-crossing point set is not copied here: it comes from the repository rhyschappell/rcn-records, which states no licence, so only its SHA-256 is pinned. The example witness (14652 crossings) was made for this folder; it is no record.",
+    "Who first found a drawing with 14634 crossings, and when, is not confirmed. arXiv:2601.09689v1 credits a configuration on O. Aichholzer's web page; that page could not be opened on 2026-12-20, so its row for n = 33 was not read there.",
+    "The pinned point set attains 14634; whether it is Aichholzer's configuration or the drawing in Figure 3 of the paper is not known. The paper's licence could not be read on 2026-12-20, so the Figure 3 coordinates are not copied.",
+    "The arXiv pages were read on 2026-12-20 through stored copies (abstract page of 2026-10-07, PDF of 2026-12-06) that show v1 only; whether a later version of arXiv:2601.09689 exists was not checked.",
+    "14634 is the best published value found, not a proven minimum. The lower bound 14626 was read in arXiv:1102.5065v2 (Section 6) and is restated by arXiv:2601.09689v1; its proof was not checked here.",
+    "Searches on 2026-12-20 (OEIS A014540, two public point-set repositories, arXiv:1403.1288) showed no value below 14634 for n = 33. A newer or unpublished better drawing may exist.",
+    "The next target is 14632 because the count is even for any 33 points: for odd n the parity is fixed (Guy 1971, as cited in D. Eppstein's 2010 note; Guy's paper was not opened). The verifier does not rely on this.",
+    "A verified point set certifies an upper bound only and is not peer review. Points must have integer coordinates up to 10^18 in absolute value; a drawing that needs larger or irrational coordinates must first be moved to such points."
+  ],
+  "scouted_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-10"
+  },
+  "formalized_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-20"
+  },
+  "tags": [
+    "crossing-number",
+    "rectilinear-drawings",
+    "complete-graphs",
+    "point-sets",
+    "discrete-geometry",
+    "combinatorial-search"
+  ],
+  "source_attribution": {
+    "origin": "Gómez Martínez, Hernández-Vélez, Leaños, arXiv:2601.09689v1, Section 1 (value); a 14634-crossing point set is pinned by SHA-256 only",
+    "license": "Point set not copied (hash only); Apache-2.0 verifier",
+    "url": "https://arxiv.org/abs/2601.09689"
+  },
+  "sources": [
+    {
+      "kind": "arxiv",
+      "label": "Gómez Martínez, Hernández-Vélez, Leaños, The 3-symmetric Pseudolinear Crossing Number of K_33 (arXiv:2601.09689), Section 1 and Figure 3",
+      "url": "https://arxiv.org/abs/2601.09689",
+      "arxiv_id": "2601.09689"
+    },
+    {
+      "kind": "arxiv",
+      "label": "Ábrego, Cetina, Fernández-Merchant, Leaños, Salazar, On (<= k)-edges, crossings, and halving lines of geometric drawings of K_n (arXiv:1102.5065), Section 6",
+      "url": "https://arxiv.org/abs/1102.5065",
+      "arxiv_id": "1102.5065"
+    },
+    {
+      "kind": "oeis",
+      "label": "OEIS A014540: rectilinear crossing number of K_n, listed through n = 27 (6180); a(28) is 7233 or 7234; no entry for n = 33",
+      "url": "https://oeis.org/A014540"
+    },
+    {
+      "kind": "other",
+      "label": "Repository rhyschappell/rcn-records (no licence file): records/n033.asc and records/TABLE.md, row n = 33: 14626, 14634, 14634",
+      "url": "https://github.com/rhyschappell/rcn-records"
+    },
+    {
+      "kind": "other",
+      "label": "Repository pinetail-a/rcn-search (no licence file): point sets under best/; its page shows no value for n = 33",
+      "url": "https://github.com/pinetail-a/rcn-search"
+    },
+    {
+      "kind": "arxiv",
+      "label": "Fabila-Monroy, López, Computational search of small point sets with small rectilinear crossing number (arXiv:1403.1288): Table 1 covers n = 46 to 99 only",
+      "url": "https://arxiv.org/abs/1403.1288",
+      "arxiv_id": "1403.1288"
+    },
+    {
+      "kind": "other",
+      "label": "D. Eppstein, Crossing-parity-invariant graphs (2010): for odd n all drawings of K_n have the same crossing parity (Guy 1971)",
+      "url": "https://11011110.github.io/blog/2010/02/24/crossing-parity-invariant-graphs.html"
+    }
+  ],
+  "verified_improvements": []
+}

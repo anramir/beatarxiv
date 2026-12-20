@@ -1,0 +1,7 @@
+{
+  "description": "SHA-256 pins for the rectilinear crossing number benchmark for K_33: the baseline record (value 14634 and the hash of a 14634-crossing point set that has no licence and is not copied) and a format-example point set with 14652 crossings built for this folder.",
+  "files": {
+    "data/baseline.json": "eb132960b7df0bade8b1728174cdfd4b85695454916add8e6b2a9f95d38c1bcb",
+    "data/example_cr14652.json": "625f7918d45d65a4f934331ab19100f91638b029f5e67d0a36a1df9db7dca862"
+  }
+}

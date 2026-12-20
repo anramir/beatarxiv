@@ -1,0 +1,25 @@
+{
+  "problem": "rectilinear crossing number of K_33: fewest crossings of a straight-line drawing of the complete graph on 33 points in general position",
+  "n": 33,
+  "value": 14634,
+  "lower_bound_quoted_by_paper": 14626,
+  "witness_sha256": "38a19941fd82b03c82b1b21b08a6f33318b6e64a1b50387c6d0884e86f24eef8",
+  "witness_sha256_definition": "SHA-256 of the ASCII text made of the 33 points sorted by (x, y) as integers, one line \"x y\" per point in decimal, every line ended by one newline (verify.py canonical_sha256).",
+  "source": "Gomez Martinez, Hernandez-Velez, Leanos, arXiv:2601.09689v1, Section 1: a configuration of 33 points on O. Aichholzer's web page has 14634 crossings, so 14626 <= cr(K_33) <= 14634; Figure 3 of the paper shows a 3-symmetric drawing with 14634 crossings.",
+  "source_url": "https://arxiv.org/abs/2601.09689",
+  "holder": "The paper credits the 14634-crossing configuration to O. Aichholzer's web page \"On the Rectilinear Crossing Number\" (accessed by the authors on 2025-08-01). That page could not be opened on 2026-12-20, so who found the configuration and when is not confirmed here.",
+  "pinned_as": "hash only: the point set is not copied into this folder",
+  "license": "none stated for the upstream point set, so it is pinned by SHA-256 only",
+  "upstream": {
+    "repository": "https://github.com/rhyschappell/rcn-records",
+    "commit": "c711665081d6cb320af57da2b2bb9d769f5c05e3",
+    "path": "records/n033.asc",
+    "file_sha256": "45b8aa65e7e613a7e346c0f8c091587172665be69475acc0083e97a6a250cd91",
+    "file_sha256_note": "SHA-256 of the copy of the file saved on 2026-12-10; the file was not downloaded again on 2026-12-20.",
+    "license": "none stated: no LICENSE file and no licence line on the repository page (read on 2026-12-20)",
+    "table_row": "records/TABLE.md, row n = 33: lower bound 14626, published UB 14634, ours 14634 (no improvement claimed); the page says the first two columns are from Aichholzer's table, last modified 2015-05-26"
+  },
+  "relation_to_the_published_configuration": "The pinned point set attains the published value 14634. It is not known whether it is the configuration on Aichholzer's page or the drawing of the paper's Figure 3.",
+  "replayed": "2026-12-10: the upstream file was saved at the commit above and counted as 14634 crossings in general position. 2026-12-20: the saved copy was converted with the snippet in README.md and replayed with this verifier (valid, 14634 crossings, canonical hash as pinned).",
+  "paper_figure_note": "Figure 3 of arXiv:2601.09689v1 prints eleven integer seed points; the other 22 points are their rotations by 120 and 240 degrees about the origin. On 2026-12-20 that drawing was replayed outside this folder with exact arithmetic in Z[sqrt 3]: no three points on a line and 14634 crossings. Its coordinates are not copied here because the paper's licence could not be read that day."
+}
