@@ -1,0 +1,15 @@
+{
+  "description": "Published witness normalized as JSON; see README for source and credits.",
+  "files": {
+    "data/baseline.json": "a1ca26bd58b978d9522fa6ca1eadbc2b3dfb084c28c98594c57522a299be8ae0"
+  },
+  "upstream": {
+    "repository": "https://github.com/Constructive-Codes/MOLS",
+    "commit": "8fd0ea0f22c29b60b9c7c7a694bc9ae594e0af05",
+    "file": "mols/mols_060_06.txt.gz",
+    "file_sha256": "9410a2f1d98b101438a945b123d2a851c5166a20b16c9308e60a218d053dde1f",
+    "decompressed_sha256": "7664c6563c51d9d1e016a21b6628331bff9cea0e0476995c42e1a0635a540363",
+    "license": "MIT, Copyright (c) 2026 Christopher Rosin (LICENSE file at that commit)",
+    "conversion": "Comment lines and the header line '60 6' dropped; the six squares and their rows kept in file order; written as compact JSON {\"squares\": [...]} with a trailing newline."
+  }
+}

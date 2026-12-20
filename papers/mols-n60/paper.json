@@ -1,0 +1,99 @@
+{
+  "id": "mols-n60",
+  "problem": {
+    "family": "mols",
+    "params": {
+      "n": 60
+    }
+  },
+  "arxiv_id": "2611.16299v1",
+  "arxiv_url": "https://arxiv.org/abs/2611.16299v1",
+  "title": "Mutually orthogonal Latin squares of order 60",
+  "authors": [
+    "Christopher D. Rosin"
+  ],
+  "published_date": "2026-11-13",
+  "category": "math.CO",
+  "status": "open",
+  "difficulty": "stretch",
+  "summary": "Construct seven or more mutually orthogonal Latin squares of order 60, improving on the six squares of Christopher D. Rosin's arXiv:2611.16299v1 (Table 1, row n = 60), which raised the 2024 table value of 5. The only known upper bound is 59.",
+  "bound": {
+    "metric_name": "Number of mutually orthogonal Latin squares",
+    "direction": "maximize",
+    "paper_baseline": 6,
+    "best_verified": 6,
+    "next_target": 7,
+    "baseline_label": "arXiv:2611.16299v1 Theorem 2.1 and Table 1, row n = 60: 6 MOLS of order 60 (2024 table value 5)",
+    "target_description": "Construct seven mutually orthogonal Latin squares of order 60.",
+    "opposite_bound": 59,
+    "opposite_bound_label": "Rosin §1: N(n) <= n - 1 for all n >= 2, and for n = 60 no sharper upper bound is cited."
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "witness_format": "JSON object {\"squares\": [...]} with 1 to 59 Latin squares of order 60 (each a 60x60 array of ints 0..59) that are pairwise orthogonal. An optional \"n\" must equal 60. metric_value is len(squares).",
+    "witness_example": "data/baseline.json"
+  },
+  "non_claims": [
+    "The pinned six squares are a published baseline from arXiv:2611.16299v1 (Table 1 row n = 60, Section 12; the paper credits OpenAI GPT-6 Astra with finding all its MOLS constructions), not a BeatArXiv improvement or optimality claim.",
+    "verify.py checks constructive MOLS witnesses only and is not journal peer review; the source is an arXiv preprint.",
+    "No claim that 6 is the best published value. Web searches on 2026-12-20 found no seven MOLS of order 60, but arXiv was served as a copy stored on 2026-11-21, so a later version of the paper could not be ruled out directly.",
+    "Of the author's repository, only the LICENSE file at commit 8fd0ea0 (MIT) could be read on 2026-12-20. Its file list could not be opened, so a newer file with seven squares of order 60 was not ruled out there.",
+    "The previous value 5 is the 2024 column of Table 1, from Miller, Abel, Valkov and Fraser, Symmetry 16 (2024) 1678, Table 4 (N(60) >= 5). The Handbook of Combinatorial Designs table was not opened.",
+    "The upper bound 59 is the general bound N(n) <= n - 1 as quoted in Section 1 of the paper; nothing sharper is claimed or checked.",
+    "data/baseline.json is the author's file mols_060_06.txt.gz (MIT; cloned at commit 8fd0ea0 on 2026-12-10, not downloaded again on 2026-12-20) rewritten as JSON with every entry unchanged. The Section 12 construction was not re-derived."
+  ],
+  "scouted_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-10"
+  },
+  "formalized_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-20"
+  },
+  "tags": [
+    "latin-squares",
+    "combinatorial-designs",
+    "mols",
+    "quasi-difference-matrices"
+  ],
+  "source_attribution": {
+    "origin": "Christopher D. Rosin, arXiv:2611.16299v1, Table 1 row n = 60; data file mols_060_06.txt.gz in Constructive-Codes/MOLS",
+    "license": "MIT (upstream witness data); Apache-2.0 verifier",
+    "url": "https://arxiv.org/abs/2611.16299v1"
+  },
+  "sources": [
+    {
+      "kind": "arxiv",
+      "label": "C. D. Rosin, Improved Lower Bounds for Mutually Orthogonal Latin Squares (MOLS) at 33 Orders: Theorem 2.1, Table 1 row n = 60, Section 12",
+      "url": "https://arxiv.org/abs/2611.16299v1",
+      "arxiv_id": "2611.16299v1"
+    },
+    {
+      "kind": "other",
+      "label": "Constructive-Codes/MOLS author data (mols_060_06.txt.gz) at commit 8fd0ea0",
+      "url": "https://github.com/Constructive-Codes/MOLS/blob/8fd0ea0f22c29b60b9c7c7a694bc9ae594e0af05/mols/mols_060_06.txt.gz"
+    },
+    {
+      "kind": "other",
+      "label": "Constructive-Codes/MOLS LICENSE at commit 8fd0ea0: MIT License, Copyright (c) 2026 Christopher Rosin",
+      "url": "https://github.com/Constructive-Codes/MOLS/blob/8fd0ea0f22c29b60b9c7c7a694bc9ae594e0af05/LICENSE"
+    },
+    {
+      "kind": "journal",
+      "label": "A. Miller, R. J. R. Abel, I. Valkov, D. Fraser, Implementing the MOLS Table for n Up to 500, Symmetry 16 (2024) 1678, Table 4: N(60) >= 5",
+      "url": "https://www.mdpi.com/2073-8994/16/12/1678",
+      "doi": "10.3390/sym16121678"
+    },
+    {
+      "kind": "journal",
+      "label": "R. J. R. Abel, A. Miller, I. Valkov, Updating the Incomplete MOLS Table for v up to 100, J. Combin. Des. (2026): v = 60 row, complete-square entry 5",
+      "url": "https://eprints.gla.ac.uk/396361/2/396361.pdf",
+      "doi": "10.1002/jcd.70046"
+    }
+  ],
+  "verified_improvements": []
+}
