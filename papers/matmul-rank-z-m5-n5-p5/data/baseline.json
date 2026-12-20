@@ -1,0 +1,22 @@
+{
+  "problem": "rank of 5x5 by 5x5 matrix multiplication over Z: the fewest products in an exact bilinear scheme with integer coefficients",
+  "format": [5, 5, 5],
+  "ring": "Z",
+  "value": 93,
+  "previous_values_quoted_by_paper": "97 over arbitrary fields (its reference [16]: Kauers and Moosbauer, Flip graphs for matrix multiplication, ISSAC 2023, arXiv:2212.01175) and 94 over F_2 (its reference [2]: Arai, Ichikawa and Hukushima, ISSAC 2024)",
+  "witness_sha256": "42c70ee730459558ca943b4a7382fe41d4866aa6a47eec7e793b2d3e98c50970",
+  "witness_sha256_definition": "SHA-256 of the ASCII text built from the witness in this folder's JSON format: in each term multiply u by -1 if its first non-zero entry is negative, likewise v, and multiply w by the product of those two signs; write one line per term (the 25 entries of u, then of v, then of w, in decimal, joined by single spaces); sort the lines as strings; end every line with a newline (verify.py canonical_sha256). The hash does not depend on the order of the terms or on which factor of a term carries a sign.",
+  "source": "J. Moosbauer and M. Poole, Flip Graphs with Symmetry and New Matrix Multiplication Schemes, arXiv:2502.04514v1, Section 5 (Results): a scheme of rank 93 for n = 5, lifted to coefficients in Z as described in Section 6",
+  "source_url": "https://arxiv.org/abs/2502.04514",
+  "pinned_as": "hash only: the published scheme is not copied into this folder",
+  "upstream": {
+    "repository": "https://github.com/jakobmoosbauer/symmetric-flips",
+    "commit": "3e2d4dd8acf831ef65c7c6b13ed787330e1e3483",
+    "path": "schemes/555m93_lifted.txt",
+    "file_sha256": "dee43421176b9404cb409db20447af04f0b861d8a4d4bd4ad05e9e98c718bf46",
+    "file_note": "93 lines with CRLF line endings, 7621 bytes, as checked out on Linux on 2026-12-10; a checkout that rewrites line endings changes file_sha256 but not witness_sha256",
+    "license": "GPL-3.0 (the repository page shows a GPL-3.0 licence and a LICENSE file; the README says version 3 or later)"
+  },
+  "coefficients": "every coefficient of the published scheme is in {-2, -1, 0, 1, 2}; 1242 of the 6975 are non-zero",
+  "replayed": "2026-12-10: the upstream repository was cloned at the commit above and the file was checked as a rank-93 decomposition over Z with a separate exact checker. 2026-12-20: that saved copy (same file_sha256) was converted with the snippet in README.md and with a second, stricter converter; both gave witness_sha256 and this verifier accepted both with rank 93. The upstream repository was not downloaded again on 2026-12-20."
+}

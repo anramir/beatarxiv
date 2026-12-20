@@ -1,0 +1,7 @@
+{
+  "description": "SHA-256 pins for the <5,5,5> integer matrix multiplication rank benchmark: the baseline record (value 93 and the canonical hash of the published Moosbauer-Poole scheme, which is GPL-3.0 and not copied) and a rank-117 format-example scheme built for this folder.",
+  "files": {
+    "data/baseline.json": "eb330c220a80a02952d97c016a82802c8737c45bcd43bcdea05c567d5c2955ab",
+    "data/example_rank117.json": "180e7009f94d5b3176660016a5bdf27dd7ba43c88ad0f2ac7ca36ae9f5b7d9ad"
+  }
+}

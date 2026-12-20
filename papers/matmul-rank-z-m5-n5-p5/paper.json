@@ -1,0 +1,132 @@
+{
+  "id": "matmul-rank-z-m5-n5-p5",
+  "problem": {
+    "family": "matmul-rank-z",
+    "params": {
+      "m": 5,
+      "n": 5,
+      "p": 5
+    }
+  },
+  "arxiv_id": "2502.04514",
+  "arxiv_url": "https://arxiv.org/abs/2502.04514",
+  "title": "Flip Graphs with Symmetry and New Matrix Multiplication Schemes",
+  "authors": [
+    "Jakob Moosbauer",
+    "Michael Poole"
+  ],
+  "published_date": "2025-02-06",
+  "category": "cs.SC",
+  "status": "open",
+  "difficulty": "stretch",
+  "summary": "Find an exact integer scheme that multiplies two 5x5 matrices with fewer than 93 products. Moosbauer and Poole (arXiv:2502.04514, Section 5) found rank 93 by a flip-graph search with cyclic symmetry and lifted the scheme from F_2 to Z; the previous best over arbitrary fields was 97. A witness lists the coefficient vectors of each product, and the verifier checks all 15,625 Brent equations exactly.",
+  "bound": {
+    "metric_name": "5x5 by 5x5 matrix multiplication bilinear rank over Z",
+    "direction": "minimize",
+    "paper_baseline": 93,
+    "best_verified": 93,
+    "next_target": 92,
+    "baseline_label": "arXiv:2502.04514v1, Section 5 (Results): rank-93 scheme for 5x5 matrices, lifted to Z (previous best 97, arXiv:2212.01175)",
+    "target_description": "Exhibit an exact integer bilinear scheme for the product of two 5x5 matrices with at most 92 products, as coefficient vectors accepted by verify.py.",
+    "opposite_bound": 48,
+    "opposite_bound_label": "Blaser's bound 5n^2/2 - 3n, as quoted in the abstract of Landsberg, arXiv:1206.1530: 47.5 at n = 5, so the rank is at least 48"
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "witness_format": "JSON object {\"format\": [5, 5, 5], \"ring\": \"Z\", \"rank\": <optional int>, \"terms\": [{\"u\": [25 ints], \"v\": [25 ints], \"w\": [25 ints]}, ...]} with A[i][j] at u[5i+j], B[k][l] at v[5k+l] and C[i][l] at w[5i+l]. Each term has exactly the keys u, v, w; at most 250 terms; coefficients at most 10^18 in absolute value. metric_value is the number of terms.",
+    "witness_example": "data/example_rank117.json"
+  },
+  "non_claims": [
+    "This benchmark tests exact bilinear rank over the integers Z. Schemes that hold only over F_2, schemes with non-integer rational coefficients and approximate (border-rank) schemes do not qualify.",
+    "The published rank-93 scheme is not copied here: the authors' repository is GPL-3.0, so only a SHA-256 is pinned. data/example_rank117.json is a rank-117 scheme built for this folder from Strassen's formulas and is not a record.",
+    "The paper says its schemes work over arbitrary ground fields after lifting to Z. What was checked is that the authors' file 555m93_lifted.txt is an exact rank-93 decomposition over Z with coefficients between -2 and 2.",
+    "No rank below 93 was found on 2026-12-20 in Sedoglavic's catalogue, Perminov's rank table, AlphaEvolve's Table 2 or web searches. 93 is not proven minimal, and a newer result that these places do not list may exist.",
+    "The lower bound 48 is Blaser's general bound at n = 5, read as quoted in the abstract of arXiv:1206.1530; a scheme over Z is also a scheme over C. Blaser's paper was not opened and sharper lower bounds were not searched for.",
+    "The authors' repository was cloned on 2026-12-10 and not downloaded again on 2026-12-20; the replay that day used the saved copy with the pinned file hash. Some web pages were read as stored copies a few weeks old.",
+    "A verified witness certifies an upper bound on the rank only and is not journal peer review."
+  ],
+  "scouted_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-10"
+  },
+  "formalized_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-20"
+  },
+  "tags": [
+    "matrix-multiplication",
+    "tensor-rank",
+    "bilinear-complexity",
+    "flip-graph",
+    "symbolic-computation"
+  ],
+  "source_attribution": {
+    "origin": "J. Moosbauer and M. Poole, arXiv:2502.04514v1 (Feb 2025), Section 5; the scheme file in the authors' repository is pinned by SHA-256 only",
+    "license": "GPL-3.0 upstream (hash-only pin); Apache-2.0 verifier",
+    "url": "https://arxiv.org/abs/2502.04514"
+  },
+  "sources": [
+    {
+      "kind": "arxiv",
+      "label": "Moosbauer and Poole, Flip Graphs with Symmetry and New Matrix Multiplication Schemes (arXiv:2502.04514), Section 5",
+      "url": "https://arxiv.org/abs/2502.04514",
+      "arxiv_id": "2502.04514"
+    },
+    {
+      "kind": "other",
+      "label": "Authors' repository jakobmoosbauer/symmetric-flips (GPL-3.0), schemes/555m93_lifted.txt",
+      "url": "https://github.com/jakobmoosbauer/symmetric-flips"
+    },
+    {
+      "kind": "arxiv",
+      "label": "Kauers and Moosbauer, Flip Graphs for Matrix Multiplication (arXiv:2212.01175), Table 1: (5, 5, 5) over any field, 98 before, 97 found",
+      "url": "https://arxiv.org/abs/2212.01175",
+      "arxiv_id": "2212.01175"
+    },
+    {
+      "kind": "other",
+      "label": "Sedoglavic, fast matrix multiplication catalogue: row <5x5x5:93>, Moosbauer and Poole 2025, as read on 2026-12-20",
+      "url": "https://fmm.univ-lille.fr/"
+    },
+    {
+      "kind": "other",
+      "label": "Perminov, FastMatrixMultiplication docs/ranks.md: 5x5x5 has rank 93 in the ZT, Z and Q columns (copy of 2026-11-28)",
+      "url": "https://github.com/dronperminov/FastMatrixMultiplication/blob/master/docs/ranks.md"
+    },
+    {
+      "kind": "arxiv",
+      "label": "Novikov et al., AlphaEvolve (arXiv:2506.13131), Table 2, row <5,5,5>: best known 93, AlphaEvolve 93",
+      "url": "https://arxiv.org/abs/2506.13131",
+      "arxiv_id": "2506.13131"
+    },
+    {
+      "kind": "arxiv",
+      "label": "Kauers and Wood, Consequences of the Moosbauer-Poole Algorithms (arXiv:2505.05896): uses the rank-93 scheme, no lower rank for (5, 5, 5)",
+      "url": "https://arxiv.org/abs/2505.05896",
+      "arxiv_id": "2505.05896"
+    },
+    {
+      "kind": "arxiv",
+      "label": "Kauers and Wood, Exploring the Meta Flip Graph for Matrix Multiplication (arXiv:2510.19787): no improvement for (5, 5, 5)",
+      "url": "https://arxiv.org/abs/2510.19787",
+      "arxiv_id": "2510.19787"
+    },
+    {
+      "kind": "arxiv",
+      "label": "Perminov, Fast Matrix Multiplication in Small Formats (arXiv:2603.02398): no new rank for 5x5x5 in the text read",
+      "url": "https://arxiv.org/abs/2603.02398",
+      "arxiv_id": "2603.02398"
+    },
+    {
+      "kind": "arxiv",
+      "label": "Landsberg, New lower bounds for the rank of matrix multiplication (arXiv:1206.1530): abstract quotes Blaser's bound 5n^2/2 - 3n",
+      "url": "https://arxiv.org/abs/1206.1530",
+      "arxiv_id": "1206.1530"
+    }
+  ],
+  "verified_improvements": []
+}
