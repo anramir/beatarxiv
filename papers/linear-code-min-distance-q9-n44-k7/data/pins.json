@@ -1,0 +1,6 @@
+{
+  "description": "SHA-256 pinned generator matrix of a [44, 7, 31] code over GF(9) (S. Cochinescu, arXiv:2611.14433, Theorem 1; CC BY 4.0 copy of the author's published matrix, entries rewritten as integers).",
+  "files": {
+    "data/cochinescu_2026_q9_n44_k7_d31.json": "8dea4d51196f2ae3b0ef4a5769b1b3dbab5f77c807c0ec68446c84c9017ca2d3"
+  }
+}

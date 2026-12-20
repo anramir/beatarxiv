@@ -1,0 +1,95 @@
+{
+  "id": "linear-code-min-distance-q9-n44-k7",
+  "problem": {
+    "family": "linear-code-min-distance",
+    "params": {
+      "q": 9,
+      "n": 44,
+      "k": 7
+    }
+  },
+  "arxiv_id": "2611.14433",
+  "arxiv_url": "https://arxiv.org/abs/2611.14433",
+  "title": "New linear codes over GF(7), GF(8) and GF(9) from quasi-cyclic codes and Construction X",
+  "authors": [
+    "Sebastian Cochinescu"
+  ],
+  "published_date": "2026-11-11",
+  "category": "cs.IT",
+  "status": "open",
+  "difficulty": "frontier",
+  "summary": "Find a linear code of length 44 and dimension 7 over GF(9) with minimum distance above 31. Theorem 1 of arXiv:2611.14433 gives a [44, 7, 31] code from a quasi-cyclic code and Construction X (previous lower bound 30, upper bound 34). The verifier takes the exact minimum weight over all 9^7 - 1 nonzero codewords, visiting one codeword per class of scalar multiples.",
+  "bound": {
+    "metric_name": "minimum distance of a linear [44, 7] code over GF(9)",
+    "direction": "maximize",
+    "paper_baseline": 31,
+    "best_verified": 31,
+    "next_target": 32,
+    "baseline_label": "arXiv:2611.14433v2 Theorem 1 and Table 1: a [44, 7, 31] code over GF(9) (previous lower bound 30)",
+    "target_description": "Exhibit 7 linearly independent rows of length 44 over GF(9) whose span has minimum nonzero Hamming weight at least 32.",
+    "opposite_bound": 34,
+    "opposite_bound_label": "Upper bound 34 from arXiv:2611.14433v2 Table 1; codetables.de showed the same on 2026-12-20"
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "witness_format": "JSON object {\"q\": 9, \"n\": 44, \"k\": 7, \"generator\": [[<44 integers 0..8>], ... 7 rows]}. GF(9) = F_3[w]/(w^2 + 2w + 2) with b0 + b1 w written as b0 + 3 b1, so 3 stands for w. Rows must be independent over GF(9). metric_value is the minimum weight over all 9^7 - 1 nonzero codewords.",
+    "witness_example": "data/cochinescu_2026_q9_n44_k7_d31.json"
+  },
+  "non_claims": [
+    "On 2026-12-20 codetables.de still showed 30 as the lower bound for this cell; the value 31 is the paper's, replayed here by exact enumeration (2352 codewords of weight 31, as in the paper's Table 1).",
+    "The arXiv pages were read on 2026-12-20 through a fetch service that served copies stored on 2026-11-21 (v2 of 2026-11-13). Whether a later version exists was not confirmed.",
+    "The matrix file was not downloaded. Its entries were read from the author's repository page and rebuilt into code.txt; the rebuild has the MD5 that the Zenodo record lists for code.txt.",
+    "The CC BY 4.0 licence was read on the Zenodo record and in the repository README. The LICENSE file of the repository folder could not be opened on 2026-12-20.",
+    "Web searches on 2026-12-20 found no other [44, 7] code over GF(9) with minimum distance 31 or more. They are not a complete literature search.",
+    "A verified generator matrix certifies a lower bound on the minimum distance only; it does not show optimality and is not peer review."
+  ],
+  "scouted_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-10"
+  },
+  "formalized_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-20"
+  },
+  "tags": [
+    "linear-codes",
+    "minimum-distance",
+    "coding-theory",
+    "quasi-cyclic-codes",
+    "construction-x"
+  ],
+  "source_attribution": {
+    "origin": "S. Cochinescu, arXiv:2611.14433v2 (Nov 2026), Theorem 1 and Table 1; generator matrix from the author's Zenodo record 10.5281/zenodo.24112844",
+    "license": "CC-BY-4.0 (generator matrix); Apache-2.0 verifier",
+    "url": "https://arxiv.org/abs/2611.14433"
+  },
+  "sources": [
+    {
+      "kind": "arxiv",
+      "label": "Cochinescu, New linear codes over GF(7), GF(8) and GF(9) from quasi-cyclic codes and Construction X (arXiv:2611.14433)",
+      "url": "https://arxiv.org/abs/2611.14433",
+      "arxiv_id": "2611.14433"
+    },
+    {
+      "kind": "zenodo",
+      "label": "Cochinescu, A linear [44, 7, 31] code over GF(9), Zenodo v1 (CC BY 4.0): code.txt and its MD5",
+      "url": "https://doi.org/10.5281/zenodo.24112844",
+      "doi": "10.5281/zenodo.24112844"
+    },
+    {
+      "kind": "other",
+      "label": "Author's repository cochinescu/linear-code-records (matrices CC BY 4.0), q9-n44-k7-d31/code.txt",
+      "url": "https://github.com/cochinescu/linear-code-records"
+    },
+    {
+      "kind": "other",
+      "label": "codetables.de (M. Grassl), bounds for linear codes over GF(9), cell n = 44, k = 7 read 2026-12-20: lower 30, upper 34",
+      "url": "https://www.codetables.de/BKLC/BKLC.php?q=9&n=44&k=7"
+    }
+  ],
+  "verified_improvements": []
+}

@@ -1,0 +1,9 @@
+{"source": "S. Cochinescu, New linear codes over GF(7), GF(8) and GF(9) from quasi-cyclic codes and Construction X, arXiv:2611.14433, Theorem 1 and Section 3.5; converted from code.txt of the author's Zenodo record https://doi.org/10.5281/zenodo.24112844 (v1, mirrored in https://github.com/cochinescu/linear-code-records, folder q9-n44-k7-d31; file SHA-256 a0115eb6f60a994f7ae192cb39af614daeb3f8ab316f036f154316a26882d364). Each entry w^i was rewritten as the integer b0 + 3*b1 of w^i = b0 + b1*w, see README.md; no other change", "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), as stated on the Zenodo record and in the repository README; author Sebastian Cochinescu, 2026", "q": 9, "n": 44, "k": 7, "generator": [
+  [4,6,6,1,2,7,6,7,5,4,0,8,1,0,3,8,3,7,5,6,6,2,3,2,0,2,1,0,3,8,3,6,6,7,1,2,2,0,8,1,1,0,0,0],
+  [0,4,6,6,1,2,7,6,7,5,4,0,8,1,0,3,8,3,7,5,6,6,2,3,2,0,2,1,0,3,8,3,6,6,7,1,2,2,0,8,1,1,0,0],
+  [1,0,4,6,6,1,2,7,6,7,5,4,0,8,1,0,3,8,3,7,5,6,6,2,3,2,0,2,1,0,3,8,3,6,6,7,1,2,2,0,8,1,0,0],
+  [8,1,0,4,6,6,1,2,7,6,7,5,4,0,2,1,0,3,8,3,7,5,6,6,2,3,2,0,1,1,0,3,8,3,6,6,7,1,2,2,0,8,0,0],
+  [0,8,1,0,4,6,6,1,2,7,6,7,5,4,0,2,1,0,3,8,3,7,5,6,6,2,3,2,8,1,1,0,3,8,3,6,6,7,1,2,2,0,0,0],
+  [4,0,8,1,0,4,6,6,1,2,7,6,7,5,2,0,2,1,0,3,8,3,7,5,6,6,2,3,0,8,1,1,0,3,8,3,6,6,7,1,2,2,0,0],
+  [1,1,1,1,1,1,1,1,1,1,1,1,1,1,5,5,5,5,5,5,5,5,5,5,5,5,5,5,8,8,8,8,8,8,8,8,8,8,8,8,8,8,1,1]
+]}
