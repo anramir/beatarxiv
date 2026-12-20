@@ -1,0 +1,24 @@
+{
+  "problem": "largest minimum distance of a binary linear [78, 24] code",
+  "q": 2,
+  "n": 78,
+  "k": 24,
+  "value": 24,
+  "previous_lower_bound_quoted_by_paper": 22,
+  "codewords_of_minimum_weight": 20696,
+  "witness_sha256": "6c463a151cc0b2ea6b6cffb148a6784c818dbed5c069e77b3ed2e0a88e4eb046",
+  "witness_sha256_definition": "SHA-256 of the ASCII text made of the 24 rows of the reduced row echelon form of the generator matrix over F_2 (pivots from the leftmost column), each row as 78 characters 0 or 1, joined by newlines (verify.py canonical_sha256); every generator matrix of the same code gives the same digest",
+  "upstream": {
+    "repository": "https://github.com/Yucong1234/New_binary_linear_codes",
+    "commit": "c20c57df175e0c9c5040964c0887340703dd5bf9",
+    "path": "Generator matrices",
+    "block": "the printed code headed [78, 24, 24]",
+    "file_sha256": "2e7b193ca779ec145c836327d6cdae8eacfd7a382e0018d6df939bfa2d9f943f",
+    "file_sha256_note": "copied from data/baseline.json of the sibling benchmark linear-code-min-distance-q2-n110-k21, which pins the same file at the same commit; the file was not downloaded again on 2026-12-20",
+    "license": "none stated (no LICENSE file and no README at this commit, as recorded on 2026-12-10)"
+  },
+  "source": "Yu, Zhu, Chen, Li, Zhang, arXiv:2412.15551v1, Table 1, row v_2: C(v_2) = [78, 54, 6], dual code [78, 24, 24], best known code in the tables of codetables.de [78, 24, 22]; Table 3 lists the codes derived from [78, 24, 24]",
+  "source_url": "https://arxiv.org/abs/2412.15551",
+  "pinned_as": "hash only: the upstream repository states no licence, so the generator matrix is not copied here",
+  "replayed": "2026-12-10: the upstream repository was cloned at the commit above and the [78, 24, 24] block was extracted. 2026-12-20: that saved extract was replayed twice, with an independent Gray-code checker (minimum distance 24, 20696 codewords of weight 24) and with this folder's verify.py (minimum distance 24, digest as pinned). The upstream repository was not opened again on 2026-12-20. The same saved extraction run also produced the [110, 21, 38] block, whose digest equals the one pinned by the sibling benchmark."
+}

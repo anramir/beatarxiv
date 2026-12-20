@@ -1,0 +1,93 @@
+{
+  "id": "linear-code-min-distance-q2-n78-k24",
+  "problem": {
+    "family": "linear-code-min-distance",
+    "params": {
+      "q": 2,
+      "n": 78,
+      "k": 24
+    }
+  },
+  "arxiv_id": "2412.15551",
+  "arxiv_url": "https://arxiv.org/abs/2412.15551",
+  "title": "New record-breaking binary linear codes constructed from group codes",
+  "authors": [
+    "Cong Yu",
+    "Shixin Zhu",
+    "Hao Chen",
+    "Yang Li",
+    "Xiuyu Zhang"
+  ],
+  "published_date": "2024-12-20",
+  "category": "cs.IT",
+  "status": "open",
+  "difficulty": "frontier",
+  "summary": "Find a binary linear code of length 78 and dimension 24 with minimum distance above 24. Table 1 of arXiv:2412.15551 reports a [78, 24, 24] code, the dual of a [78, 54, 6] group code, against the previous best 22; the known upper bound is 26. The verifier enumerates all 2^24 codewords.",
+  "bound": {
+    "metric_name": "minimum distance of a binary linear [78, 24] code",
+    "direction": "maximize",
+    "paper_baseline": 24,
+    "best_verified": 24,
+    "next_target": 25,
+    "baseline_label": "arXiv:2412.15551 Table 1, row v_2: a [78, 24, 24] binary code, dual of a [78, 54, 6] group code (previous best [78, 24, 22])",
+    "target_description": "Exhibit 24 linearly independent binary rows of length 78 whose span has minimum nonzero Hamming weight at least 25.",
+    "opposite_bound": 26,
+    "opposite_bound_label": "codetables.de upper bound for binary n = 78, k = 24, read 2026-12-20 (its lower bound cell still showed 22)"
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "witness_format": "JSON object {\"q\": 2, \"n\": 78, \"k\": 24, \"generator\": [\"<78 characters 0 or 1>\", ... 24 rows]}. The rows must be linearly independent over F_2. metric_value is the minimum Hamming weight over all 2^24 - 1 nonzero codewords, found by full enumeration.",
+    "witness_example": "data/example_d17.json"
+  },
+  "non_claims": [
+    "The published generator matrix sits in a repository with no licence, so it is not copied here; only a SHA-256 of the code is pinned and data/example_d17.json is a code of distance 17 made for this folder.",
+    "On 2026-12-20 codetables.de still showed 22 as the lower bound for n = 78, k = 24 (upper bound 26); the value 24 is the paper's, replayed here by full enumeration (20696 codewords of weight 24).",
+    "The authors' repository was not opened on 2026-12-20: the replayed matrix is the block saved from it on 2026-12-10 at the pinned commit, and the upstream file hash is the one recorded by the sibling benchmark for n = 110, k = 21.",
+    "The arXiv abstract page was read as a stored copy dated 2026-10-07 that lists only v1; a check for a later version on 2026-12-20 hit a fetch limit. No journal version was found by search; two index pages could not be read.",
+    "No better [78, 24] code was found in searches on 2026-12-20, including three 2026 papers of new binary codes; that is a search result, not a proof that none is published.",
+    "A verified generator matrix certifies a lower bound on the minimum distance only; it does not show optimality and is not peer review."
+  ],
+  "scouted_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-10"
+  },
+  "formalized_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-20"
+  },
+  "tags": [
+    "linear-codes",
+    "minimum-distance",
+    "coding-theory",
+    "group-codes",
+    "local-search"
+  ],
+  "source_attribution": {
+    "origin": "Yu, Zhu, Chen, Li, Zhang, arXiv:2412.15551v1 (Dec 2024), Table 1, row v_2; generator matrix in the authors' repository",
+    "license": "No licence upstream (hash-only pin); Apache-2.0 verifier",
+    "url": "https://arxiv.org/abs/2412.15551"
+  },
+  "sources": [
+    {
+      "kind": "arxiv",
+      "label": "Yu, Zhu, Chen, Li, Zhang, New record-breaking binary linear codes constructed from group codes (arXiv:2412.15551), Tables 1 and 3",
+      "url": "https://arxiv.org/abs/2412.15551",
+      "arxiv_id": "2412.15551"
+    },
+    {
+      "kind": "other",
+      "label": "Authors' repository Yucong1234/New_binary_linear_codes (no licence file), file 'Generator matrices'; read 2026-12-10, not reopened 2026-12-20",
+      "url": "https://github.com/Yucong1234/New_binary_linear_codes"
+    },
+    {
+      "kind": "other",
+      "label": "codetables.de (M. Grassl), bounds for binary linear codes, cell n = 78, k = 24 read 2026-12-20: lower 22, upper 26",
+      "url": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=78&k=24"
+    }
+  ],
+  "verified_improvements": []
+}

@@ -1,0 +1,7 @@
+{
+  "description": "SHA-256 pins for the binary [78, 24] minimum distance benchmark: the baseline record (distance 24 and code hash for the generator matrix of arXiv:2412.15551, which has no licence and is not copied) and a format-example code of distance 17 built for this folder.",
+  "files": {
+    "data/baseline.json": "b45ca97fd33e5cce67336d4b70c963255e96b92ea57d1e9073df1e5d7eafc351",
+    "data/example_d17.json": "c219f34cbc03739254101fe736a956493ed01255fcbe6555248b357c00e44597"
+  }
+}
