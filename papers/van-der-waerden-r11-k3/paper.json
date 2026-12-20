@@ -22,8 +22,8 @@
     "metric_name": "W(11, 3) lower bound",
     "direction": "maximize",
     "paper_baseline": 1194,
-    "best_verified": 1220,
-    "next_target": 1221,
+    "best_verified": 1299,
+    "next_target": 1300,
     "baseline_label": "arXiv:2611.22205 Table 2: W(11, 3) > 1193 (coloring of length 1193)",
     "target_description": "Exhibit an explicit 11-coloring of {1, ..., n} with n >= 1194 containing no monochromatic 3-term arithmetic progression, certifying W(11, 3) >= n + 1 >= 1195."
   },
@@ -95,6 +95,21 @@
       "artifact": "submissions/queelius_2026_w11_3_1219.json",
       "doi": null,
       "pr_url": null
+    }
+  ],
+  "literature_records": [
+    {
+      "author": "Arihant Lodha",
+      "date": "2026-12-11",
+      "metric_value": 1299,
+      "summary": "Lodha extended a periodic 11-coloring based on Z/633Z to 1,298 positions with no monochromatic three-term arithmetic progression. The resulting certificate proves W(11, 3) >= 1299.",
+      "source_url": "https://github.com/arihantlodha-cmd/vdw-3ap-bounds/blob/5a5aeb82e390b95ceb063c7563084c2455c7250b/certificates/W_11_3_1298.txt",
+      "artifact": "submissions/lodha_1299.json",
+      "reported_by": {
+        "contributor": "Alexander Richard Towell",
+        "handle": "queelius",
+        "date": "2026-12-19"
+      }
     }
   ]
 }

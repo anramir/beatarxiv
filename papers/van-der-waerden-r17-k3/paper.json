@@ -22,8 +22,8 @@
     "metric_name": "W(17, 3) lower bound",
     "direction": "maximize",
     "paper_baseline": 3621,
-    "best_verified": 3920,
-    "next_target": 3921,
+    "best_verified": 4272,
+    "next_target": 4273,
     "baseline_label": "arXiv:2611.22205 Table 2: W(17, 3) > 3620 (coloring of length 3620)",
     "target_description": "Exhibit an explicit 17-coloring of {1, ..., n} with n >= 3621 containing no monochromatic 3-term arithmetic progression, certifying W(17, 3) >= n + 1 >= 3622."
   },
@@ -93,6 +93,20 @@
         "handle": "queelius",
         "date": "2026-12-19"
       }
+    },
+    {
+      "author": "Arihant Lodha",
+      "date": "2026-12-10",
+      "metric_value": 4272,
+      "summary": "Lodha extended a 15-color construction with two additional colors. The 17-coloring covers 4,271 positions with no monochromatic three-term arithmetic progression and proves W(17, 3) >= 4272.",
+      "source_url": "https://github.com/arihantlodha-cmd/vdw-3ap-bounds/blob/5a5aeb82e390b95ceb063c7563084c2455c7250b/certificates/W_17_3_4271.txt",
+      "artifact": "submissions/lodha_4272.json",
+      "reported_by": {
+        "contributor": "Alexander Richard Towell",
+        "handle": "queelius",
+        "date": "2026-12-19"
+      },
+      "doi": "10.5281/zenodo.25031144"
     }
   ],
   "verified_improvements": [
