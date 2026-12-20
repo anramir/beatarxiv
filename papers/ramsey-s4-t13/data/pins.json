@@ -1,0 +1,6 @@
+{
+  "description": "SHA-256 pinned 138-vertex graph with no K_4 and no independent set of size 13 from arXiv:2603.09172 (google-research repository, commit cd1487a; CC BY 4.0 or Apache-2.0), as an edge list.",
+  "files": {
+    "data/nagda_raghavan_thakurta_r413_n138.json": "4620a0ba2ee2d85b2d40556e9875e548af3b5ac58d4c37826d0ed9e668bc32c3"
+  }
+}

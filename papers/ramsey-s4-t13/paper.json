@@ -1,0 +1,100 @@
+{
+  "id": "ramsey-s4-t13",
+  "problem": {
+    "family": "ramsey",
+    "params": {
+      "s": 4,
+      "t": 13
+    }
+  },
+  "arxiv_id": "2603.09172",
+  "arxiv_url": "https://arxiv.org/abs/2603.09172",
+  "title": "Reinforced Generation of Combinatorial Structures: Ramsey Numbers",
+  "authors": [
+    "Ansh Nagda",
+    "Prabhakar Raghavan",
+    "Abhradeep Thakurta"
+  ],
+  "published_date": "2026-03-10",
+  "category": "math.CO",
+  "status": "open",
+  "difficulty": "frontier",
+  "summary": "Beat the 138-vertex graph of Nagda, Raghavan and Thakurta (arXiv:2603.09172, Table 1) with no 4-clique and no independent set of size 13, which certifies R(4, 13) >= 139 (previous bound 138, Exoo and Tatarevic 2015), by exhibiting a verified simple graph on n >= 139 vertices with the same two properties.",
+  "bound": {
+    "metric_name": "R(4, 13) lower bound",
+    "direction": "maximize",
+    "paper_baseline": 139,
+    "best_verified": 139,
+    "next_target": 140,
+    "baseline_label": "Nagda, Raghavan, Thakurta (arXiv:2603.09172v5, Table 1, row r = 4, column s = 13): R(4, 13) >= 139 (138-vertex witness)",
+    "target_description": "Exhibit an explicit simple graph on n >= 139 vertices containing no K_4 and no independent set of size 13, certifying R(4, 13) >= n + 1 >= 140.",
+    "opposite_bound": 256,
+    "opposite_bound_label": "Radziszowski, Small Ramsey Numbers (DS1 rev. 18, 24 Apr 2026), Table Ib (Angeltveit and McKay): R(4, 13) <= 256"
+  },
+  "verification": {
+    "kind": "executable-verifier",
+    "verifier": "verify.py",
+    "pins": "data/pins.json",
+    "witness_format": "JSON object {\"s\": 4, \"t\": 13, \"n\": <int>, \"edges\": [[u, v], ...]} describing a simple graph on vertices 0..n-1 (n <= 160) with no 4-clique and no independent set of size 13. metric_value is n + 1 (the certified lower bound on R(4, 13)).",
+    "witness_example": "data/nagda_raghavan_thakurta_r413_n138.json"
+  },
+  "non_claims": [
+    "verify.py checks constructive lower-bound witnesses only. A verified finite graph is not journal peer review, and R(4, 13) is not known exactly.",
+    "The search for an independent 13-set stops with an error after 50,000,000 work units (the baseline needs 4,850,872). The cap never accepts a graph, but it rejects some valid ones, such as four disjoint copies of the 17-vertex Paley graph.",
+    "Graphs on more than 160 vertices are rejected (resource cap). A witness beyond either cap needs a maintainer fix to the verifier, not a weaker check.",
+    "The licence (CC BY 4.0), version (v5, 21 Apr 2026) and Table 1 of arXiv:2603.09172 were read on 2026-12-20 through a web fetch tool that served stored copies of the abstract page (2026-10-08) and the HTML page (2026-11-26).",
+    "The survey values (lower bound 139, upper bound 256 in Table Ib) were read on 2026-12-20 from copies of DS1 revision 18 stored on 2026-12-19 and 2026-12-20. Table Ia of that revision still prints the older upper bound 291.",
+    "The witness directory of the google-research repository could not be opened on 2026-12-20. The pinned graph was converted from the copy the scout cloned on 2026-12-10 (commit cd1487a, file SHA-256 c50a5538...9c54).",
+    "The repository's README (copy of 2026-12-15) releases datasets under CC BY 4.0 and source files under Apache-2.0; its LICENSE file is Apache-2.0. It does not say which of the two covers the matrix file. Both allow copying with credit.",
+    "The 138-vertex count and the conversion are this benchmark's reading of the repository file; the paper's Table 1 gives only the bound 139. The previous bound 138 (Exoo and Tatarevic 2015) is as quoted in the paper, not re-read.",
+    "No claim that 139 is the best value anywhere: DS1 revision 18 and arXiv:2612.04412 (5 Dec 2026) list 139, and web searches on 2026-12-20 found nothing higher, but the repository and the Leaps in Bounds entry for R(4, 13) could not be read."
+  ],
+  "scouted_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-10"
+  },
+  "formalized_by": {
+    "contributor": "Alexander Richard Towell",
+    "handle": "queelius",
+    "date": "2026-12-20"
+  },
+  "tags": [
+    "ramsey-numbers",
+    "ramsey-theory",
+    "extremal-graph-theory",
+    "cliques",
+    "independent-sets",
+    "llm-guided-search"
+  ],
+  "source_attribution": {
+    "origin": "A. Nagda, P. Raghavan, A. Thakurta (arXiv:2603.09172v5, Apr 2026), Table 1; 138-vertex witness from the google-research repository (commit cd1487a)",
+    "license": "CC-BY-4.0 or Apache-2.0 (witness); Apache-2.0 verifier",
+    "url": "https://arxiv.org/abs/2603.09172"
+  },
+  "sources": [
+    {
+      "kind": "arxiv",
+      "label": "Nagda, Raghavan, Thakurta, Reinforced Generation of Combinatorial Structures: Ramsey Numbers (arXiv:2603.09172v5; Table 1: R(4,13) >= 139)",
+      "url": "https://arxiv.org/abs/2603.09172",
+      "arxiv_id": "2603.09172"
+    },
+    {
+      "kind": "other",
+      "label": "google-research repository, ramsey_number_bounds/improved_bounds, file 'R(4, 13) >= 139.txt' (commit cd1487a, cloned 2026-12-10)",
+      "url": "https://github.com/google-research/google-research/tree/master/ramsey_number_bounds/improved_bounds"
+    },
+    {
+      "kind": "journal",
+      "label": "S. Radziszowski, Small Ramsey Numbers, Electron. J. Combin. DS1, rev. 18 (24 Apr 2026): Table Ia R(4,13) >= 139 [NaRT], Table Ib R(4,13) <= 256",
+      "url": "https://www.combinatorics.org/ojs/index.php/eljc/article/viewFile/DS1/pdf/"
+    },
+    {
+      "kind": "arxiv",
+      "label": "M. Kejriwal, Small Ramsey Numbers in Lean (arXiv:2612.04412, 5 Dec 2026): lists R(4,13) >= 139 from the same witness, survey value 139",
+      "url": "https://arxiv.org/abs/2612.04412",
+      "arxiv_id": "2612.04412"
+    }
+  ],
+  "verified_improvements": []
+}
